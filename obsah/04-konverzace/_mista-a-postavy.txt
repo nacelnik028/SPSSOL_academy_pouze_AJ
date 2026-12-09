@@ -1,0 +1,139 @@
+# MÍSTA, POSTAVY A TÉMATA UČEBNY 04 — co smí rozhovor použít. Jak upravovat: JAK-UPRAVOVAT.txt
+# Vygenerováno (python -X utf8 tools/build_conversations.py), ručně neupravuj; změny se přepíšou.
+# Verze obsahu 5 (2026-11-28). Místa a postavy dává hra, složka je jen vybírá.
+
+
+=== HOTEL · složka hotel/ · PROSTŘEDÍ: hotel ===
+
+Místa (řádek „místo: id | český název“ a „přejít na místo: id“; víc rozhovorů smí mít stejné místo):
+  hotel_reception            Noční recepce                      začíná tu CONV-HOTEL-B1P-01
+  hotel_guest_services       Služby hostům                      začíná tu CONV-HOTEL-B1P-02
+  hotel_room_move            Výměna pokoje                      začíná tu CONV-HOTEL-B1P-03
+  hotel_checkout             Odjezd a úschova                   ukázat předmět: ticket; začíná tu CONV-HOTEL-B2P-01
+  hotel_billing              Stolek vedoucího směny             začíná tu CONV-HOTEL-B2P-02
+  hotel_reservations         Rezervace a prodloužení pobytu     začíná tu CONV-HOTEL-B2P-03
+  hotel_lost_property        Ztráty a nálezy                    začíná tu CONV-HOTEL-B1P-04
+
+Postavy (řádek „postava:“ a „mluví:“; model a hlas dává hra, v _prostredi.txt jde změnit jméno a roli):
+  emma         Emma, Reception (hlas jenny)
+  oliver       Oliver, Duty Manager (hlas jenny_low)
+
+Rozhovory a ID pro nový rozhovor:
+  B1+: CONV-HOTEL-B1P-NN, teď 01, 02, 03, 04 → nový CONV-HOTEL-B1P-05
+  B2+: CONV-HOTEL-B2P-NN, teď 01, 02, 03 → nový CONV-HOTEL-B2P-04
+
+
+=== LETIŠTĚ · složka letiste/ · PROSTŘEDÍ: airport ===
+
+Místa (řádek „místo: id | český název“ a „přejít na místo: id“; víc rozhovorů smí mít stejné místo):
+  airport_checkin            Odbavení a váha                    ukázat předmět: ticket; začíná tu CONV-AIRPORT-B1P-01
+  airport_information        Informace a mapa terminálů         začíná tu CONV-AIRPORT-B1P-02
+  airport_security           Příprava u bezpečnostní kontroly   začíná tu CONV-AIRPORT-B1P-03
+  airport_security_pickup    Vyzvednutí věcí za kontrolou
+  airport_transfer           Přestupní přepážka                 začíná tu CONV-AIRPORT-B2P-01
+  airport_rebooking          Přebookování u aerolinky           ukázat předmět: ticket; začíná tu CONV-AIRPORT-B2P-02
+  airport_baggage            Výdej zavazadel a reklamace        ukázat předmět: ticket; začíná tu CONV-AIRPORT-B2P-03
+  airport_gate               Čekací zóna u odletové brány       začíná tu CONV-AIRPORT-B1P-04
+
+Postavy (řádek „postava:“ a „mluví:“; model a hlas dává hra, v _prostredi.txt jde změnit jméno a roli):
+  sophie       Sophie, Check-in (hlas jenny)
+  grace        Grace, Information (hlas jenny)
+  daniel       Daniel, Security (hlas jenny_low)
+  noah         Noah, Baggage Services (hlas jenny_low)
+
+Rozhovory a ID pro nový rozhovor:
+  B1+: CONV-AIRPORT-B1P-NN, teď 01, 02, 03, 04 → nový CONV-AIRPORT-B1P-05
+  B2+: CONV-AIRPORT-B2P-NN, teď 01, 02, 03 → nový CONV-AIRPORT-B2P-04
+
+
+=== RESTAURACE · složka restaurace/ · PROSTŘEDÍ: restaurant ===
+
+Místa (řádek „místo: id | český název“ a „přejít na místo: id“; víc rozhovorů smí mít stejné místo):
+  restaurant_host            Uvítací pult a čekací zóna         začíná tu CONV-RESTAURANT-B1P-01
+  restaurant_corner          Rohový stůl
+  restaurant_order           Stůl pro objednávání               začíná tu CONV-RESTAURANT-B1P-02
+  restaurant_allergy         Stůl s ověřením složení            začíná tu CONV-RESTAURANT-B1P-03
+  restaurant_payment         Stůl s účtem a terminálem          začíná tu CONV-RESTAURANT-B2P-01
+  restaurant_complaint       Stůl u vedoucí směny               ukázat předmět: replacement; začíná tu CONV-RESTAURANT-B2P-02
+  restaurant_booking         Telefon a plán sálu                začíná tu CONV-RESTAURANT-B2P-03
+  restaurant_takeaway        Pult pro jídlo s sebou             začíná tu CONV-RESTAURANT-B1P-04
+
+Postavy (řádek „postava:“ a „mluví:“; model a hlas dává hra, v _prostredi.txt jde změnit jméno a roli):
+  james        James, Waiter (hlas jenny_low)
+  lucy         Lucy, Restaurant Manager (hlas jenny)
+
+Rozhovory a ID pro nový rozhovor:
+  B1+: CONV-RESTAURANT-B1P-NN, teď 01, 02, 03, 04 → nový CONV-RESTAURANT-B1P-05
+  B2+: CONV-RESTAURANT-B2P-NN, teď 01, 02, 03 → nový CONV-RESTAURANT-B2P-04
+
+
+=== TÉMATA TEORIE (řádek „témata:“, ID oddělená čárkou; popis je v teorie/temata.txt) ===
+
+Gramatika A2
+  GR-A2-PRESENT-SIMPLE               Přítomný čas prostý (present simple)
+  GR-A2-PRESENT-CONTINUOUS           Přítomný průběhový čas a domluvené plány
+  GR-A2-PAST-SIMPLE                  Minulý čas prostý (past simple)
+  GR-A2-GOING-TO                     Going to – záměr a plán
+  GR-A2-CAN-COULD                    Can a could – schopnost a prosba
+  GR-A2-WOULD-LIKE                   Would like, would prefer – zdvořilé přání a objednávka
+  GR-A2-SOME-ANY                     Some a any
+  GR-A2-QUANTIFIERS                  Much, many, a few, a little a jiné výrazy množství
+  GR-A2-COUNTABLE                    Počitatelná a nepočitatelná podstatná jména
+  GR-A2-COMPARATIVES                 Stupňování přídavných jmen
+  GR-A2-PREPOSITIONS                 Předložky času a místa
+  GR-A2-QUESTIONS                    Tvoření otázek
+
+Gramatika B1
+  GR-B1-PRESENT-PERFECT              Předpřítomný čas a minulý čas prostý
+  GR-B1-PRESENT-PERFECT-CONTINUOUS   Předpřítomný čas průběhový (present perfect continuous)
+  GR-B1-WILL-GOING-TO                Will a going to
+  GR-B1-FIRST-CONDITIONAL            První kondicionál (reálná podmínka)
+  GR-B1-MODALS                       Modální slovesa must, have to, should, might, need to
+  GR-B1-POLITE-REQUESTS              Zdvořilé žádosti: Would it be possible…? Would you mind…? Would it be all right if…?
+  GR-B1-INDIRECT-QUESTIONS           Nepřímé otázky
+  GR-B1-RELATIVE-CLAUSES             Vztažné věty (who, which, that)
+  GR-B1-TOO-ENOUGH                   Too a enough
+
+Gramatika B2
+  GR-B2-SECOND-CONDITIONAL           Druhý kondicionál (hypotetická podmínka)
+  GR-B2-THIRD-CONDITIONAL            Třetí kondicionál (nesplněná minulost)
+  GR-B2-DIPLOMATIC                   Diplomatické formulace a nepřímé otázky
+  GR-B2-PASSIVE                      Trpný rod (passive)
+  GR-B2-REPORTED-SPEECH              Nepřímá řeč (reported speech)
+  GR-B2-MODALS-DEDUCTION             Modální slovesa dedukce (must have, can't have)
+  GR-B2-PHRASAL-COLLOCATIONS         Frázová slovesa a ustálená spojení
+
+Gramatika B2+
+  GR-B2P-INVERSION                   Inverze v podmínce (Had I known…, Should we need…)
+  GR-B2P-CLEFT                       Vytýkací věty (What I'd really appreciate is…)
+  GR-B2P-WISH                        Wish a lítost nad minulostí (I wish I'd known)
+  GR-B2P-MIXED-CONDITIONAL           Smíšený kondicionál (minulá příčina, přítomný následek)
+
+Komunikační funkce
+  FN-GREETING                        Pozdrav, zahájení a rozloučení
+  FN-GIVING-INFO                     Sdělení údajů o sobě
+  FN-POLITE-REQUEST                  Prosby a žádosti
+  FN-OFFER                           Nabídky a reakce na ně
+  FN-AGREE-DECLINE                   Přijetí a odmítnutí
+  FN-APOLOGY                         Omluva a její přijetí
+  FN-COMPLAINT                       Stížnost
+  FN-NEGOTIATION                     Vyjednávání
+  FN-CLARIFY                         Ověření porozumění a upřesnění
+  FN-REGISTER                        Formální a neformální registr, tón
+  FN-THANKS                          Poděkování a odpověď na něj
+
+Slovní zásoba
+  VOC-HOTEL-CHECKIN                  Hotel: příjezd, rezervace a odjezd
+  VOC-HOTEL-ROOM                     Hotel: pokoj a služby
+  VOC-HOTEL-PROBLEMS                 Hotel: problémy na pokoji
+  VOC-HOTEL-BILL                     Hotel: účet, poplatky a storno
+  VOC-AIRPORT-CHECKIN                Letiště: check-in
+  VOC-AIRPORT-SECURITY               Letiště: bezpečnostní kontrola
+  VOC-AIRPORT-DISRUPTION             Letiště: zpoždění, změny a zrušené lety
+  VOC-AIRPORT-BAGGAGE                Letiště: ztracené a poškozené zavazadlo
+  VOC-AIRPORT-ORIENTATION            Letiště: orientace
+  VOC-REST-ORDERING                  Restaurace: stůl, objednávka a rezervace
+  VOC-REST-DIET                      Restaurace: alergie a dieta
+  VOC-REST-PAYING                    Restaurace: placení
+  VOC-REST-COMPLAINT                 Restaurace: stížnost na jídlo a obsluhu
+  VOC-NUMBERS-TIMES                  Čísla, časy a data

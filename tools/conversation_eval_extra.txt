@@ -1,0 +1,74 @@
+# Nezávislé odpovědi pro hodnoticí sadu vlastních odpovědí (varianta karty 0).
+# Napsané podle karty a repliky postavy, bez ladění offline kontroly podle nich:
+# měří, jak kontrola zvládá formulace, které autor obsahu nepředvídal.
+# Verze obsahu 2 (B1+ / B2+): přepsáno na nová ID tahů a doplněno o nové tahy.
+# Řádek: ID tahu | correct/wrong | text
+CONV-HOTEL-B1P-01-T2 | correct | Two nights, please.
+CONV-HOTEL-B1P-01-T2 | wrong | Three nights.
+CONV-HOTEL-B1P-01-T3 | correct | Could I have a quieter room away from the lift, please?
+CONV-HOTEL-B1P-01-T3 | wrong | Next to the lift is perfect.
+CONV-HOTEL-B1P-01-T4 | correct | Yes please, breakfast would be great.
+CONV-HOTEL-B1P-01-T4 | wrong | No breakfast for me, thanks.
+CONV-HOTEL-B1P-02-T1 | correct | Not really, the towels I asked for still haven't come.
+CONV-HOTEL-B1P-02-T2 | correct | When does the gym close?
+CONV-HOTEL-B1P-02-T2 | wrong | Where can I park my car?
+CONV-HOTEL-B1P-02-T4 | correct | Could I borrow a plug adapter?
+CONV-HOTEL-B1P-03-T2 | correct | I did, but it's still not working.
+CONV-HOTEL-B1P-03-T4 | correct | The garden one, please, it's quieter.
+CONV-HOTEL-B1P-03-T4 | wrong | The room facing the street is fine.
+CONV-HOTEL-B2P-01-T2 | correct | Could I stay until one o'clock?
+CONV-HOTEL-B2P-01-T2 | wrong | Until four o'clock, please.
+CONV-HOTEL-B2P-01-T3 | correct | As a regular guest, could you maybe waive the fee?
+CONV-HOTEL-B2P-01-T3 | wrong | Fine, I'll pay the twenty pounds.
+CONV-HOTEL-B2P-01-T5 | correct | Can I leave my bags here until four after I check out?
+CONV-HOTEL-B2P-02-T2 | correct | It says Tuesday evening, but I was at a concert then.
+CONV-HOTEL-B2P-02-T4 | correct | Also, the building work next door kept me awake.
+CONV-HOTEL-B2P-02-T6 | correct | Thanks, but I'd prefer a discount on last night's room.
+CONV-HOTEL-B2P-02-T6 | wrong | A free dinner is perfect, thank you.
+CONV-HOTEL-B2P-03-T2 | correct | So the extra night can't be refunded either?
+CONV-HOTEL-B2P-03-T6 | correct | Oh, if I'd known that, I would have contacted the airline.
+CONV-AIRPORT-B1P-01-T1 | correct | Sure, here it is. I'm going to Edinburgh.
+CONV-AIRPORT-B1P-01-T2 | correct | Can I move some things to my hand luggage?
+CONV-AIRPORT-B1P-01-T2 | wrong | OK, I'll pay the fee.
+CONV-AIRPORT-B1P-01-T3 | correct | A window seat, please.
+CONV-AIRPORT-B1P-01-T3 | wrong | An aisle seat, please.
+CONV-AIRPORT-B1P-02-T2 | correct | OK, the shuttle train. How long is the ride?
+CONV-AIRPORT-B1P-02-T4 | correct | I'll go to the one near my gate.
+CONV-AIRPORT-B1P-02-T4 | wrong | I'll go to the bigger one here.
+CONV-AIRPORT-B1P-03-T2 | correct | OK, I'll throw it away then.
+CONV-AIRPORT-B1P-03-T2 | wrong | I'll put it in my pocket then.
+CONV-AIRPORT-B1P-03-T4 | correct | Sure. Should I take my shoes off too?
+CONV-AIRPORT-B1P-03-T6 | correct | It's black, in a blue case.
+CONV-AIRPORT-B1P-03-T6 | wrong | It's a white one.
+CONV-AIRPORT-B2P-01-T2 | correct | Will I still make my connection in Amsterdam?
+CONV-AIRPORT-B2P-01-T4 | correct | And what happens if I miss my connection?
+CONV-AIRPORT-B2P-02-T2 | correct | Is there any chance of a flight with another airline this evening?
+CONV-AIRPORT-B2P-02-T2 | wrong | Tomorrow morning is fine, no rush.
+CONV-AIRPORT-B2P-02-T4 | correct | Am I entitled to compensation as well?
+CONV-AIRPORT-B2P-02-T5 | correct | I'd rather claim the compensation online.
+CONV-AIRPORT-B2P-02-T5 | wrong | The voucher is fine, thanks.
+CONV-AIRPORT-B2P-03-T2 | correct | A big red suitcase with a black handle.
+CONV-AIRPORT-B2P-03-T2 | wrong | A small green bag.
+CONV-AIRPORT-B2P-03-T4 | correct | Yes please, to the Academy Hotel on River Street.
+CONV-AIRPORT-B2P-03-T4 | wrong | No, I'll pick it up myself.
+CONV-RESTAURANT-B1P-01-T3 | correct | The corner one, please, it's quieter there.
+CONV-RESTAURANT-B1P-01-T3 | wrong | By the door is fine.
+CONV-RESTAURANT-B1P-01-T4 | correct | Orange juice with no ice, please.
+CONV-RESTAURANT-B1P-01-T4 | wrong | A glass of red wine, please.
+CONV-RESTAURANT-B1P-01-T5 | correct | Yes, some tap water, please.
+CONV-RESTAURANT-B1P-02-T2 | correct | A green salad, please.
+CONV-RESTAURANT-B1P-02-T2 | wrong | Chips, please.
+CONV-RESTAURANT-B1P-02-T4 | correct | Only a little, thanks.
+CONV-RESTAURANT-B1P-03-T2 | correct | The chicken salad, please. Are there any nuts in it?
+CONV-RESTAURANT-B1P-03-T6 | correct | That's OK, we'll share it.
+CONV-RESTAURANT-B2P-01-T2 | correct | I don't think we ordered this bottle of wine.
+CONV-RESTAURANT-B2P-01-T3 | correct | Separately, please.
+CONV-RESTAURANT-B2P-01-T3 | wrong | Together, please.
+CONV-RESTAURANT-B2P-01-T5 | correct | Is the service charge included?
+CONV-RESTAURANT-B2P-02-T2 | correct | We've waited fifty minutes, although we were promised twenty.
+CONV-RESTAURANT-B2P-02-T2 | wrong | We only waited five minutes.
+CONV-RESTAURANT-B2P-03-T2 | correct | Fine, but two guests are vegan, so the menu needs to be adapted.
+CONV-RESTAURANT-B2P-03-T2 | wrong | Fine, everyone eats everything.
+CONV-RESTAURANT-B2P-03-T4 | correct | Is the deposit refundable in case we cancel?
+CONV-RESTAURANT-B2P-03-T7 | correct | Under Novák, please.
+CONV-RESTAURANT-B2P-03-T7 | wrong | Put it under Smith.

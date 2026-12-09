@@ -1,0 +1,546 @@
+{
+	"areas": {
+		"airport": {
+			"ambient": [
+				0.0838999971747398,
+				0.122000001370907,
+				0.155200004577637
+			],
+			"bakes": {
+				"mobile": {
+					"ambient_added": [
+						0.0838999971747398,
+						0.122000001370907,
+						0.155200004577637
+					],
+					"area": "airport",
+					"direct_lights": 3,
+					"layers": 3,
+					"lightmap": "Bake_mobile",
+					"path": "res://assets/lightmaps/airport_mobile.lmbake",
+					"probes_with_ambient": 146,
+					"seconds": 1.817,
+					"size": [
+						256,
+						256
+					],
+					"textures": 1,
+					"users": 43
+				},
+				"pc": {
+					"ambient_added": [
+						0.0838999971747398,
+						0.122000001370907,
+						0.155200004577637
+					],
+					"area": "airport",
+					"direct_lights": 0,
+					"layers": 20,
+					"lightmap": "Bake_pc",
+					"path": "res://assets/lightmaps/airport_pc.lmbake",
+					"probes_with_ambient": 146,
+					"seconds": 3.447,
+					"size": [
+						256,
+						256
+					],
+					"textures": 1,
+					"users": 43
+				}
+			},
+			"casters": 0.0,
+			"context": 4.0,
+			"generated_uv2": 25.0,
+			"lights": [
+				{
+					"class": "OmniLight3D",
+					"color": "fff1e0",
+					"direct_pc": false,
+					"energy": 1.60000002384186,
+					"position": "Vector3(16.5, 3.1000001, 12.500001)"
+				},
+				{
+					"class": "OmniLight3D",
+					"color": "fff1e0",
+					"direct_pc": false,
+					"energy": 1.60000002384186,
+					"position": "Vector3(3.5000002, 3.1000001, 11.000001)"
+				},
+				{
+					"class": "OmniLight3D",
+					"color": "fff1e0",
+					"direct_pc": false,
+					"energy": 1.60000002384186,
+					"position": "Vector3(7.5000005, 3.1000001, 15.500001)"
+				}
+			],
+			"settings": {
+				"mobile": {
+					"directional": false,
+					"max_texture_size": 4096.0,
+					"texel_scale": 1.5
+				},
+				"pc": {
+					"directional": true,
+					"max_texture_size": 4096.0,
+					"texel_scale": 2.0
+				}
+			},
+			"users": [
+				"k297fae6cff8546a5",
+				"k2ceae55d95bf3b3c",
+				"k2e9703b35576bebf",
+				"k383cbcf14882221e",
+				"k38e22199be0e8343",
+				"k3ff11adbead91292",
+				"k4a565b6b1e44a14e",
+				"k509a744557e1951d",
+				"k50dc8b482fd9897b",
+				"k584c2d5787e747ef",
+				"k5b6c0c251ca48128",
+				"k5f6a7f27a9173687",
+				"k600974040bd1ded7",
+				"k629ef394ae8338f2",
+				"k65329f7964cbfc9b",
+				"k65af28d7517b36da",
+				"k6dbda417e8f636fe",
+				"k74791336bf799abd",
+				"k791c7cbaa42157be",
+				"k79c42284bca0126c",
+				"k8b62baa234d723c8",
+				"kaae47dfb100e0432",
+				"kadc03ba3e319c0bb",
+				"kb3e6af91bdbbc980",
+				"kb5dde9b3592ab300",
+				"kbb27e633da615765",
+				"kbc09285e95463992",
+				"kbe10b02afff292d1",
+				"kbf3435b08ec50062",
+				"kc7ceced099ca9cf3",
+				"kcbb12ed3423bf41a",
+				"kce21071e3ebc25a7",
+				"kcec6cdc477fb0d24",
+				"kdbab476637a4eaea",
+				"kdbbcd09a47a7bf89",
+				"kdee6ae4cbc3d28d9",
+				"ke0be9d8b2a595cda",
+				"ke9109bdb18ea1102",
+				"kfeaceb74f6a5fbbf"
+			]
+		},
+		"hotel": {
+			"ambient": [
+				0.0838999971747398,
+				0.122000001370907,
+				0.155200004577637
+			],
+			"bakes": {
+				"mobile": {
+					"ambient_added": [
+						0.0838999971747398,
+						0.122000001370907,
+						0.155200004577637
+					],
+					"area": "hotel",
+					"direct_lights": 3,
+					"layers": 4,
+					"lightmap": "Bake_mobile",
+					"path": "res://assets/lightmaps/hotel_mobile.lmbake",
+					"probes_with_ambient": 146,
+					"seconds": 2.114,
+					"size": [
+						256,
+						256
+					],
+					"textures": 1,
+					"users": 83
+				},
+				"pc": {
+					"ambient_added": [
+						0.0838999971747398,
+						0.122000001370907,
+						0.155200004577637
+					],
+					"area": "hotel",
+					"direct_lights": 0,
+					"layers": 20,
+					"lightmap": "Bake_pc",
+					"path": "res://assets/lightmaps/hotel_pc.lmbake",
+					"probes_with_ambient": 146,
+					"seconds": 3.308,
+					"size": [
+						256,
+						256
+					],
+					"textures": 1,
+					"users": 83
+				}
+			},
+			"casters": 0.0,
+			"context": 4.0,
+			"generated_uv2": 49.0,
+			"lights": [
+				{
+					"class": "OmniLight3D",
+					"color": "fff1e0",
+					"direct_pc": false,
+					"energy": 1.60000002384186,
+					"position": "Vector3(16.5, 3.1000001, 12.500001)"
+				},
+				{
+					"class": "OmniLight3D",
+					"color": "fff1e0",
+					"direct_pc": false,
+					"energy": 1.60000002384186,
+					"position": "Vector3(3.5000002, 3.1000001, 11.000001)"
+				},
+				{
+					"class": "OmniLight3D",
+					"color": "fff1e0",
+					"direct_pc": false,
+					"energy": 1.60000002384186,
+					"position": "Vector3(7.5000005, 3.1000001, 15.500001)"
+				}
+			],
+			"settings": {
+				"mobile": {
+					"directional": false,
+					"max_texture_size": 4096.0,
+					"texel_scale": 1.5
+				},
+				"pc": {
+					"directional": true,
+					"max_texture_size": 4096.0,
+					"texel_scale": 2.0
+				}
+			},
+			"users": [
+				"k030b7eb04b6042f7",
+				"k034f8695f481a281",
+				"k041b9784115e70e8",
+				"k04ee3693aee9bc1f",
+				"k0523aada185e796b",
+				"k06799979886338ce",
+				"k07a6310492de8b69",
+				"k09c85ae502c8db52",
+				"k0d91d72c2f0e4d70",
+				"k0ff95e4ae674d611",
+				"k1430d961a908e9fa",
+				"k144ae9b5c8dd0b92",
+				"k168f7a43b3f46d44",
+				"k1d8fc33bcc35ea00",
+				"k1dbe7035b92e013d",
+				"k1ddae72105028d84",
+				"k1fc64f6c62c89f39",
+				"k26169b721e917473",
+				"k383cbcf14882221e",
+				"k3914ae6f749aadf7",
+				"k3a2da27187694855",
+				"k3f74028a296974d1",
+				"k431c799209e222e2",
+				"k442dd5d17d2d49b8",
+				"k4757bb578401e323",
+				"k48753dcd4d50be2b",
+				"k48b731b3b0919977",
+				"k5107834c60e9ccf2",
+				"k518237528528ba7f",
+				"k521de6dafb5dc332",
+				"k53942a8a0a718a8e",
+				"k53dd498fc71871ef",
+				"k54d82a49e4137e59",
+				"k56a25a59fdc13ff2",
+				"k5a1a59ccdfd5d7c5",
+				"k5b08e1284ec7062e",
+				"k5de90519146bc9c0",
+				"k64de58b9ec621760",
+				"k69673555ba5aa4f9",
+				"k6dc1381ad28f611e",
+				"k72c59d6d0921a8d0",
+				"k73b8ba91a51a0715",
+				"k750614db6a2c13f9",
+				"k7b21b97ece18f4fc",
+				"k80e4406218574bcd",
+				"k87005c98157f5b41",
+				"k873a0fb959973c57",
+				"k8a75943cc2a6caa9",
+				"k8b9a3d2362cc93b3",
+				"k8f07ac0fcaa3122e",
+				"k9b30888991971bb4",
+				"ka05a4515c5fb319d",
+				"ka671120d4bfb4416",
+				"ka6b79587949690ef",
+				"ka7b1eebaf4f7ded4",
+				"ka7daced6f2a4fc2a",
+				"ka9b3a94edfe1a525",
+				"kaaaeed8603458406",
+				"kabfd71c5ab9e60d0",
+				"kafd307d2441f4cdd",
+				"kb022c1389082e982",
+				"kb0b4af53b5d141b1",
+				"kb566aaaeca02c12f",
+				"kbc302cdb4e37be26",
+				"kbd9391dfbc0252f3",
+				"kbfedd62a6784e849",
+				"kc6476d430a8535f9",
+				"kccadab4e92e9aa13",
+				"kce21071e3ebc25a7",
+				"kda582a8c7af94f62",
+				"kdba81f49506e685f",
+				"kdbab476637a4eaea",
+				"ke29a68d9283a8ac3",
+				"kee966d90dc2f7cbd",
+				"kf265eca9bbed830a",
+				"kf30c457dee6550ba",
+				"kf5baab95dbf55de6",
+				"kf78879f36f3f7365",
+				"kf79e317f2c5d35cd"
+			]
+		},
+		"restaurant": {
+			"ambient": [
+				0.0838999971747398,
+				0.122000001370907,
+				0.155200004577637
+			],
+			"bakes": {
+				"mobile": {
+					"ambient_added": [
+						0.0838999971747398,
+						0.122000001370907,
+						0.155200004577637
+					],
+					"area": "restaurant",
+					"direct_lights": 3,
+					"layers": 4,
+					"lightmap": "Bake_mobile",
+					"path": "res://assets/lightmaps/restaurant_mobile.lmbake",
+					"probes_with_ambient": 146,
+					"seconds": 2.213,
+					"size": [
+						256,
+						256
+					],
+					"textures": 1,
+					"users": 56
+				},
+				"pc": {
+					"ambient_added": [
+						0.0838999971747398,
+						0.122000001370907,
+						0.155200004577637
+					],
+					"area": "restaurant",
+					"direct_lights": 0,
+					"layers": 8,
+					"lightmap": "Bake_pc",
+					"path": "res://assets/lightmaps/restaurant_pc.lmbake",
+					"probes_with_ambient": 146,
+					"seconds": 3.272,
+					"size": [
+						512,
+						512
+					],
+					"textures": 1,
+					"users": 56
+				}
+			},
+			"casters": 0.0,
+			"context": 4.0,
+			"generated_uv2": 28.0,
+			"lights": [
+				{
+					"class": "OmniLight3D",
+					"color": "fff1e0",
+					"direct_pc": false,
+					"energy": 1.60000002384186,
+					"position": "Vector3(16.5, 3.1000001, 12.500001)"
+				},
+				{
+					"class": "OmniLight3D",
+					"color": "fff1e0",
+					"direct_pc": false,
+					"energy": 1.60000002384186,
+					"position": "Vector3(3.5000002, 3.1000001, 11.000001)"
+				},
+				{
+					"class": "OmniLight3D",
+					"color": "fff1e0",
+					"direct_pc": false,
+					"energy": 1.60000002384186,
+					"position": "Vector3(7.5000005, 3.1000001, 15.500001)"
+				}
+			],
+			"settings": {
+				"mobile": {
+					"directional": false,
+					"max_texture_size": 4096.0,
+					"texel_scale": 1.5
+				},
+				"pc": {
+					"directional": true,
+					"max_texture_size": 4096.0,
+					"texel_scale": 2.0
+				}
+			},
+			"users": [
+				"k009a60081c45d127",
+				"k093ba498d400e04d",
+				"k0be4634389824122",
+				"k0c454a734b379ae1",
+				"k0c50ebfebc66d99e",
+				"k0fb5013079b1fbe1",
+				"k1078f6ae0e683633",
+				"k13a4dfade14dbbc0",
+				"k17abe0862210f9e4",
+				"k18356eee689392f4",
+				"k1994cb9d9ff33bd5",
+				"k1a4491eaa4ec3478",
+				"k1ba1553fe829a19c",
+				"k1de064e77ec95ac4",
+				"k1ed98dcd17198a35",
+				"k30f555ad0949218a",
+				"k31d339064fb2253c",
+				"k343d2fc5114e173b",
+				"k383cbcf14882221e",
+				"k3d11f1b7f5e115d9",
+				"k4130b6cd28db1458",
+				"k4eeef2ac8cce96de",
+				"k52d29d366e3439e7",
+				"k59692471a8578539",
+				"k5f62f5831b693cc9",
+				"k62b3b13c0911d81c",
+				"k66196de8509dc26e",
+				"k72a494302eb9748c",
+				"k7db40cbabacd3c8e",
+				"k83fd21759da54cad",
+				"k8cba7fdaeb24ed6c",
+				"k97e0c7b2a425b2af",
+				"k991b670488c9350f",
+				"k9d968271dff9b8a5",
+				"kb2f4221a16ce0c3c",
+				"kb49e3d80e7b2fc78",
+				"kb7cfa647fdfe996e",
+				"kbbc59cabede317f1",
+				"kc2a06c0897d8f5cc",
+				"kc3231807d62d6a0a",
+				"kc51edcb29195622e",
+				"kce21071e3ebc25a7",
+				"kd3a5db7264022b06",
+				"kd425e61ef14df912",
+				"kd73d640507e16b96",
+				"kdadebe56015a1cbe",
+				"kea76d1bcec15de62",
+				"kede7376865a38145",
+				"keff851acc6bdeaa4",
+				"kf48288ac079e2903",
+				"kf80325e56b474b5d",
+				"kfb4ad39b0ef1120f"
+			]
+		},
+		"world": {
+			"ambient": [
+				0.0838999971747398,
+				0.122000001370907,
+				0.155200004577637
+			],
+			"bakes": {
+				"mobile": {
+					"ambient_added": [
+						0.0838999971747398,
+						0.122000001370907,
+						0.155200004577637
+					],
+					"area": "world",
+					"direct_lights": 3,
+					"layers": 2,
+					"lightmap": "Bake_mobile",
+					"path": "res://assets/lightmaps/world_mobile.lmbake",
+					"probes_with_ambient": 162,
+					"seconds": 1.878,
+					"size": [
+						512,
+						512
+					],
+					"textures": 1,
+					"users": 24
+				},
+				"pc": {
+					"ambient_added": [
+						0.0838999971747398,
+						0.122000001370907,
+						0.155200004577637
+					],
+					"area": "world",
+					"direct_lights": 0,
+					"layers": 16,
+					"lightmap": "Bake_pc",
+					"path": "res://assets/lightmaps/world_pc.lmbake",
+					"probes_with_ambient": 162,
+					"seconds": 6.189,
+					"size": [
+						512,
+						512
+					],
+					"textures": 1,
+					"users": 24
+				}
+			},
+			"casters": 9.0,
+			"context": 0.0,
+			"generated_uv2": 1.0,
+			"lights": [
+				{
+					"class": "OmniLight3D",
+					"color": "fff1e0",
+					"direct_pc": false,
+					"energy": 1.60000002384186,
+					"position": "Vector3(16.5, 3.1000001, 12.500001)"
+				},
+				{
+					"class": "OmniLight3D",
+					"color": "fff1e0",
+					"direct_pc": false,
+					"energy": 1.60000002384186,
+					"position": "Vector3(3.5000002, 3.1000001, 11.000001)"
+				},
+				{
+					"class": "OmniLight3D",
+					"color": "fff1e0",
+					"direct_pc": false,
+					"energy": 1.60000002384186,
+					"position": "Vector3(7.5000005, 3.1000001, 15.500001)"
+				}
+			],
+			"settings": {
+				"mobile": {
+					"directional": false,
+					"max_texture_size": 4096.0,
+					"texel_scale": 1.5
+				},
+				"pc": {
+					"directional": true,
+					"max_texture_size": 4096.0,
+					"texel_scale": 2.0
+				}
+			},
+			"users": [
+				"k021aa93d47280c76",
+				"k25e24f9420204ccb",
+				"k34a8f76667aa60ff",
+				"k368de69885ffdcd8",
+				"k4ee3e87b12668df3",
+				"k578a2082533caba8",
+				"k67bb06915cb7eb9b",
+				"k8c086478034712ab",
+				"k948794b11e5a6047",
+				"kaece0cfdc55e1289",
+				"kba344d338ddf5ab1",
+				"kd3acb624a5ab1c70",
+				"kdad00d23060e078c",
+				"keb62c08c75a57e60",
+				"kece2a9426293bd93"
+			]
+		}
+	},
+	"godot": "4.7.2-stable (official)"
+}

@@ -1,0 +1,31 @@
+# Prostředí učebny 04 a jeho postavy. Jak upravovat: ../JAK-UPRAVOVAT.txt
+# ikona: bell / plane / plate; oblečení a hlas postav jsou dané modely a nahrávkami ve hře.
+
+PROSTŘEDÍ: airport
+název: Letiště
+ikona: plane
+popis: Letiště: check-in s nadváhou, orientace v terminálu, bezpečnostní kontrola, zpoždění a přestupy, zrušený let a ztracené zavazadlo.
+
+POSTAVA: sophie
+jméno: Sophie
+role: Check-in
+oblečení: checkin
+hlas: jenny
+
+POSTAVA: grace
+jméno: Grace
+role: Information
+oblečení: service
+hlas: jenny
+
+POSTAVA: daniel
+jméno: Daniel
+role: Security
+oblečení: security
+hlas: jenny_low
+
+POSTAVA: noah
+jméno: Noah
+role: Baggage Services
+oblečení: service
+hlas: jenny_low

@@ -1,0 +1,326 @@
+# Rozhovor učebny 04 / Konverzace v angličtině. Jak upravovat: ../JAK-UPRAVOVAT.txt
+# Řádky začínající # hra přeskočí. ID za ROZHOVOR a TAH neměň: drží uložené výsledky a hlas.
+
+ROZHOVOR: CONV-RESTAURANT-B1P-02
+úroveň: B1+
+postava: james
+místo: restaurant_order | Stůl pro objednávání
+název: Objednávka z lístku
+zadání: Objednej hlavní jídlo a přílohu podle karty, vyber omáčku, řekni, kolik chleba chceš, odmítni dezert, potvrď objednávku a domluv kávu po jídle.
+karta: Hlavní jídlo: {main_cs}; příloha: {side_cs}; omáčka: {sauce_cs}. Houby nemáš rád/a. Chleba chceš jen trochu. Dezert nechceš, jen kávu — a tu až po jídle.
+
+# Cíle pro Volný rozhovor s AI: ID | povinný/nepovinný | česky pro studenta | anglicky pro AI
+cíl AI: main | povinný | Objednej hlavní jídlo z karty ({main_cs}). | Order the main dish matching {main_key} and no conflicting main dish.
+cíl AI: side | povinný | Vyber přílohu z karty ({side_cs}). | Order the side specified by {side_key} and no conflicting side.
+cíl AI: sauce | nepovinný | Požádej o omáčku podle karty ({sauce_cs}). | Ask for the {sauce} sauce.
+cíl AI: dessert | povinný | Odmítni dezert. | Politely decline dessert, including without prompting when the meal is already being ordered.
+cíl AI: coffee | povinný | Objednej kávu až po jídle. | Request coffee and specify that it is to be served after the meal.
+
+# Údaje karty: první varianta je pro Učím se, Zkouška losuje ze všech. V textech jako {klíč}.
+ÚDAJE KARTY: 1
+main = the grilled chicken
+main_cs = grilované kuře
+main_key = chicken
+main_wrong = the fish and chips
+side = a green salad
+side_key = salad
+side_wrong = some chips
+side_wrong_key = chips
+side_cs = zeleninový salát
+sauce = garlic
+sauce_wrong = pepper
+sauce_cs = česneková
+
+ÚDAJE KARTY: 2
+main = the fish and chips
+main_cs = ryba s hranolky
+main_key = fish
+main_wrong = the grilled chicken
+side = some peas
+side_key = peas
+side_wrong = a green salad
+side_wrong_key = salad
+side_cs = hrášek
+sauce = pepper
+sauce_wrong = garlic
+sauce_cs = pepřová
+
+ÚDAJE KARTY: 3
+main = the grilled chicken
+main_cs = grilované kuře
+main_key = chicken
+main_wrong = the tomato soup
+side = some roast potatoes
+side_key = potatoes|potato
+side_wrong = some peas
+side_wrong_key = peas
+side_cs = pečené brambory
+sauce = garlic
+sauce_wrong = pepper
+sauce_cs = česneková
+
+
+TAH: T1
+úroveň: B1+
+replika: Are you ready to order, or would you like me to recommend something?
+překlad: Můžete si objednat, nebo vám mám něco doporučit?
+témata: GR-A2-WOULD-LIKE, GR-B1-PRESENT-PERFECT, VOC-REST-ORDERING
+nápověda: Objednávka: I'd like the … , please. I've heard it's very good = slyšel/a jsem, že je výborné (předpřítomný čas). Houby na kartě nechceš.
+
+SPRÁVNĚ: I think we're ready, thanks. I'd like {main}, please — I've heard it's very good here.
+  proč: Objednávka s I'd like, jídlo podle karty a předpřítomný čas (I've heard).
+  reakce: Excellent choice.
+
+ŠPATNĚ: I think we're ready. I'd like the wild mushroom risotto with parmesan, please — I've heard it's very good here.
+  proč: Houby nemáš rád/a.
+  reakce: The risotto has a lot of mushrooms — is that all right?
+
+ŠPATNĚ: Not yet. Could you come back in about an hour?
+  proč: Hodina je příliš; podle karty jsi připraven/a.
+  reakce: An hour? Er… of course.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Objednej si hlavní jídlo.
+musí obsahovat: {main_key}
+nesmí obsahovat: mushroom | risotto | hour
+příklad správně: I'll have {main}, please.
+příklad správně: Can I have {main}? I've heard it's good.
+příklad špatně: The mushroom risotto, please.
+příklad špatně: Come back in an hour.
+
+
+TAH: T2
+úroveň: B1+
+replika: Excellent choice. Would you like a side dish with that?
+překlad: Výborná volba. Dáte si k tomu přílohu?
+témata: GR-A2-SOME-ANY, GR-A2-CAN-COULD, VOC-REST-ORDERING
+nápověda: Could I have …? = Mohl/a bych dostat …? Přílohu vyber podle karty.
+
+SPRÁVNĚ: Yes, could I have {side} with it, please? That would be perfect.
+  proč: Zdvořilá prosba (could) a příloha z karty.
+  reakce: Of course.
+
+ŠPATNĚ: Yes, could I have {side_wrong} with it, please?
+  proč: Příloha nesouhlasí s kartou.
+  reakce: {side_wrong}? Are you sure?
+
+ŠPATNĚ: No, thanks. Just the main course for me — I'm honestly not very hungry tonight.
+  proč: Na kartě přílohu chceš.
+  reakce: All right.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, jakou přílohu chceš.
+musí obsahovat: {side_key}
+nesmí obsahovat: {side_wrong_key}
+příklad správně: {side}, please.
+příklad správně: Can I get {side} with it?
+příklad špatně: {side_wrong}, please.
+příklad špatně: No side dish.
+
+
+TAH: T8
+úroveň: B1+
+replika: The side dish comes plain. We can add mushrooms if you like. Which version would you prefer?
+překlad: Příloha se podává bez přísad. Můžeme do ní přidat houby. Kterou variantu si dáte?
+témata: GR-A2-WOULD-LIKE, FN-AGREE-DECLINE, VOC-REST-ORDERING
+nápověda: S pomocí I'd like… nebo I'd prefer… požádej o základní variantu bez hub.
+
+SPRÁVNĚ: I'd prefer it plain, without any mushrooms, please.
+  proč: Bez hub odpovídá kartě.
+  reakce: Certainly, I'll leave the side as it comes.
+
+ŠPATNĚ: I'd like mushrooms added, please. I enjoy them with almost every meal and don't mind paying a little extra.
+  proč: Houby podle karty nemáš rád/a.
+  reakce: I can leave the mushrooms off if you prefer.
+
+ŠPATNĚ: Could you skip the side dish completely and bring a second portion of the sauce instead?
+  proč: Přílohu chceš, jen do ní nechceš přidat houby.
+  reakce: We can still serve the side dish plain.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, že chceš přílohu bez hub.
+musí obsahovat: plain | no mushrooms | without mushrooms | without any mushrooms | skip the mushrooms | leave the mushrooms out
+nesmí obsahovat: mushrooms added | extra mushrooms | skip the side
+zápor nevadí: ano
+příklad správně: Plain for me, please. Could you leave the mushrooms out?
+příklad správně: I'd like the side dish with no mushrooms, thanks.
+příklad špatně: Please add some mushrooms.
+příklad špatně: Skip the side dish altogether.
+
+
+TAH: T3
+úroveň: B1+
+replika: Would you like garlic sauce or pepper sauce with it? The pepper sauce is a bit spicier.
+překlad: Chcete k tomu česnekovou, nebo pepřovou omáčku? Pepřová je trochu pálivější.
+témata: GR-A2-COMPARATIVES, VOC-REST-ORDERING
+nápověda: Krátká přídavná jména se stupňují -er (spicy → spicier), ne more spicier. Compared to = ve srovnání s.
+
+SPRÁVNĚ: The {sauce} sauce, please. How spicy is it compared to the other one?
+  proč: Omáčka podle karty a otázka na srovnání.
+  reakce: Neither of them is very hot.
+
+ŠPATNĚ GRAMATICKY: The {sauce} sauce, please. Is it more spicier than the other one?
+  proč: Gramatická chyba: spicier už je 2. stupeň, more spicier je dvojí stupňování.
+  reakce: Spicier? Neither is very hot.
+
+ŠPATNĚ: The {sauce_wrong} sauce, please — the spicier the better, as far as I'm concerned.
+  proč: Omáčka nesouhlasí s kartou.
+  reakce: {sauce_wrong}? All right.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Vyber omáčku.
+musí obsahovat: {sauce}
+nesmí obsahovat: {sauce_wrong}
+příklad správně: {sauce} sauce, please.
+příklad správně: I'll have the {sauce} one.
+příklad špatně: The {sauce_wrong} sauce.
+příklad špatně: No sauce.
+
+
+TAH: T4
+úroveň: B1+
+replika: Neither of them is very hot, don't worry. How much bread would you like with your meal?
+překlad: Ani jedna není moc pálivá, nebojte. Kolik chleba chcete k jídlu?
+témata: GR-A2-QUANTIFIERS, GR-A2-COUNTABLE
+nápověda: Bread je nepočitatelné: how much bread, a little (trochu), not too much (ne moc).
+
+SPRÁVNĚ: Just a little, please — not too much, or I won't have room for the main course.
+  proč: Nepočitatelné bread s a little a not too much — přesně podle karty.
+  reakce: Of course.
+
+ŠPATNĚ: I'd like two kilos of bread to take home, please.
+  proč: Přehnané množství, chceš jen trochu.
+  reakce: Two kilos? That's a lot of bread!
+
+ŠPATNĚ: Bread? No, thanks — I'm not hungry at all.
+  proč: Objednáváš jídlo, takže hlad máš.
+  reakce: Oh, I see. No bread, then.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, kolik chleba chceš.
+musí obsahovat: little | bit | small | slice | piece | one
+nesmí obsahovat: kilo | kilos | not hungry
+příklad správně: Just a little bread, not too much.
+příklad správně: Only a small piece, or I won't have room.
+příklad špatně: Two kilos of bread.
+příklad špatně: I'm not hungry.
+
+
+TAH: T5
+úroveň: B1+
+replika: Perfect. And would you like a dessert? The apple pie is homemade.
+překlad: Výborně. A dáte si dezert? Jablečný koláč je domácí.
+témata: FN-AGREE-DECLINE, GR-A2-WOULD-LIKE
+nápověda: Zdvořile odmítni a řekni, co chceš: It sounds tempting, but I'll skip dessert. I'd love a coffee, though.
+
+SPRÁVNĚ: It sounds tempting, but I'll skip dessert, thanks. I'd love a coffee, though.
+  proč: Zdvořile odmítneš dezert a objednáš kávu podle karty.
+  reakce: Lovely.
+
+ŠPATNĚ: Yes, I'd like the apple pie with cream and a big coffee.
+  proč: Dezert nechceš.
+  reakce: Great, the apple pie it is.
+
+ŠPATNĚ: No, thanks. And no coffee either — it keeps me awake.
+  proč: Kávu chceš.
+  reakce: All right, nothing else.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Odmítni dezert a objednej kávu.
+musí obsahovat: coffee
+nesmí obsahovat: apple pie | pie | no coffee
+příklad správně: Just a coffee, please.
+příklad správně: No dessert, thanks, only a coffee.
+příklad špatně: The apple pie, please.
+příklad špatně: No coffee either.
+
+
+TAH: T9
+úroveň: B2+
+replika: Supposing the coffee were ready before your main course came out, would you still want us to bring it straight away?
+překlad: Kdyby káva byla hotová ještě před hlavním chodem, chcete ji i tak přinést hned?
+témata: GR-B2-SECOND-CONDITIONAL, GR-B2-DIPLOMATIC, VOC-REST-ORDERING
+nápověda: Na hypotetickou nabídku odpověz pomocí I'd appreciate it if you… a uveď, že kávu chceš až po jídle.
+
+SPRÁVNĚ: I'd appreciate it if you could keep the coffee until after the meal, thanks.
+  proč: Zdvořile vysvětlíš, že ani hotovou kávu nechceš k hlavnímu chodu.
+  reakce: I'll ask for it to be made after you've eaten.
+
+ŠPATNĚ: Bring the coffee as soon as it's made, please. I'd like it on the table before the kitchen sends the main course out.
+  proč: Na kartě je káva až po jídle.
+  reakce: I can bring it after the meal, if that suits you better.
+
+ŠPATNĚ: Please cancel the coffee entirely and bring the apple pie with the main course instead, so it all comes out together.
+  proč: Chceš kávu a dezert jsi odmítl/a.
+  reakce: We can keep the coffee on the order.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Požádej, aby kávu podali až po jídle.
+musí obsahovat: coffee | it
+musí obsahovat: after | later
+musí obsahovat: meal | food | main | eaten | finished
+nesmí obsahovat: cancel the coffee | apple pie | before the kitchen
+příklad správně: Please bring the coffee after I've finished my meal.
+příklad správně: I'd be grateful if you brought it after the main course.
+příklad špatně: Please bring the coffee with the meal.
+příklad špatně: I'd like the apple pie instead of coffee.
+
+
+TAH: T6
+úroveň: B2+
+replika: Lovely. So that's {main} with {side} and the {sauce} sauce, followed by a coffee.
+překlad: Dobře. Takže {main_cs} s přílohou a omáčkou a potom káva.
+témata: FN-CLARIFY, FN-POLITE-REQUEST
+nápověda: Potvrď objednávku a zdvořile uprav detail: Could I have the coffee after the meal rather than with it?
+
+SPRÁVNĚ: Yes, that's right. Could I have the coffee after the meal, rather than with it?
+  proč: Potvrdíš objednávku a zdvořile upřesníš kávu podle karty.
+  reakce: Of course.
+
+ŠPATNĚ: No, I ordered the mushroom risotto, didn't I?
+  proč: Objednal/a sis něco jiného.
+  reakce: Are you sure? You said {main}.
+
+ŠPATNĚ: Yes, and the apple pie too, please — I've changed my mind.
+  proč: Dezert nechceš.
+  reakce: Oh, so you'd like the pie after all?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Potvrď objednávku a řekni, kdy chceš kávu.
+musí obsahovat: yes | right | correct | perfect | exactly
+musí obsahovat: after | later | end
+nesmí obsahovat: risotto | pie
+příklad správně: Yes, that's correct, but the coffee after the meal, please.
+příklad správně: That's right, thanks. Coffee at the end, please.
+příklad špatně: No, the mushroom risotto.
+příklad špatně: And the apple pie too.
+
+
+TAH: T7
+úroveň: B1+
+replika: Of course — I'll bring it after your meal. Is there anything else I can get you?
+překlad: Samozřejmě — přinesu ji po jídle. Mohu vám ještě něco přinést?
+témata: FN-THANKS, FN-REGISTER
+nápověda: Zdvořilé ukončení objednávky: That's everything for now. Ocenění: You've been very helpful.
+cedule: Coffee after the meal
+
+SPRÁVNĚ: No, that's everything for now. Thank you, you've been very helpful.
+  proč: Zdvořile ukončíš objednávku a oceníš obsluhu.
+  reakce: My pleasure.
+
+ŠPATNĚ: Yes — could you make the kitchen hurry up? We haven't got all night.
+  proč: Na kartě nespěcháš; pohánět kuchyni je nezdvořilé.
+  reakce: I'll see what I can do.
+
+ŠPATNĚ: No. And I hope the food is better than it was last time.
+  proč: Zbytečně kousavé; na kartě nic takového není.
+  reakce: I'm sorry to hear that. I'll make sure it's perfect.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, že je to vše, a poděkuj.
+musí obsahovat: everything | all | thank | thanks | helpful
+nesmí obsahovat: hurry | last time
+příklad správně: No, that's all for now, thank you.
+příklad správně: That's everything, thanks for your help.
+příklad špatně: Make the kitchen hurry up.
+příklad špatně: I hope the food is better than last time.

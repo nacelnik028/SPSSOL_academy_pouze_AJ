@@ -1,0 +1,19 @@
+# Prostředí učebny 04 a jeho postavy. Jak upravovat: ../JAK-UPRAVOVAT.txt
+# ikona: bell / plane / plate; oblečení a hlas postav jsou dané modely a nahrávkami ve hře.
+
+PROSTŘEDÍ: restaurant
+název: Restaurace
+ikona: plate
+popis: Restaurace: stůl bez rezervace, objednávka s doporučením, alergie, chyba na účtu a placení, stížnost a skupinová rezervace.
+
+POSTAVA: james
+jméno: James
+role: Waiter
+oblečení: waiter
+hlas: jenny_low
+
+POSTAVA: lucy
+jméno: Lucy
+role: Restaurant Manager
+oblečení: restaurant_manager
+hlas: jenny

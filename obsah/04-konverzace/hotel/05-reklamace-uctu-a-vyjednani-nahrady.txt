@@ -1,0 +1,353 @@
+# Rozhovor učebny 04 / Konverzace v angličtině. Jak upravovat: ../JAK-UPRAVOVAT.txt
+# Řádky začínající # hra přeskočí. ID za ROZHOVOR a TAH neměň: drží uložené výsledky a hlas.
+
+ROZHOVOR: CONV-HOTEL-B2P-02
+úroveň: B2+
+postava: oliver
+místo: hotel_billing | Stolek vedoucího směny
+název: Reklamace účtu a vyjednání náhrady
+zadání: Diplomaticky reklamuj neoprávněnou položku na účtu a vyjednej přiměřenou náhradu za potíže během pobytu.
+karta: Na účtu je položka „{charge_cs}“ ({amount_cs}), kterou jsi nečerpal/a — v úterý večer jsi byl/a na koncertě. Během pobytu jsi měl/a problém: {issue_cs}; hned první den jsi to nahlásil/a a ujistili tě, že to do rána vyřeší. Chceš položku odečíst a jako náhradu {wish_cs}.
+
+# Cíle pro Volný rozhovor s AI: ID | povinný/nepovinný | česky pro studenta | anglicky pro AI
+cíl AI: bill | povinný | Reklamuj položku na účtu ({charge_cs}). | Dispute the charge for {charge_key} as something you did not order or use.
+cíl AI: concert | povinný | Vysvětli, že jsi byl/a v úterý večer na koncertě. | Explain why the disputed charge cannot be yours: you were at a concert on Tuesday evening.
+cíl AI: issue | povinný | Popiš druhý problém ({issue_cs}). | Report the second complaint involving {issue_key}.
+cíl AI: redress | povinný | Navrhni náhradu podle karty ({wish_cs}). | Diplomatically ask for the specific remedy indicated by {wish_key}.
+cíl AI: thanks | nepovinný | Poděkuj za řešení reklamace. | Thank the receptionist for dealing with the complaint.
+
+# Údaje karty: první varianta je pro Učím se, Zkouška losuje ze všech. V textech jako {klíč}.
+ÚDAJE KARTY: 1
+charge = two dinners in the restaurant
+charge_key = dinner|dinners
+charge_cs = dvě večeře v restauraci
+amount_cs = 60 £
+issue = the noisy building work next door
+issue_key = building|noise|noisy
+issue_cs = hlučná stavba vedle hotelu
+wish = a discount on last night's room
+wish_key = discount
+wish_cs = slevu na poslední noc
+
+ÚDAJE KARTY: 2
+charge = a minibar bill
+charge_key = minibar
+charge_cs = účet za minibar
+amount_cs = 45 £
+issue = the broken lift
+issue_key = lift|elevator
+issue_cs = porouchaný výtah
+wish = free breakfast for the whole stay
+wish_key = breakfast
+wish_cs = snídani zdarma za celý pobyt
+
+ÚDAJE KARTY: 3
+charge = a spa treatment
+charge_key = spa|treatment
+charge_cs = procedura ve spa
+amount_cs = 70 £
+issue = the lack of hot water
+issue_key = hot water|water
+issue_cs = chybějící teplá voda
+wish = a partial refund
+wish_key = refund
+wish_cs = částečné vrácení peněz
+
+
+TAH: T1
+úroveň: B2+
+replika: Good morning. I'm Oliver, the duty manager. I understand there's a problem with your bill?
+překlad: Dobré ráno. Jsem Oliver, službu konající manažer. Prý je problém s vaším účtem?
+témata: GR-B2-DIPLOMATIC, FN-COMPLAINT, VOC-HOTEL-BILL
+nápověda: Diplomatická stížnost: I'm afraid there seems to be … (zdá se, že…). Neobviňuj, popiš fakta.
+
+SPRÁVNĚ: Good morning. Yes — I'm afraid there seems to be a charge for {charge} that I don't recognise.
+  proč: Diplomatická formulace (I'm afraid, there seems to be) a přesná položka z karty.
+  reakce: I see. Let me have a look.
+
+ŠPATNĚ: Yes. Your hotel has stolen money from my card, and I want it back.
+  proč: Obviňující a nepřiměřený tón; jde o chybu v účtu, ne o krádež.
+  reakce: That's a serious accusation. Let's look at the bill calmly.
+
+ŠPATNĚ: Yes, the bill is fine — I just wanted to say hello.
+  proč: Na kartě máš na účtu chybnou položku.
+  reakce: Oh! Well, hello. So there's no problem?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Diplomaticky řekni, jaká položka na účtu nesouhlasí.
+musí obsahovat: charge | charged | bill | item | payment
+musí obsahovat: {charge_key}
+nesmí obsahovat: stolen | steal | thief
+zdvořile: ano
+příklad správně: I'm afraid there's a charge for {charge} that isn't mine.
+příklad správně: There seems to be a mistake on my bill: {charge}.
+příklad špatně: You stole money from my card.
+příklad špatně: The bill is fine.
+
+
+TAH: T2
+úroveň: B2+
+replika: I see. I'd like to get to the bottom of this — could you tell me when the charge was made, according to the bill?
+překlad: Rozumím. Chci se tomu dostat na kloub — můžete mi říct, kdy byla položka podle účtu zaúčtována?
+témata: GR-B2-PASSIVE, VOC-HOTEL-BILL
+nápověda: Trpný rod: it was added (byla připsána) = be + příčestí minulé (3. tvar slovesa).
+cedule: Tuesday\n{charge} · {amount_cs}
+
+SPRÁVNĚ: According to the bill, it was added on Tuesday evening — which is odd, because I was at a concert all night.
+  proč: Trpný rod (was added) a fakt z karty, který položku vyvrací.
+  reakce: That's useful, thank you.
+
+ŠPATNĚ GRAMATICKY: According to the bill, it was add on Tuesday evening — which is odd, because I was at a concert all night.
+  proč: Gramatická chyba: trpný rod potřebuje příčestí minulé — was added, ne was add.
+  reakce: On Tuesday evening, I see.
+
+ŠPATNĚ: I don't remember, and frankly I don't see why that should matter — just take it off my bill and let's move on, please.
+  proč: Nepomůžeš vyřešit problém a tón je neochotný.
+  reakce: I understand you're frustrated, but the date would really help.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, kdy byla položka připsána a proč nemohla být tvoje.
+musí obsahovat: tuesday
+nesmí obsahovat: matter | friday
+příklad správně: It was added on Tuesday, but I was out at a concert.
+příklad správně: On Tuesday evening, when I wasn't even in the hotel.
+příklad špatně: I don't care when.
+příklad špatně: It was on Friday morning.
+
+
+TAH: T9
+úroveň: B1+
+replika: Shall I look for that one item from Tuesday or go through the whole week's bill first?
+překlad: Mám vyhledat tu jednu úterní položku, nebo nejprve projít účet za celý týden?
+témata: GR-A2-PAST-SIMPLE, FN-CLARIFY, VOC-NUMBERS-TIMES
+nápověda: Zopakuj položku z karty a den, kdy byla podle účtu připsaná.
+
+SPRÁVNĚ: The Tuesday item for {charge}, please. That's the one I queried.
+  proč: Určíš položku, u níž nesedí platba.
+  reakce: All right, I'll look up the original entry.
+
+ŠPATNĚ: I'd like you to review the cost of every night first. We can talk about Tuesday when that's finished.
+  proč: Potřebuješ prověřit konkrétní položku za službu.
+  reakce: Let's start with the charge you've pointed out.
+
+ŠPATNĚ: Please check Monday's room rate instead. I think that rate changed when I arrived in the evening.
+  proč: Nesrovnalost se týká úterní služby, ne pondělní ceny pokoje.
+  reakce: The item you showed me was from Tuesday.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Urči, že se má prověřit úterní položka podle karty.
+musí obsahovat: tuesday
+musí obsahovat: {charge_key}
+nesmí obsahovat: monday | whole bill | every night
+příklad správně: Could you check the charge for {charge} on Tuesday?
+příklad správně: It was the Tuesday entry for {charge}, thanks.
+příklad špatně: I'd like you to check Monday's room rate.
+příklad špatně: Please check every night on the bill.
+
+
+TAH: T3
+úroveň: B2+
+replika: Thank you. It may have been entered under the wrong room number. Let me look into it.
+překlad: Děkuji. Možná byla zapsána pod špatné číslo pokoje. Prověřím to.
+témata: GR-B2-MODALS-DEDUCTION, FN-AGREE-DECLINE
+nápověda: Dedukce o minulosti: must have + příčestí (určitě…), can't have + příčestí (nemohl/a…).
+
+SPRÁVNĚ: That would make sense — it must have been somebody else's order.
+  proč: Modální sloveso dedukce (must have been) a souhlas s vysvětlením.
+  reakce: Quite possibly.
+
+ŠPATNĚ: That can't be right — somebody at your hotel must have done it on purpose to me.
+  proč: Obviňování bez důkazu; manažer chybu prověřuje.
+  reakce: I assure you it wasn't on purpose.
+
+ŠPATNĚ: So I have to pay it anyway, even if it isn't mine?
+  proč: Manažer naznačil chybu v čísle pokoje, platit nemusíš.
+  reakce: Not if it isn't yours, no.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Souhlas s vysvětlením chyby.
+musí obsahovat: must | mistake | wrong | someone | somebody | another | other | sense
+nesmí obsahovat: purpose | pay it anyway
+příklad správně: It must have been another guest's order.
+příklad správně: That makes sense, it was probably a mistake.
+příklad špatně: You did it on purpose.
+příklad špatně: So I have to pay it anyway.
+
+
+TAH: T4
+úroveň: B2+
+replika: You're right — it belongs to another room. I've removed it from your bill. My apologies.
+překlad: Máte pravdu, patří jinému pokoji. Odebral jsem ji z vašeho účtu. Omlouvám se.
+témata: FN-COMPLAINT, FN-REGISTER, VOC-HOTEL-PROBLEMS
+nápověda: Druhou stížnost uveď věcně a zdvořile: While we're talking, I should mention that…
+
+SPRÁVNĚ: Thank you. While we're talking, I should mention that {issue} made it quite hard to sleep.
+  proč: Věcně a zdvořile připojíš druhý problém z karty.
+  reakce: I'm sorry to hear that.
+
+ŠPATNĚ: Fine. Then I'll just pay and go, and that will be the end of it.
+  proč: Na kartě chceš kvůli potížím náhradu, nenecháš to být.
+  reakce: Of course. Have a safe journey.
+
+ŠPATNĚ: Thank you. Also, everything else was absolutely perfect.
+  proč: Na kartě máš ještě problém během pobytu.
+  reakce: I'm glad to hear it!
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zmiň druhý problém během pobytu.
+musí obsahovat: {issue_key}
+musí obsahovat: sleep | hard | difficult | problem | disturb | disturbed | annoying
+nesmí obsahovat: absolutely perfect | pay and go
+příklad správně: I should mention that {issue} was a real problem.
+příklad správně: Also, {issue} made it difficult to sleep.
+příklad špatně: Everything else was perfect.
+příklad špatně: I'll just pay and go.
+
+
+TAH: T5
+úroveň: B2+
+replika: I'm sorry to hear that — that's certainly not the experience we want our guests to have. Did you report it during your stay?
+překlad: To mě mrzí — takovou zkušenost u nás hosté rozhodně mít nemají. Nahlásil/a jste to během pobytu?
+témata: GR-B2-REPORTED-SPEECH, GR-B2-PASSIVE, FN-GIVING-INFO
+nápověda: Nepřímá řeč s trpným rodem: I was assured (that) it would be sorted out (ujistili mě, že to vyřeší; will → would).
+cedule: Charge removed
+
+SPRÁVNĚ: Yes — I mentioned it to the receptionist on my first day, and I was assured it would be sorted out by the following morning.
+  proč: Nepřímá řeč s trpným rodem (I was assured it would be…) a fakt z karty.
+  reakce: I see. That really shouldn't have happened.
+
+ŠPATNĚ: No, I didn't report it to anyone — I didn't think it was worth it.
+  proč: Na kartě jsi to nahlásil/a hned první den.
+  reakce: Then we couldn't have known, I'm afraid.
+
+ŠPATNĚ: Yes, and I told her that I would never come back to such a terrible hotel.
+  proč: Nepřiměřené a nepravdivé; na kartě jsi jen problém nahlásil/a.
+  reakce: I'm sorry you felt that way.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, že jsi to nahlásil/a a co ti slíbili.
+musí obsahovat: yes | reported | mentioned | told | said | assured
+nesmí obsahovat: never come back | didn't report | anyone
+příklad správně: Yes, I reported it and they said it would be fixed the next day.
+příklad správně: I told the receptionist, and I was assured it would be repaired.
+příklad špatně: No, I didn't report it.
+příklad špatně: I said I would never come back.
+
+
+TAH: T6
+úroveň: B2+
+replika: In that case, and by way of an apology, I'd like to offer you a free dinner in our restaurant on your next visit.
+překlad: V tom případě vám jako omluvu chci nabídnout večeři zdarma v naší restauraci při příští návštěvě.
+témata: FN-NEGOTIATION, GR-B2-DIPLOMATIC
+nápověda: Vyjednávání: poděkuj za nabídku a navrhni jinou: That's kind of you, but would you consider … instead?
+
+SPRÁVNĚ: That's kind of you, but since I don't live nearby, would you consider {wish} instead?
+  proč: Zdvořile odmítneš a navrhneš náhradu z karty (would you consider…).
+  reakce: Let me see what I can do.
+
+ŠPATNĚ: That's not enough. I want my money back right now!
+  proč: Útočný tón; vyjednává se zdvořile.
+  reakce: I'm trying to help.
+
+ŠPATNĚ: Thank you — a free dinner next time is perfect.
+  proč: Na kartě chceš jinou náhradu; přijetí první nabídky neodpovídá.
+  reakce: Wonderful. I'll make a note of it.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zdvořile navrhni jinou náhradu.
+musí obsahovat: {wish_key}
+musí obsahovat: instead | rather | possible | consider | could | would | prefer
+nesmí obsahovat: money back right now | perfect
+příklad správně: Thank you, but could you offer {wish} instead?
+příklad správně: I'd prefer {wish}, if that's possible.
+příklad špatně: I want my money back now!
+příklad špatně: A free dinner is perfect.
+
+
+TAH: T10
+úroveň: B2+
+replika: Before I make that change, would you like me to apply it to today's bill or make a note for a future visit?
+překlad: Než změnu provedu, chcete ji promítnout do dnešního účtu, nebo ji poznamenat pro budoucí návštěvu?
+témata: GR-B2P-CLEFT, FN-NEGOTIATION, GR-B2-DIPLOMATIC
+nápověda: Vyslov prioritu pomocí What would suit me best is… Karta říká, jaká má být náhrada.
+
+SPRÁVNĚ: What would suit me best is {wish} on today's bill, as I don't know when I'll be back.
+  proč: Zopakuješ, jakou náhradu chceš, a požádáš o její promítnutí hned.
+  reakce: I understand. Let's deal with it while you're here.
+
+ŠPATNĚ: Please make a note for my next visit. There's no need to make any allowance on today's bill.
+  proč: Nemáš jistotu, že se brzy vrátíš. Náhradu chceš za tento pobyt.
+  reakce: I can make the adjustment today if that helps.
+
+ŠPATNĚ: Please put the original charge for {charge} back on the bill. I'd rather pay it now and accept a free dinner later.
+  proč: Chybná položka už byla odečtena a nabídka večeře pro tebe není vhodná.
+  reakce: That item belongs to another room, so it stays off.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Požádej o domluvenou náhradu na dnešním účtu.
+musí obsahovat: {wish_key}
+musí obsahovat: today | current | now | this bill
+nesmí obsahovat: next visit | free dinner | put the original
+příklad správně: I'd appreciate {wish} on the current bill, please.
+příklad správně: Could you apply {wish} now while I'm still here?
+příklad špatně: Please make a note for next year.
+příklad špatně: I'll take a free dinner next time.
+
+
+TAH: T7
+úroveň: B2+
+replika: I understand. If I could offer you {wish}, would that settle the matter?
+překlad: Rozumím. Kdybych vám nabídl {wish_cs}, byla by tím věc vyřízená?
+témata: GR-B2-SECOND-CONDITIONAL, GR-B2P-INVERSION, GR-B2-THIRD-CONDITIONAL, FN-AGREE-DECLINE
+nápověda: Inverze ve třetím kondicionálu: Had it been fixed …, I wouldn't have … (Kdyby to bylo opraveno…, nemusel/a bych…) — formálnější než If it had been fixed.
+
+SPRÁVNĚ: It would, yes. Had it been fixed when I first reported it, I wouldn't even have mentioned it.
+  proč: Souhlas a inverze ve třetím kondicionálu (Had it been fixed…, I wouldn't have…) — formální, ale zdvořilé.
+  reakce: That's fair. I'm glad we could resolve it.
+
+ŠPATNĚ: Only if you also gave me two free nights and an upgrade next time.
+  proč: Přehnaný požadavek nad rámec karty.
+  reakce: I'm afraid that's not possible.
+
+ŠPATNĚ: No, I'd still like to complain to a newspaper and to the hotel's owner.
+  proč: Náhradu z karty dostáváš, není důvod eskalovat.
+  reakce: That's your choice, of course.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Přijmi náhradu.
+musí obsahovat: yes | satisfied | happy | fine | deal | great | perfect | would | settle
+nesmí obsahovat: newspaper | two free nights
+příklad správně: Yes, that would settle it, thank you.
+příklad správně: If you can do that, I'm happy.
+příklad špatně: Only with two free nights.
+příklad špatně: I'll complain to a newspaper.
+
+
+TAH: T8
+úroveň: B1+
+replika: Then that's settled. I've applied it, and here's your corrected bill. Is there anything else?
+překlad: Tím je to vyřízené. Uplatnil jsem to a tady je opravený účet. Ještě něco?
+témata: GR-B2-PHRASAL-COLLOCATIONS, FN-THANKS, FN-REGISTER
+nápověda: Frázové sloveso deal with = vyřídit. Poděkování na úrovni B2+: I really appreciate how promptly you've dealt with it.
+cedule: Corrected bill\n{wish}
+
+SPRÁVNĚ: No, that's everything. I really appreciate how promptly you've dealt with it.
+  proč: Frázové sloveso deal with a zdvořilé poděkování na konci.
+  reakce: My pleasure. Have a good trip.
+
+ŠPATNĚ: No. It's about time somebody got something right here.
+  proč: Sarkastický tón po vyřešené stížnosti.
+  reakce: I'm sorry it took so long.
+
+ŠPATNĚ: Yes — could you also take the whole room price off the bill, just to be fair?
+  proč: Nepřiměřený požadavek; dohoda už platí.
+  reakce: I'm afraid we agreed on the compensation already.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Poděkuj a ukonči rozhovor.
+musí obsahovat: thank | thanks | appreciate | grateful | everything
+nesmí obsahovat: about time | room price
+příklad správně: That's all, thank you for dealing with it so quickly.
+příklad správně: No, everything is fine now, I appreciate your help.
+příklad špatně: It's about time.
+příklad špatně: Take the room price off the bill too.

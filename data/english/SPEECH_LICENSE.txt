@@ -1,0 +1,28 @@
+SPŠSOL Academy / AI speech runtime
+
+Recognition: whisper.cpp, MIT, https://github.com/ggml-org/whisper.cpp/tree/v1.8.4
+Whisper tiny.en Q5_1 converted by the whisper.cpp project from OpenAI Whisper
+(MIT, https://github.com/openai/whisper). Model published by the whisper.cpp author:
+https://huggingface.co/ggerganov/whisper.cpp/blob/main/ggml-tiny.en-q5_1.bin
+SHA256 c77c5766f1cef09b6b7d47f21b546cbddd4157886b3b5d6d4f709e91e66c7c2b
+
+Synthesis: sherpa-onnx 2.0.3, Apache-2.0, https://github.com/k2-fsa/sherpa-onnx/tree/v2.0.3
+ONNX Runtime, MIT, https://github.com/microsoft/onnxruntime
+Jenny (Dioco) en_GB medium, Piper, fine-tuned from Hi-Fi TTS reader 92.
+See AUDIO_LICENSE.txt for voice credits and dataset terms and jenny-MODEL_CARD.txt
+for training provenance. The original model was adapted for sherpa-onnx by adding
+metadata and tokens and applying dynamic 8-bit quantization.
+https://huggingface.co/rhasspy/piper-voices/tree/cf910fb59f1d79ab3b625a63993a108751c6c25d/en/en_GB/jenny_dioco/medium
+Source model SHA256 62ba183a504cfcd8816ec1b50ee856ed318ccc9dd22fd0bedd7d839c95dfa20e
+Native runtime uses the sherpa-onnx lexicon frontend.
+https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-en-us.txt
+SHA256 8b67ae549a465eee78f92ecb74644ad90c3c58ce65f19c68baf85878a10ef73a
+
+Alternatives evaluated only on PC: Vosk small-en-us 0.15 (Apache-2.0; archive
+SHA256 30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498),
+sherpa-onnx Zipformer 20M English and Whisper base.en Q5_1.
+
+Full runtime copyright notices are packaged in ai_runtime/notices. The Microsoft
+ONNX Runtime MIT text and notices were copied from the official onnxruntime 1.30.0
+Python package. The sherpa-onnx bundle provides the actual native inference binaries.
+Godot C++ bindings (MIT) are from godot-4.5-stable and linked into the bridge.

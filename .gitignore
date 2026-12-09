@@ -1,0 +1,52 @@
+.godot/
+/build/*
+!/build/.gitattributes
+!/build/README.md
+!/build/BUILD_INFO.md
+!/build/BUILD_INFO.json
+!/build/SHA256SUMS
+!/build/.gdignore
+!/build/VERIFICATION.json
+!/build/pico4/
+/build/pico4/*
+!/build/pico4/BUILD_INFO.json
+# EXE, APK a distribuční archivy patří do příloh vydání (docs/DISTRIBUTION.md).
+# V Gitu jsou metadata sestavení v BUILD_INFO.json.
+/android/
+test-output/
+*.tmp
+*.bak
+__pycache__/
+*.pyc
+*.pfx
+*.p12
+*.key
+*.keystore
+*.jks
+# Distribucni ZIPy vydani (releases/<verze>/), mimo Git i Godot
+/releases/
+# Stažené zdroje textur CC0 (tools/fetch_cc0_sources.py), do Gitu jde jen zpracovaný výsledek
+/tools/cc0_sources/
+# Snímky a běhy ověření zůstávají jen na disku; do Gitu jdou textové zprávy
+# etap (.md/.csv/.json) a vybrané ukázky v docs/ui-review/ukazky/.
+/docs/ui-review/**/*.png
+/docs/ui-review/**/*.jpg
+/docs/ui-review/**/*.log
+/docs/ui-review/**/summary-*.json
+/docs/ui-review/**/*.txt
+/docs/ui-review/**/verification/
+!/docs/ui-review/ukazky/*.png
+
+# Lokální konfigurace a závislosti AI rozhovoru.
+/server/ai_conversation/.venv/
+/server/ai_conversation/var/
+/server/ai_conversation/.env
+.pytest_cache/
+/ai_runtime/
+
+# Scéna k zapékání světla a její výsledek (tools/bake_lightmaps.ps1), do Gitu jdou jen assets/lightmaps/
+/tools/lightmaps/bake/
+
+# Přibalený adb a zálohy editoru ve složce obsahu 04 (adb jde do ZIPu z Android SDK, ne do Gitu).
+/obsah/04-konverzace/_adb/
+/obsah/04-konverzace/_zalohy/

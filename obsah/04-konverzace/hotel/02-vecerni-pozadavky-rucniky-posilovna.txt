@@ -1,0 +1,320 @@
+# Rozhovor učebny 04 / Konverzace v angličtině. Jak upravovat: ../JAK-UPRAVOVAT.txt
+# Řádky začínající # hra přeskočí. ID za ROZHOVOR a TAH neměň: drží uložené výsledky a hlas.
+
+ROZHOVOR: CONV-HOTEL-B1P-02
+úroveň: B1+
+postava: emma
+místo: hotel_guest_services | Služby hostům
+název: Večerní požadavky: ručníky, posilovna a buzení
+zadání: Zdvořile připomeň ručníky, které nedorazily, zjisti, do kolika je otevřená posilovna, půjč si věc, kterou jsi zapomněl/a, a objednej buzení.
+karta: Jsi host v pokoji {room_no}. Před hodinou jsi volal/a kvůli {towels_cs} ručníkům navíc, ale nepřinesli je. Chceš vědět, do kolika je otevřená posilovna, zapomněl/a jsi {items_cs} a chceš buzení v {wake_cs}.
+
+# Cíle pro Volný rozhovor s AI: ID | povinný/nepovinný | česky pro studenta | anglicky pro AI
+cíl AI: towels | povinný | Připomeň, kolik ručníků navíc nedorazilo ({towels_cs}). | Say that the requested {towels} extra towels have not arrived.
+cíl AI: gym | povinný | Zeptej se, kdy zavírá posilovna. | Ask what time the gym closes.
+cíl AI: borrow | povinný | Požádej o půjčení zapomenuté věci ({items_cs}). | Ask to borrow the item {items_word}.
+cíl AI: wake | povinný | Požádej o buzení v {wake_cs}. | Arrange a wake-up call at {wake}.
+cíl AI: close | nepovinný | Poděkuj a rozluč se. | Thank the receptionist and close politely.
+
+# Údaje karty: první varianta je pro Učím se, Zkouška losuje ze všech. V textech jako {klíč}.
+ÚDAJE KARTY: 1
+room_no = 214
+towels = two
+towels_cs = dvěma
+items = a European plug adapter
+items_word = adapter
+items_cs = adaptér do evropské zásuvky
+wake = seven o'clock
+wake_cs = 7:00
+wake_wrong = eight o'clock
+
+ÚDAJE KARTY: 2
+room_no = 305
+towels = two
+towels_cs = dvěma
+items = an iron
+items_word = iron
+items_cs = žehličku
+wake = half past six
+wake_cs = 6:30
+wake_wrong = half past eight
+
+ÚDAJE KARTY: 3
+room_no = 118
+towels = three
+towels_cs = třem
+items = a phone charger
+items_word = charger
+items_cs = nabíječku na telefon
+wake = eight o'clock
+wake_cs = 8:00
+wake_wrong = nine o'clock
+
+
+TAH: T1
+úroveň: B2+
+replika: Good evening. Is everything all right with your room?
+překlad: Dobrý večer. Je s vaším pokojem všechno v pořádku?
+témata: GR-B1-PRESENT-PERFECT, GR-A2-PAST-SIMPLE, FN-COMPLAINT, GR-A2-COUNTABLE
+nápověda: Minulý čas pro konkrétní okamžik (I called an hour ago), předpřítomný pro výsledek teď (they haven't arrived). Towel je počitatelné: towels.
+
+SPRÁVNĚ: Not quite, I'm afraid. I called an hour ago to ask for {towels} extra towels, but they still haven't arrived.
+  proč: Minulý čas pro konkrétní čas (called an hour ago) a předpřítomný pro stav teď (haven't arrived); počet ručníků odpovídá kartě.
+  reakce: Oh dear, I'm so sorry.
+
+ŠPATNĚ GRAMATICKY: Not quite, I'm afraid. I've called an hour ago to ask for {towels} extra towels, but they still haven't arrived.
+  proč: Gramatická chyba: s určitým časem v minulosti (an hour ago) se používá minulý čas prostý — I called, ne I've called.
+  reakce: An hour ago? I'm so sorry.
+
+ŠPATNĚ: Yes, everything's perfect, thank you. I just came down to say good night.
+  proč: Na kartě máš problém: ručníky nedorazily.
+  reakce: That's very kind of you! Good night, then.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, že ručníky, o které jsi žádal/a, nedorazily.
+musí obsahovat: towel | towels
+musí obsahovat: arrived | come | came | brought | delivered | yet | still | waiting
+nesmí obsahovat: perfect
+zápor nevadí: ano
+příklad správně: I asked for {towels} towels an hour ago and they still haven't come.
+příklad správně: I'm still waiting for the {towels} towels I asked for.
+příklad špatně: Everything is perfect.
+příklad špatně: I've got all my towels, thanks.
+
+
+TAH: T2
+úroveň: B1+
+replika: I'm so sorry about that — I'll send them up straight away. Is there anything else I can help you with?
+překlad: To se moc omlouvám — hned je pošlu nahoru. Mohu vám ještě s něčím pomoci?
+témata: GR-B1-INDIRECT-QUESTIONS, GR-A2-PRESENT-SIMPLE, VOC-NUMBERS-TIMES
+nápověda: Nepřímá otázka: Could you tell me what time the gym closes? (bez does, slovosled oznamovací věty).
+
+SPRÁVNĚ: Yes, actually. Could you tell me what time the gym closes tonight?
+  proč: Nepřímá otázka se slovosledem oznamovací věty (what time the gym closes); posilovna je na kartě.
+  reakce: Of course.
+
+ŠPATNĚ: Yes, actually. Could you tell me where the nearest cinema is? I fancy seeing a late film.
+  proč: Kino na kartě nemáš; zajímá tě posilovna.
+  reakce: There's one on Park Street. Anything about the hotel?
+
+ŠPATNĚ: No, thanks. I'm exhausted, so I'm going straight to bed.
+  proč: Na kartě máš ještě otázky: posilovnu, zapomenutou věc a buzení.
+  reakce: All right. Good night, then!
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zeptej se, do kolika je otevřená posilovna.
+musí obsahovat: gym | fitness
+musí obsahovat: close | closes | open | time | until | late
+nesmí obsahovat: cinema
+příklad správně: Could you tell me when the gym closes?
+příklad správně: How late is the gym open tonight?
+příklad špatně: Where is the cinema?
+příklad špatně: I'm going to bed.
+
+
+TAH: T8
+úroveň: B1+
+replika: Before I send the towels up, could you confirm your room number for me?
+překlad: Než pošlu ručníky, můžete mi potvrdit číslo pokoje?
+témata: GR-A2-QUESTIONS, FN-CLARIFY, VOC-NUMBERS-TIMES
+nápověda: Číslo najdeš na kartě. Potvrdit ho můžeš větou My room number is…
+
+SPRÁVNĚ: Yes, it's room {room_no}. Thank you for checking.
+  proč: Číslo odpovídá kartě cestovatele.
+  reakce: Got it. I'll put that on the request.
+
+ŠPATNĚ: It's room 710 on the seventh floor, the one immediately opposite the lift.
+  proč: Pokoj 710 neodpovídá kartě.
+  reakce: Could you check the number on your card?
+
+ŠPATNĚ: Could you leave them in the gym for me? I'm sure I'll be able to find them there.
+  proč: Recepční potřebuje číslo pokoje, aby doručila ručníky.
+  reakce: We're sending them to your room. What number is it?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Potvrď své číslo pokoje.
+musí obsahovat: {room_no}
+příklad správně: My room number is {room_no}.
+příklad správně: Please send them to room {room_no}.
+příklad špatně: Please take them to room 710.
+příklad špatně: Could you leave them at the gym?
+
+
+TAH: T3
+úroveň: B1+
+replika: The gym is open until eleven. It's on the lower ground floor, next to the spa.
+překlad: Posilovna je otevřená do jedenácti. Je v suterénu vedle wellness.
+témata: FN-CLARIFY, GR-A2-PREPOSITIONS, GR-B1-MODALS
+nápověda: Ověř porozumění: zopakuj čas a místo (until eleven = do jedenácti, on the lower ground floor = v suterénu). Might = možná.
+
+SPRÁVNĚ: So it's open until eleven, on the lower ground floor. I might go after I've unpacked, then.
+  proč: Zopakuješ čas i místo a přidáš plán s might (možná).
+  reakce: Good idea.
+
+ŠPATNĚ: So it closes at nine, and it's on the top floor next to the bar?
+  proč: Posilovna je otevřená do jedenácti a je v suterénu.
+  reakce: No — until eleven, on the lower ground floor.
+
+ŠPATNĚ: So I can use the spa for free all night if I want to?
+  proč: Recepční mluvila o posilovně do jedenácti, ne o wellness zdarma celou noc.
+  reakce: I'm afraid the spa closes at nine.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zopakuj, do kolika a kde je posilovna otevřená.
+musí obsahovat: eleven
+nesmí obsahovat: nine | spa | top floor
+příklad správně: Until eleven, on the lower ground floor, right?
+příklad správně: So the gym is open till 11.
+příklad špatně: It closes at nine.
+příklad špatně: The spa is free all night.
+
+
+TAH: T4
+úroveň: B1+
+replika: Exactly. Is there anything else you need in your room?
+překlad: Přesně tak. Potřebujete ještě něco do pokoje?
+témata: GR-B1-PRESENT-PERFECT, GR-B1-POLITE-REQUESTS, VOC-HOTEL-ROOM
+nápověda: Předpřítomný čas pro to, co ti teď chybí (I've forgotten…). Zdvořilá žádost: Would it be possible to borrow …?
+cedule: Gym · lower ground floor\nCloses at 23:00
+
+SPRÁVNĚ: Yes, actually. I've forgotten to pack {items} — would it be possible to borrow one?
+  proč: Předpřítomný čas pro to, co ti chybí, a zdvořilá žádost o půjčení podle karty.
+  reakce: Of course, we keep a few at reception.
+
+ŠPATNĚ: Yes, actually. Could you sell me a new suitcase? Mine is falling apart.
+  proč: Kufr nepotřebuješ; na kartě ti chybí {items_cs}.
+  reakce: I'm afraid we don't sell suitcases. Anything else?
+
+ŠPATNĚ: No, everything I need is already in the room, thank you.
+  proč: Na kartě jsi zapomněl/a {items_cs}.
+  reakce: Great, then you're all set.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Požádej o půjčení věci, kterou jsi zapomněl/a.
+musí obsahovat: {items_word}
+musí obsahovat: borrow | have | lend | get | need | could | possible | forgot | forgotten
+nesmí obsahovat: suitcase
+zdvořile: ano
+příklad správně: Could I borrow {items}, please? I forgot mine.
+příklad správně: Would it be possible to have {items} for tonight?
+příklad špatně: Can you sell me a suitcase?
+příklad špatně: I don't need anything else.
+
+
+TAH: T5
+úroveň: B1+
+replika: Of course — I'll bring it up with your towels. And would you like a wake-up call tomorrow?
+překlad: Samozřejmě — přinesu vám to spolu s ručníky. A chcete zítra buzení?
+témata: GR-A2-CAN-COULD, FN-AGREE-DECLINE, VOC-NUMBERS-TIMES
+nápověda: Přijmi nabídku a řekni čas podle karty. I'd rather not … = raději ne…
+
+SPRÁVNĚ: Yes, please. Could you make it {wake}? I'd rather not be late for my train.
+  proč: Přijmeš nabídku zdvořilou otázkou s could a čas odpovídá kartě.
+  reakce: No problem at all.
+
+ŠPATNĚ: Yes, please. Could you make it {wake_wrong}? I'd like to sleep in a bit.
+  proč: Čas buzení nesouhlasí s kartou.
+  reakce: {wake_wrong}? Your card says {wake}, doesn't it?
+
+ŠPATNĚ: No, thanks. My phone always wakes me up in the morning — unless the battery dies overnight, of course.
+  proč: Na kartě buzení chceš.
+  reakce: Are you sure? It's no trouble.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, v kolik chceš buzení.
+musí obsahovat: {wake}
+nesmí obsahovat: battery
+příklad správně: Yes, at {wake}, please.
+příklad správně: Could you wake me up at {wake}?
+příklad špatně: At {wake_wrong}, please.
+příklad špatně: No, I don't need a wake-up call.
+
+
+TAH: T9
+úroveň: B2+
+replika: I can put in the call at {wake}. Would you like me to set a second call in case you go back to sleep, or is one call enough?
+překlad: Mohu nastavit buzení na {wake_cs}. Chcete pro případ, že znovu usnete, ještě druhý telefonát, nebo jeden stačí?
+témata: GR-B2P-INVERSION, FN-AGREE-DECLINE, VOC-NUMBERS-TIMES
+nápověda: Pro případ potřeby lze říct Should I need something… Potvrď jeden telefonát v domluveném čase.
+
+SPRÁVNĚ: One call at {wake} is enough. Should I need another, I'll let you know.
+  proč: Potvrdíš jeden telefonát a podmínku vyjádříš slovosledem Should I need…
+  reakce: Certainly, I'll enter just the one call.
+
+ŠPATNĚ: Please set two calls for me, the first at {wake_wrong} and a second one fifteen minutes after that.
+  proč: První buzení je v jiném čase, než potřebuješ podle karty.
+  reakce: The first call was meant to be at {wake}.
+
+ŠPATNĚ: Actually, could you cancel the wake-up call and leave the phone on silent until I've checked out?
+  proč: Buzení potřebuješ kvůli vlaku.
+  reakce: I can cancel it if you prefer, but you mentioned a train.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Potvrď, že stačí jeden telefonát v čase podle karty.
+musí obsahovat: one | single | once | just
+musí obsahovat: {wake}
+nesmí obsahovat: {wake_wrong} | cancel
+příklad správně: A single wake-up call at {wake} will do, thanks.
+příklad správně: Please ring me just once at {wake}. That will be enough.
+příklad špatně: Please ring me at {wake_wrong} instead.
+příklad špatně: Could you cancel both calls?
+
+
+TAH: T6
+úroveň: B1+
+replika: All set — a wake-up call at {wake}. Is there anything else I can do for you this evening?
+překlad: Hotovo — buzení v {wake_cs}. Mohu pro vás dnes večer udělat ještě něco?
+témata: FN-APOLOGY, FN-REGISTER, FN-AGREE-DECLINE
+nápověda: Zdvořilé ukončení: That's all, thank you. Omluva za pozdní hodinu: Sorry to bother you so late.
+
+SPRÁVNĚ: No, that's everything, thank you. I'm sorry for bothering you so late in the evening.
+  proč: Zdvořile ukončíš požadavky a omluvíš se za pozdní hodinu — přiměřený tón.
+  reakce: Not at all.
+
+ŠPATNĚ: Yes — could you pop out and get me a large pizza from the little place across the street, please?
+  proč: Nepřiměřená žádost; recepční nemůže odejít a na kartě nic dalšího nepotřebuješ.
+  reakce: I'm afraid I can't leave reception, sorry.
+
+ŠPATNĚ: Yes — and next time, please don't forget about my towels!
+  proč: Příliš ostrý tón; recepční se už omluvila a ručníky posílá.
+  reakce: Of course. Again, I'm very sorry.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, že už nic nepotřebuješ, a omluv se za pozdní hodinu.
+musí obsahovat: all | everything | else | fine | thank | thanks
+nesmí obsahovat: pizza | next time
+zápor nevadí: ano
+příklad správně: No, nothing else, thank you. Sorry to bother you so late.
+příklad správně: That's everything, thanks, and sorry it's so late.
+příklad špatně: Bring me a pizza.
+příklad špatně: Next time don't forget my towels!
+
+
+TAH: T7
+úroveň: B1+
+replika: Not at all — that's what we're here for. Good night, and sleep well!
+překlad: Vůbec ne — od toho tu jsme. Dobrou noc a dobře se vyspěte!
+témata: FN-THANKS, FN-GREETING
+nápověda: Na pozdrav na noc odpověz poděkováním a Good night (ne Good morning).
+cedule: Room {room_no}\nWake-up call · {wake_cs}
+
+SPRÁVNĚ: Thank you, that's very kind of you. Good night!
+  proč: Poděkuješ a rozloučíš se pozdravem na večer.
+  reakce: Good night!
+
+ŠPATNĚ: Good morning! See you at breakfast, then.
+  proč: Good morning se říká ráno; teď je večer.
+  reakce: Good night, I think you mean!
+
+ŠPATNĚ: Thanks. Shall I pay for the extra towels now or when I check out?
+  proč: Ručníky navíc se neplatí.
+  reakce: Oh, there's no charge for towels. Good night!
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Poděkuj a rozluč se.
+musí obsahovat: thank | thanks | night | kind
+nesmí obsahovat: morning | pay
+příklad správně: Thank you, that's kind. Good night.
+příklad správně: Thanks a lot, good night!
+příklad špatně: Good morning!
+příklad špatně: Can I pay for the towels?

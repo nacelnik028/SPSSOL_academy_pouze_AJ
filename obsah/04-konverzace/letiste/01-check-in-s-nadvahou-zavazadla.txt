@@ -1,0 +1,336 @@
+# Rozhovor učebny 04 / Konverzace v angličtině. Jak upravovat: ../JAK-UPRAVOVAT.txt
+# Řádky začínající # hra přeskočí. ID za ROZHOVOR a TAH neměň: drží uložené výsledky a hlas.
+
+ROZHOVOR: CONV-AIRPORT-B1P-01
+úroveň: B1+
+postava: sophie
+místo: airport_checkin | Odbavení a váha
+název: Check-in s nadváhou zavazadla
+zadání: Odbav se na let, vyřeš nadváhu zavazadla bez poplatku, vyber místo s důvodem, ověř nástup a zjisti, kde u brány nabiješ telefon.
+karta: Jsi {name}. Letíš do města {city_cs} a odbavuješ {bags_text_cs}. Zavazadlo má nadváhu: radši věci přendáš do příručního zavazadla, než bys platil/a poplatek. Chceš {seat_cs}. Telefon máš skoro vybitý (celé ráno na něm čteš zprávy) a chceš ho u brány nabít.
+
+# Cíle pro Volný rozhovor s AI: ID | povinný/nepovinný | česky pro studenta | anglicky pro AI
+cíl AI: check_in | povinný | Uveď cíl ({city_cs}) a počet odbavených zavazadel. | Check in for {city} with {bags_text}.
+cíl AI: repack | povinný | Navrhni přesun věcí do příručního zavazadla. | Propose moving items to hand luggage instead of paying the excess fee.
+cíl AI: seat | povinný | Požádej o místo podle karty ({seat_cs}). | Request a {seat} seat.
+cíl AI: charging | povinný | Zeptej se na nabíjení telefonu u brány. | Ask where to charge a phone near the gate.
+cíl AI: boarding | nepovinný | Ověř číslo brány nebo čas nástupu. | Confirm the boarding gate or time that the agent has communicated.
+
+# Údaje karty: první varianta je pro Učím se, Zkouška losuje ze všech. V textech jako {klíč}.
+ÚDAJE KARTY: 1
+name = Petr Novák
+city = Edinburgh
+city_cs = Edinburgh
+city_wrong = Dublin
+bags = one
+bags_text = one bag
+bags_text_cs = jedno zavazadlo
+heavy_phrase = your bag is
+seat = window
+seat_phrase = a window seat
+seat_wrong_phrase = an aisle seat
+seat_cs = místo u okna
+seat_reason = watch the take-off
+board = 9:40
+
+ÚDAJE KARTY: 2
+name = Jana Dvořáková
+city = Dublin
+city_cs = Dublin
+city_wrong = Lisbon
+bags = two
+bags_text = two bags
+bags_text_cs = dvě zavazadla
+heavy_phrase = one of your bags is
+seat = aisle
+seat_phrase = an aisle seat
+seat_wrong_phrase = a window seat
+seat_cs = místo do uličky
+seat_reason = stretch my legs
+board = 9:40
+
+ÚDAJE KARTY: 3
+name = Tomáš Svoboda
+city = Lisbon
+city_cs = Lisabon
+city_wrong = Edinburgh
+bags = one
+bags_text = one bag
+bags_text_cs = jedno zavazadlo
+heavy_phrase = your bag is
+seat = window
+seat_phrase = a window seat
+seat_wrong_phrase = an aisle seat
+seat_cs = místo u okna
+seat_reason = watch the take-off
+board = 9:40
+
+
+TAH: T1
+úroveň: B1+
+replika: Good morning! Could I see your passport, please — and where are you flying to today?
+překlad: Dobré ráno! Mohu vidět váš pas — a kam dnes letíte?
+témata: GR-A2-PRESENT-CONTINUOUS, VOC-AIRPORT-CHECKIN, FN-GIVING-INFO
+nápověda: Domluvený plán = přítomný průběhový čas: I'm flying to …, I'm checking in … Když něco podáváš: Here you are.
+
+SPRÁVNĚ: Good morning. Here you are — I'm flying to {city}, and I'm checking in {bags_text}.
+  proč: Podáš pas (Here you are) a přítomným průběhovým časem řekneš cíl a počet zavazadel z karty.
+  reakce: Lovely, thank you.
+
+ŠPATNĚ GRAMATICKY: Good morning. Here are you — I'm flying to {city}, and I'm checking in {bags_text}.
+  proč: Gramatická chyba: správný slovosled je Here you are.
+  reakce: Thank you — here you are, yes.
+
+ŠPATNĚ: Good morning. Here's my passport — I flew in from {city_wrong} late last night, actually.
+  proč: Odpovídáš, odkud jsi přiletěl/a, a město nesouhlasí s kartou.
+  reakce: Welcome! But where are you flying to today?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Podej pas a řekni, kam letíš.
+musí obsahovat: {city}
+nesmí obsahovat: {city_wrong} | last night
+příklad správně: Here's my passport, I'm going to {city}.
+příklad správně: To {city}, please, and here's my passport.
+příklad špatně: I'm flying to {city_wrong}.
+příklad špatně: I flew in last night.
+
+
+TAH: T8
+úroveň: B1+
+replika: Before I print the baggage tags, could you confirm which city the bags are going to?
+překlad: Než vytisknu štítky na zavazadla, můžete potvrdit, do kterého města mají letět?
+témata: GR-A2-PREPOSITIONS, FN-CLARIFY, VOC-AIRPORT-CHECKIN
+nápověda: Cílové město uveď s předložkou to. Najdeš ho na kartě.
+
+SPRÁVNĚ: They're going to {city}, the same as me. Thanks for checking.
+  proč: Potvrdíš cíl uvedený na kartě.
+  reakce: Good, I'll print the tags for {city}.
+
+ŠPATNĚ: They're going to {city_wrong} with the rest of the luggage on that flight, I think.
+  proč: To je jiné město, než kam letíš.
+  reakce: That doesn't match your booking.
+
+ŠPATNĚ: Could you send them to Manchester instead? I'll pick them up there when I have a chance.
+  proč: Zavazadla mají letět s tebou do cíle na kartě.
+  reakce: They should travel to the destination on your booking.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Potvrď, kam mají letět zavazadla.
+musí obsahovat: {city}
+nesmí obsahovat: {city_wrong} | manchester
+příklad správně: My bags are going to {city}.
+příklad správně: Please tag the luggage for {city}.
+příklad špatně: Please send them to {city_wrong}.
+příklad špatně: Manchester, please.
+
+
+TAH: T2
+úroveň: B2+
+replika: Thank you. Please put your luggage on the belt… Hmm, I'm afraid {heavy_phrase} three kilos over the limit. That would be a forty-five-pound fee.
+překlad: Děkuji. Položte prosím zavazadla na pás… Hm, bohužel {heavy_phrase} o tři kila přes limit. Poplatek by byl čtyřicet pět liber.
+témata: GR-B1-POLITE-REQUESTS, VOC-AIRPORT-CHECKIN, FN-NEGOTIATION
+nápověda: Zdvořilý návrh minulým časem: Would it be all right if I moved … (Vadilo by, kdybych přendal/a…?). Hand luggage = příruční zavazadlo.
+
+SPRÁVNĚ: Oh dear. Would it be all right if I moved a few things into my hand luggage instead?
+  proč: Zdvořilý návrh (Would it be all right if I moved…) a řešení podle karty.
+  reakce: Of course — there's a table just over there.
+
+ŠPATNĚ: Forty-five pounds? That's ridiculous — your scales must be broken.
+  proč: Obviňuješ váhu a tón je útočný; zdvořile navrhni řešení.
+  reakce: The scales are checked every morning, I'm afraid.
+
+ŠPATNĚ: That's fine, I'll just pay the fee by card — money isn't really a problem for me these days.
+  proč: Na kartě poplatek platit nechceš, radši věci přendáš.
+  reakce: All right, if you're sure.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Navrhni, že věci přendáš do příručního zavazadla.
+musí obsahovat: move | put | take | repack | transfer | carry
+musí obsahovat: hand luggage | hand baggage | carry-on | cabin | backpack | small bag | rucksack
+nesmí obsahovat: scales | pay the fee | ridiculous
+zdvořile: ano
+příklad správně: Could I move some things into my hand luggage, please?
+příklad správně: Would it be OK if I repacked and took a few things in my cabin bag?
+příklad špatně: Your scales are broken.
+příklad špatně: I'll just pay the fee.
+
+
+TAH: T3
+úroveň: B1+
+replika: Of course — you can use the table over there. … That's better: twenty-two kilos. Now, would you like a window seat or an aisle seat?
+překlad: Samozřejmě — můžete použít támhle ten stolek. … To je lepší: dvacet dva kil. A chcete místo u okna, nebo do uličky?
+témata: GR-A2-WOULD-LIKE, VOC-AIRPORT-CHECKIN, FN-GIVING-INFO
+nápověda: I'd prefer … (dal/a bych přednost) + důvod: I like to … Aisle = ulička (čte se [ajl]).
+cedule: Baggage scale\n3 kg over limit
+
+SPRÁVNĚ: I'd prefer {seat_phrase}, if there's still one left — I like to {seat_reason}.
+  proč: Přání (I'd prefer) s důvodem; druh místa odpovídá kartě.
+  reakce: Let me see… yes, there is.
+
+ŠPATNĚ: I'd prefer {seat_wrong_phrase}, if there's still one left.
+  proč: Druh místa nesouhlasí s kartou.
+  reakce: Are you sure? I thought you wanted {seat_phrase}.
+
+ŠPATNĚ: I'd like a seat in first class for free, please, since I've been so patient with the queue.
+  proč: Nepřiměřený požadavek, na kartě není.
+  reakce: I'm afraid I can't do that.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Vyber místo podle karty a řekni proč.
+musí obsahovat: {seat}
+nesmí obsahovat: first class
+příklad správně: {seat_phrase}, please, if possible.
+příklad správně: Could I have {seat_phrase}? I like to {seat_reason}.
+příklad špatně: {seat_wrong_phrase}, please.
+příklad špatně: First class for free.
+
+
+TAH: T4
+úroveň: B1+
+replika: Here's your boarding pass. Boarding starts at twenty to ten at gate B12, and the gate closes fifteen minutes before departure.
+překlad: Tady je palubní lístek. Nástup začíná ve tři čtvrtě na deset u brány B12 a brána se zavírá patnáct minut před odletem.
+témata: FN-CLARIFY, VOC-NUMBERS-TIMES, GR-A2-QUESTIONS
+nápověda: Ověř údaje: Just to make sure I've got it right — …? Twenty to ten = 9:40.
+cedule: Baggage scale\n22 kg
+
+SPRÁVNĚ: Just to make sure I've got it right — boarding starts at twenty to ten, at gate B12?
+  proč: Ověříš bránu a čas nástupu.
+  reakce: Yes, that's right.
+
+ŠPATNĚ: Just to make sure I've understood you — boarding starts at twenty past ten, at gate C12, doesn't it?
+  proč: Brána i čas jsou jinak, než řekla.
+  reakce: No — B12, at twenty to ten.
+
+ŠPATNĚ: So I can turn up at the gate whenever I like, then?
+  proč: Brána se zavírá patnáct minut před odletem.
+  reakce: Not quite — the gate closes fifteen minutes before departure.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Ověř bránu a čas nástupu.
+musí obsahovat: b12 | b 12
+musí obsahovat: {board}
+nesmí obsahovat: c12 | c 12 | whenever
+příklad správně: Gate B12 at 9:40, right?
+příklad správně: Did you say B12, twenty to ten?
+příklad špatně: Gate C12 at twenty past ten?
+příklad špatně: I can come whenever I like.
+
+
+TAH: T9
+úroveň: B2+
+replika: I've just had an update. The flight will now board at gate C4, still at twenty to ten. What will you do if your printed pass still says B12?
+překlad: Právě přišla změna. Nástup bude u brány C4, pořád v 9:40. Co uděláte, když na vytištěné kartě pořád stojí B12?
+témata: GR-B2-DIPLOMATIC, GR-B1-FIRST-CONDITIONAL, VOC-AIRPORT-DISRUPTION
+nápověda: Ověř oba údaje nepřímou otázkou Could you confirm that…? Ve změně se liší brána, čas zůstává.
+cedule: Boarding pass\nB12 · {board}
+ukázat předmět: ticket
+
+SPRÁVNĚ: Could you confirm that I should go to C4 for boarding at twenty to ten, even if my pass shows the old gate?
+  proč: Nepřímá otázka potvrdí novou bránu i zachovaný čas.
+  reakce: Exactly. The screens will show C4 as well.
+
+ŠPATNĚ: I'll go to B12 for boarding at twenty past ten, because the printed pass is the one I'll need to show anyway.
+  proč: Použil/a bys starou bránu a o čtyřicet minut pozdější čas.
+  reakce: Please use C4 and be there by twenty to ten.
+
+ŠPATNĚ: I'll go straight to C4, but I'll plan for ten forty so I can sit down for a while before boarding.
+  proč: Brána sedí, ale nástup v 10:40 bys zmeškal/a.
+  reakce: C4 is right. Boarding is an hour earlier than that.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Potvrď novou bránu C4 a nástup v 9:40.
+musí obsahovat: c4 | c 4
+musí obsahovat: twenty to ten | nine forty | 9:40
+nesmí obsahovat: twenty past ten | ten forty | 10:40
+příklad správně: I'll head to C4 for boarding at nine forty, thanks.
+příklad správně: So boarding is at 9:40 at gate C4 even if the pass still says B12?
+příklad špatně: I'll head to B12 at twenty past ten.
+příklad špatně: I'll go to C4 for boarding at ten forty.
+
+
+TAH: T5
+úroveň: B1+
+replika: That's right. Is there anything else I can help you with?
+překlad: Přesně tak. Mohu vám ještě s něčím pomoci?
+témata: GR-B1-INDIRECT-QUESTIONS, VOC-AIRPORT-ORIENTATION
+nápověda: Nepřímá otázka: Could you tell me whether there's …? — po whether slovosled oznamovací věty.
+cedule: Gate change\nC4 · {board}
+
+SPRÁVNĚ: Yes — could you tell me whether there's somewhere near the gate where I can charge my phone?
+  proč: Nepřímá otázka se správným slovosledem a potřeba z karty.
+  reakce: Good question.
+
+ŠPATNĚ: Yes — could you look after my phone for me while I go shopping?
+  proč: Nesmyslná žádost; telefon chceš nabít.
+  reakce: I'm afraid I can't do that.
+
+ŠPATNĚ: Yes — could you tell me whether the duty-free shop sells cheaper flights?
+  proč: Nesmysl; potřebuješ nabít telefon.
+  reakce: Er… I don't think so!
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zeptej se, kde u brány nabiješ telefon.
+musí obsahovat: charge | charging | charger | socket | plug | power
+nesmí obsahovat: look after | cheaper flights
+příklad správně: Is there anywhere near the gate where I can charge my phone?
+příklad správně: Could you tell me if there are charging points by the gate?
+příklad špatně: Can you look after my phone?
+příklad špatně: Does the shop sell flights?
+
+
+TAH: T6
+úroveň: B1+
+replika: Yes, there are charging points under the seats at every gate. Is your phone low on battery?
+překlad: Ano, nabíjecí místa jsou pod sedadly u každé brány. Máte telefon skoro vybitý?
+témata: GR-B1-PRESENT-PERFECT-CONTINUOUS, FN-GIVING-INFO
+nápověda: Činnost, která trvá dosud: I've been using it all morning (celé ráno ho používám) — předpřítomný průběhový čas.
+
+SPRÁVNĚ: It is — I've been using it to read the news all morning, so it's almost dead.
+  proč: Předpřítomný průběhový čas pro činnost, která trvá dosud, a důvod z karty.
+  reakce: Then those charging points will come in handy.
+
+ŠPATNĚ: No, it's fully charged — I just like asking questions.
+  proč: Na kartě máš telefon skoro vybitý.
+  reakce: Ha ha, fair enough!
+
+ŠPATNĚ: It is — but I'd rather you charged it for me here at the desk while I go and get a coffee.
+  proč: Nabíjecí místa jsou u brány; přepážka telefony nenabíjí.
+  reakce: I'm afraid we can't do that here.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, že máš telefon skoro vybitý a proč.
+musí obsahovat: battery | dead | low | charge | flat | empty | using | used
+nesmí obsahovat: fully charged | for me
+příklad správně: Yes, my battery is almost dead.
+příklad správně: It is, I've been using it all morning.
+příklad špatně: No, it's fully charged.
+příklad špatně: Charge it for me at the desk.
+
+
+TAH: T7
+úroveň: B1+
+replika: Then you'll be fine. Have a good flight!
+překlad: Pak budete v pohodě. Šťastný let!
+témata: FN-THANKS, FN-GREETING
+nápověda: Na přání odpověz poděkováním. „You too“ by nedávalo smysl — Sophie neletí.
+
+SPRÁVNĚ: Thank you very much for your help. Have a nice day!
+  proč: Poděkuješ a popřeješ hezký den.
+  reakce: You too!
+
+ŠPATNĚ: Thanks, you too! Have a good flight to wherever you're going!
+  proč: Sophie neletí, přání jí nesedí.
+  reakce: Ha ha, I'm staying here, but thank you!
+
+ŠPATNĚ: You're welcome! It was a pleasure.
+  proč: Tak odpovídá ten, komu se děkuje.
+  reakce: Bye!
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Poděkuj a rozluč se.
+musí obsahovat: thank | thanks | cheers
+nesmí obsahovat: good flight | welcome
+příklad správně: Thanks a lot, bye!
+příklad správně: Thank you, have a good day.
+příklad špatně: You're welcome!
+příklad špatně: You too, have a good flight!

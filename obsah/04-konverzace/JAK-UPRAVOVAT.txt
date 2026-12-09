@@ -1,0 +1,161 @@
+JAK UPRAVOVAT ROZHOVORY UČEBNY 04 (Konverzace v angličtině)
+=============================================================
+
+Každý rozhovor je jeden textový soubor ve složce svého prostředí (hotel, letiste, restaurace).
+Nejjednodušší je upravovat ho v Editoru obsahu (níže). Jde to i v Poznámkovém bloku:
+otevři soubor, oprav text a ulož (kódování UTF-8, Poznámkový blok ho používá sám).
+
+EDITOR OBSAHU (doporučeno)
+  1. Dvakrát klikni na „Editor obsahu.html“ v této složce. Otevře se v prohlížeči,
+     internet nepotřebuje. Ukládat do složky umí Microsoft Edge a Google Chrome.
+  2. Klikni na Otevřít složku, vyber tuto složku (04-konverzace) a povol úpravy.
+     Příště editor složku pozná sám, stačí kliknout na Pokračovat se složkou.
+  3. Vlevo vyber prostředí, rozhovor a tah. Vpravo je český formulář: replika, překlad,
+     tři odpovědi studenta s vysvětlením (proč) a reakcí postavy. Hledání najde text
+     ve všech rozhovorech.
+  4. Chyby editor ukazuje hned u pole: červeně = hra rozhovor nepustí v nové podobě,
+     žlutě = doporučení. Kontrola jako ve hře ukáže hlášení celé složky stejně jako hra.
+  5. Uložit (Ctrl+S) zapíše jen změněné soubory. Původní verze se předtím zkopíruje
+     do složky _zalohy (podle data a času); tlačítko Zálohy je vypíše. Zpět a Znovu
+     (Ctrl+Z, Ctrl+Y) vrací úpravy, Vrátit původní zahodí neuložené změny souboru.
+  Další možnosti: Přidat tah, Duplikovat, posunout nebo smazat tah; Nový rozhovor
+  (průvodce vybere prostředí, místo, postavu a úroveň a sám přidělí volné ID); údaje
+  karty jako tabulka s Vložit údaj a náhledem; Poslechnout přečte repliku hlasem
+  prohlížeče (jen pro kontrolu, hra má vlastní hlas); vlastní odpověď a cíle AI jsou
+  ve sbalených částech Pro pokročilé. Jako text ukáže soubor tak, jak leží na disku.
+  Firefox složku jen přečte: změny pak stáhneš tlačítkem Stáhnout změny jako ZIP
+  a rozbalíš ho do složky obsah, která obsahuje tuto složku (soubory přepíšou staré).
+  Smazané soubory vypíše v ZIPu SMAZAT-TYTO-SOUBORY.txt, ty smaž ručně.
+  Po uložení pokračuj podle části JAK SE ÚPRAVY DOSTANOU DO HRY (brýle PICO: skript
+  „Nahrát do brýlí PICO.bat“).
+
+ZÁKLADNÍ PRAVIDLA
+- Každý řádek má tvar „klíč: text“. Celý text musí být na jednom řádku.
+- U klíčů nezáleží na velikosti písmen ani diakritice (SPRÁVNĚ = spravne).
+- Řádky začínající # jsou poznámky, hra je přeskočí. Prázdné řádky nevadí.
+- ID za ROZHOVOR a TAH neměň. Drží uložené výsledky studentů a nahraný hlas.
+- {klíč} v textu nahradí údaj z karty, třeba {surname} → Novák. Používej jen klíče z ÚDAJŮ KARTY.
+- Soubory a složky začínající _ nejsou rozhovory (_prostredi.txt popisuje prostředí a postavy).
+
+ZÁČÁTEK SOUBORU (rozhovor)
+  ROZHOVOR: CONV-HOTEL-B1P-01        ID: CONV-<PROSTŘEDÍ>-<B1P nebo B2P>-<číslo>
+  úroveň: B1+                        B1+ nebo B2+
+  postava: emma                      kdo mluví (postavy jsou v _prostredi.txt)
+  místo: hotel_reception | Noční recepce    stanoviště ve 3D | český název
+  název: …                           český název rozhovoru
+  zadání: …                          co má student v rozhovoru zvládnout
+  karta: …                           karta cestovatele (s údaji {klíč})
+  cíl AI: id | povinný | česky | anglicky    úkol pro Volný rozhovor s AI (3–5 cílů)
+  ÚDAJE KARTY: 1                     varianta údajů, pod ní řádky „klíč = hodnota“
+                                     první varianta je pro Učím se, Zkouška losuje ze všech
+
+TAH (jedna výměna; pořadí tahů v souboru je pořadí v rozhovoru)
+  TAH: T3
+  úroveň: B1+                        obtížnost tahu (B1+ nebo B2+)
+  replika: …                         co řekne postava (anglicky)
+  překlad: …                         český překlad repliky
+  témata: GR-B1-POLITE-REQUESTS, …   štítky teorie oddělené čárkou (teorie/temata.txt)
+  nápověda: …                        krátká česká nápověda pro Učím se
+  mluví: oliver                      jen když v tomto tahu mluví jiná postava (nepovinné)
+  přejít na místo: …                 změna stanoviště v tomto tahu (nepovinné)
+  cedule: …                          text cedule v tomto tahu, nový řádek jako \n (nepovinné)
+  ukázat předmět: …                  předmět, který se v tomto tahu objeví (nepovinné)
+
+  SPRÁVNĚ: …                         správná odpověď studenta (v každém tahu právě jedna)
+    proč: …                          české vysvětlení
+    reakce: …                        co postava odpoví (anglicky)
+  ŠPATNĚ: …                          chybná odpověď (v každém tahu dvě), také s proč a reakce
+  ŠPATNĚ GRAMATICKY: …               místo jedné ŠPATNĚ gramaticky chybná věta; nejvýš jednou
+                                     v rozhovoru a „proč“ musí vysvětlit gramatiku
+
+  Vlastní odpověď (student píše sám, hra ji hodnotí bez internetu podle klíčových slov):
+  co sdělit: …                       co má odpověď říct (česky)
+  musí obsahovat: book | booked      jeden řádek = odpověď musí obsahovat aspoň jedno z těchto slov
+  nesmí obsahovat: table | next week s těmito slovy je odpověď špatně
+  zdvořile: ano                      odpověď má být zdvořilá (jinak hra jen upozorní)
+  zápor nevadí: ano                  tah přirozeně mluví záporem
+  příklad správně: …                 aspoň dva příklady odpovědi, která má projít
+  příklad špatně: …                  aspoň jeden příklad odpovědi, která nesmí projít
+
+NOVÝ TAH
+  Zkopíruj celý blok od „TAH:“ po další „TAH:“, dej mu další volné číslo (například T10)
+  a vlož ho tam, kde má v rozhovoru zaznít. Čísla tahů nemusí jít v souboru po sobě.
+
+NOVÝ ROZHOVOR
+  1. Zkopíruj _sablona-rozhovoru.txt do složky prostředí a přejmenuj ji bez podtržítka
+     (například hotel/08-muj-rozhovor.txt). Šablona je hotový krátký rozhovor, takže
+     ji jde hned zkusit ve hře.
+  2. V _mista-a-postavy.txt najdi volné ID (například CONV-HOTEL-B1P-05), místa
+     (stanoviště ve 3D), postavy a témata teorie daného prostředí.
+  3. Přepiš ID, název, zadání, kartu a tahy. Víc rozhovorů může mít stejné místo.
+  Prostředí a postavy jsou dané hrou (modely ve 3D). V _prostredi.txt jde změnit jméno
+  a roli postavy, novou postavu přidat nejde. Rozhovor bez řádků „cíl AI“ je jen
+  v režimech Učím se a Zkouška (Volný rozhovor s AI ho nenabízí).
+  _mista-a-postavy.txt vytváří nástroj z repozitáře; ruční úpravy se při dalším
+  sestavení přepíšou.
+
+HLAS POSTAV
+  Repliky a reakce na správnou odpověď jsou předem namluvené. Když změníš jejich text
+  nebo přidáš rozhovor:
+  - AI edice hry: postava novou repliku namluví za běhu stejným hlasem (v počítači nebo
+    v brýlích, bez internetu, nic se neukládá). První věta zazní po krátké pauze
+    (v brýlích obvykle do půl sekundy, hned po vstupu do učebny 04 o pár sekund později).
+  - Běžná edice: replika bude do dalšího vydání bez hlasu (text a pohyb úst fungují dál).
+  Kolik replik nemá nahraný hlas, ukáže v předsíni stránka Obsah učitele.
+
+JAK SE ÚPRAVY DOSTANOU DO HRY
+  Windows: hra čte tuto složku, když leží vedle hry jako obsah/04-konverzace (tak ji
+  obsahuje ZIP hry). Po uložení souboru otevři v předsíni učebny 04 výběr rozhovoru,
+  tlačítko Obsah učitele a v něm Načíst obsah znovu (nebo hru spusť znovu).
+  Brýle PICO: složku máš v malém balíčku Obsah učitele (SPSSOL-Academy-Anglictina-<verze>-obsah-ucitele.zip
+  u vydání hry, asi 10 MB) nebo v ZIPu hry pro Windows. Samotná hra pro brýle (APK) ji nemá
+  a v brýlích se texty upravovat nedají. Připoj brýle kabelem USB-C k počítači a dvakrát klikni
+  na „Nahrát do brýlí PICO.bat“ v této složce. Skript postupuje česky krok za krokem:
+    1. Obsah zkontroluje hra vedle složky, v balíčku Obsah učitele přibalená kontrola
+       (složka _kontrola, stejné hlášení jako hra). Při chybě vypíše soubor a řádek a nic nenahraje.
+    2. Najde připojené brýle (poprvé v nich je potřeba zapnout ladění USB; skript řekne jak).
+    3. Nahraje obsah do hry ve všech připojených brýlích najednou, do běžné edice
+       i do edice AI (do té, která je v brýlích nainstalovaná).
+  Pak v brýlích v předsíni stiskni Načíst obsah znovu (nebo vstup do učebny 04 znovu).
+  Kopírování přes Průzkumník Windows (brýle jako disk) nefunguje: do složky, kterou
+  Windows v brýlích vidí, hra nesmí. Používej vždy skript.
+  Skript potřebuje kontrolu (hru vedle složky nebo složku _kontrola z balíčku Obsah
+  učitele) a přibalený program adb (složka _adb). Balíček má být ze stejné verze jako hra
+  v brýlích. Uložené výsledky studentů v brýlích zůstávají.
+  Třída se školním AI serverem (edice AI v brýlích, od verze 2.4.10): stačí dát složku
+  správci serveru (obsah/04-konverzace vedle složky server). Brýle si ji stáhnou samy
+  přes Wi-Fi při výběru rozhovoru v předsíni 04 a po Uložit v Nastavení učitele, bez
+  kabelu a skriptu. Ve výběru uvidíš „Stahuji obsah učitele ze školního serveru…“ a pak
+  „Obsah aktualizován ze školního serveru“. Rozhovor, který právě běží, se nezmění; nový
+  obsah platí od dalšího výběru. Obsah ze serveru má přednost před nahraným kabelem.
+  Když server hraje vestavěný obsah, brýle smažou jen složku staženou ze serveru,
+  složku nahranou kabelem nechají (Volný rozhovor s AI pak skryjí).
+  Volný rozhovor s AI: školní AI server musí mít stejnou složku jako hra. Když se složky
+  liší (běžná edice nebo hra pro Windows), hra AI rozhovor skryje a stránka připojení
+  napíše „Server a hra mají jinou složku obsahu 04“. Správce stačí složku zkopírovat,
+  server ji do pár sekund načte sám.
+  Bez složky (nebo ve vývojovém editoru Godotu) hra použije obsah zabalený při sestavení.
+
+  Trvalé převzetí do hry: pošli složku správci repozitáře. Ten ji převezme příkazem
+  python -X utf8 tools/prevezmi_obsah.py <složka> (nebo --pico přímo z brýlí; když mají
+  edice v brýlích různý obsah, vybere jednu přes --balicek) a v dalším
+  vydání bude tvůj obsah vestavěný včetně nahraného hlasu.
+
+CHYBY V SOUBORU
+  Stránka Obsah učitele vypíše každou chybu se souborem a číslem řádku.
+  - Rozhovor s chybou hra pustí v původní (vestavěné) podobě, ostatní úpravy platí.
+  - Nový rozhovor s chybou ve hře nebude, dokud chybu neopravíš.
+  - Doporučení (například chybí překlad nebo nápověda) hru nezastaví, jen upozorní.
+  - Smazaný soubor = rozhovor ve hře nebude. Uložené výsledky studentů zůstávají.
+  Kdo má repozitář, ověří celou složku přísněji: python -X utf8 tools/build_conversations.py --check
+
+STAV K 8. 12. 2026
+  Hra čte složku vedle hry (Windows) a ve složce hry v brýlích. Nové rozhovory podle
+  šablony fungují, AI edice změněné repliky namluví za běhu. Skript pro nahrání do brýlí
+  je vyzkoušený v brýlích PICO 4 Ultra (běžná edice i edice AI, Načíst obsah znovu,
+  hlas za běhu, uložené výsledky beze změny). Školní AI server čte stejnou složku.
+  Editor obsahu je hotový. Kontroluje stejně jako hra a ukládá stejný tvar souborů.
+  Malý balíček Obsah učitele (bez hry, asi 10 MB) je vyzkoušený: rozbalení Průzkumníkem,
+  změněná replika, kontrola bez hry a nahrání do obou edic v PICO 4 Ultra.
+  Stažení obsahu ze školního AI serveru přes Wi-Fi (edice AI od verze 2.4.10) je
+  vyzkoušené v PICO 4 Ultra s místním zkušebním serverem.

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "generator": "tools/build_menu_ambience.py",
+  "seed": 2026,
+  "origin": "Original procedural synthesis for SPŠSOL Academy",
+  "license": "CC0-1.0",
+  "sample_rate": 22050,
+  "clips": [
+    {
+      "id": "menu",
+      "path": "res://assets/audio/ambient/menu_ambience.wav",
+      "duration": 32,
+      "frames": 705600,
+      "loop": true,
+      "sha256": "2b4e6990e5d707469c0e38aa1fbf8ddc6b825cc77b6ae5136a57a59729d4b644"
+    }
+  ]
+}

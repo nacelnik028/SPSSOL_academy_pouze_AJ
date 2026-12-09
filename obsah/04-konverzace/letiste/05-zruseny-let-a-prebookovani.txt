@@ -1,0 +1,332 @@
+# Rozhovor učebny 04 / Konverzace v angličtině. Jak upravovat: ../JAK-UPRAVOVAT.txt
+# Řádky začínající # hra přeskočí. ID za ROZHOVOR a TAH neměň: drží uložené výsledky a hlas.
+
+ROZHOVOR: CONV-AIRPORT-B2P-02
+úroveň: B2+
+postava: sophie
+místo: airport_rebooking | Přebookování u aerolinky
+název: Zrušený let a přebookování
+zadání: Diplomaticky vyjednej co nejdřívější náhradní let, ubytování, informaci o kompenzaci a odmítni poukázku místo peněz.
+karta: Tvůj let AA {flight} do města {city_cs} byl zrušen. Chceš nejbližší možný let (i s jinou společností); když poletíš až zítra, potřebuješ hotel. Chceš vědět, jestli máš nárok na kompenzaci, a poukázku místo peněz nechceš. Zítra v devět máš být v práci.
+
+# Cíle pro Volný rozhovor s AI: ID | povinný/nepovinný | česky pro studenta | anglicky pro AI
+cíl AI: rebook | povinný | Požádej o nejbližší možný let, klidně s jinou společností. | Ask for the earliest rebooking and say you are willing to fly on another airline.
+cíl AI: hotel | povinný | Zeptej se na hotel, pokud poletíš až zítra. | Ask for overnight accommodation if there is no flight before tomorrow.
+cíl AI: pay | povinný | Zeptej se na nárok na finanční kompenzaci. | Ask whether you are entitled to monetary compensation.
+cíl AI: voucher | povinný | Zdvořile odmítni poukázku místo peněz. | Decline a voucher and say you would prefer monetary compensation.
+cíl AI: flight | nepovinný | Uveď zrušený let AA {flight} do města {city_cs}. | Identify the cancelled flight as AA {flight} to {city}.
+
+# Údaje karty: první varianta je pro Učím se, Zkouška losuje ze všech. V textech jako {klíč}.
+ÚDAJE KARTY: 1
+flight = 214
+city = Edinburgh
+city_cs = Edinburgh
+
+ÚDAJE KARTY: 2
+flight = 302
+city = Dublin
+city_cs = Dublin
+
+ÚDAJE KARTY: 3
+flight = 118
+city = Lisbon
+city_cs = Lisabon
+
+
+TAH: T1
+úroveň: B2+
+replika: Good evening. I'm afraid flight AA {flight} has been cancelled due to a technical problem.
+překlad: Dobrý večer. Bohužel let AA {flight} byl kvůli technické závadě zrušen.
+témata: GR-B2-DIPLOMATIC, VOC-AIRPORT-DISRUPTION, FN-REGISTER
+nápověda: Zachovej klid a zeptej se diplomaticky: Could you tell me what options are available?
+
+SPRÁVNĚ: That's really unfortunate. Could you tell me what options are available?
+  proč: Klidná diplomatická reakce a nepřímá otázka na možnosti.
+  reakce: Of course.
+
+ŠPATNĚ: Unbelievable! You people can't organise anything.
+  proč: Útočný tón; pracovnice za zrušení nemůže.
+  reakce: I understand you're upset.
+
+ŠPATNĚ: Oh well, I'll just stay at the airport forever.
+  proč: Nepomáhá k řešení.
+  reakce: Let's find you a solution instead.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zeptej se diplomaticky na možnosti.
+musí obsahovat: options | alternatives | what can | next flight | rebook | available
+nesmí obsahovat: unbelievable | you people | forever
+zdvořile: ano
+příklad správně: What are my options now?
+příklad správně: Could you tell me what alternatives there are?
+příklad špatně: You people can't organise anything!
+příklad špatně: I'll stay here forever.
+
+
+TAH: T2
+úroveň: B2+
+replika: I'm very sorry for the disruption. The next available flight with us leaves tomorrow at seven fifteen in the morning.
+překlad: Velmi se omlouváme za komplikace. Nejbližší volný let s námi odlétá zítra v sedm patnáct ráno.
+témata: GR-B2-DIPLOMATIC, GR-B2-PASSIVE, VOC-AIRPORT-DISRUPTION
+nápověda: Velmi zdvořilý dotaz: I was wondering whether I could be booked on … (trpný rod: být zarezervován).
+cedule: AA {flight} · {city}\nCancelled
+
+SPRÁVNĚ: I was wondering whether I could be booked on a partner airline tonight instead.
+  proč: Diplomatická formulace (I was wondering whether) s trpným rodem; chceš nejbližší let.
+  reakce: Let me check.
+
+ŠPATNĚ: Tomorrow at seven fifteen is absolutely perfect for me, there's no hurry at all.
+  proč: Na kartě chceš co nejdřívější let.
+  reakce: All right, I'll book that.
+
+ŠPATNĚ: Could you book me on a flight that has already left?
+  proč: Nesmyslná žádost.
+  reakce: I'm afraid that's impossible.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zdvořile se zeptej na dřívější let s jinou společností.
+musí obsahovat: tonight | today | earlier | partner | another airline | other airline | sooner
+nesmí obsahovat: no hurry | already left
+příklad správně: Is there any chance of a flight tonight with another airline?
+příklad správně: I was wondering if I could fly with a partner airline today.
+příklad špatně: Tomorrow is perfect, no hurry.
+příklad špatně: Book me on a flight that has left.
+
+
+TAH: T3
+úroveň: B2+
+replika: Let me check with our partners… I'm afraid all partner flights tonight are fully booked, mainly because of the cancellation.
+překlad: Ověřím to u partnerů… Bohužel všechny lety partnerů dnes večer jsou plně obsazené, hlavně kvůli zrušenému letu.
+témata: GR-B2-PASSIVE, FN-NEGOTIATION, VOC-AIRPORT-DISRUPTION
+nápověda: Předpokládaný nárok vyjádři zdvořile: I take it accommodation will be provided (předpokládám, že…; trpný rod).
+cedule: AA {flight} · {city}\nNext available · 07:15
+
+SPRÁVNĚ: I see. In that case, I take it accommodation will be provided for tonight?
+  proč: Zdvořile připomeneš nárok na ubytování (I take it…) s trpným rodem will be provided.
+  reakce: Yes, of course.
+
+ŠPATNĚ: I see. In that case I'll just sleep on these chairs here until the morning.
+  proč: Na kartě potřebuješ hotel.
+  reakce: There's no need for that!
+
+ŠPATNĚ: Then please book me on one of them anyway, full or not.
+  proč: Plné lety rezervovat nejde.
+  reakce: I'm afraid there are no seats left.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Ujisti se, že dostaneš ubytování.
+musí obsahovat: hotel | accommodation | room | stay | sleep
+nesmí obsahovat: chairs | anyway
+příklad správně: So you'll provide a hotel for tonight?
+příklad správně: In that case I'll need accommodation, I assume.
+příklad špatně: I'll sleep on the chairs.
+příklad špatně: Book me on one anyway.
+
+
+TAH: T4
+úroveň: B2+
+replika: Yes, of course — that goes without saying. We'll give you a hotel voucher and a meal voucher for dinner.
+překlad: Ano, to se rozumí samo sebou. Dostanete poukaz na hotel a na večeři.
+témata: GR-B2-DIPLOMATIC, VOC-AIRPORT-DISRUPTION
+nápověda: Nepřímá otázka: Could you tell me whether I'm entitled to …? (po whether slovosled oznamovací věty).
+
+SPRÁVNĚ: Thank you. Could you also tell me whether I'm entitled to any compensation?
+  proč: Nepřímá otázka na kompenzaci se správným slovosledem.
+  reakce: Good question.
+
+ŠPATNĚ GRAMATICKY: Thank you. Could you also tell me whether am I entitled to any compensation?
+  proč: Gramatická chyba: v nepřímé otázce není inverze — whether I am entitled.
+  reakce: You're asking about compensation? Let me explain.
+
+ŠPATNĚ: Thanks, that's all I need for now.
+  proč: Na kartě se chceš zeptat na kompenzaci.
+  reakce: All right. Have a good evening.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zeptej se na nárok na kompenzaci.
+musí obsahovat: compensation | money | entitled | claim | refund
+nesmí obsahovat: that's all
+příklad správně: Am I entitled to compensation?
+příklad správně: Could you tell me if I can claim compensation?
+příklad špatně: That's all I need.
+příklad špatně: No questions.
+
+
+TAH: T9
+úroveň: B1+
+replika: For the hotel voucher, will you be staying one night or two?
+překlad: Kvůli poukázce na hotel potřebuji vědět, jestli zůstanete jednu noc, nebo dvě.
+témata: GR-A2-COUNTABLE, FN-CLARIFY, VOC-HOTEL-CHECKIN
+nápověda: Potvrď jednu noc. Náhradní let odlétá zítra ráno.
+
+SPRÁVNĚ: Just one night, thanks. My new flight is tomorrow morning.
+  proč: Čekáš na zítřejší ranní let, takže stačí jedna noc.
+  reakce: I'll prepare a voucher for one night.
+
+ŠPATNĚ: Two nights, please. I'd like to take a day off before I go back to work later in the week.
+  proč: Podle karty máš být zítra v práci.
+  reakce: The flight we can offer is already tomorrow morning.
+
+ŠPATNĚ: Could you book a room for next weekend instead? I can manage without a bed this evening if necessary.
+  proč: Hotel potřebuješ dnes kvůli zrušenému letu.
+  reakce: The voucher covers accommodation tonight.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Potvrď, že v hotelu potřebuješ jednu noc.
+musí obsahovat: one | 1 | a single | just tonight
+musí obsahovat: night | tonight
+nesmí obsahovat: two nights | next weekend
+příklad správně: One night is enough. I'm flying tomorrow morning.
+příklad správně: Just tonight, please. I only need a single night.
+příklad špatně: I'd like two nights.
+příklad špatně: I'll stay next weekend instead.
+
+
+TAH: T5
+úroveň: B2+
+replika: Passengers on cancelled flights are usually entitled to compensation, but you'd need to apply online. Alternatively, we can offer you a travel voucher worth two hundred pounds today.
+překlad: Cestující ze zrušených letů mají obvykle nárok na kompenzaci, ale museli byste požádat online. Případně vám dnes můžeme nabídnout cestovní poukázku v hodnotě dvě stě liber.
+témata: FN-NEGOTIATION, GR-B2P-CLEFT, FN-AGREE-DECLINE
+nápověda: Vytýkací věta: What I'd really prefer is to … (Čemu bych opravdu dal/a přednost, je…). Zdvořile: if you don't mind.
+
+SPRÁVNĚ: Thank you, but what I'd really prefer is to apply for the compensation, if you don't mind.
+  proč: Zdvořile odmítneš poukázku a vytýkací větou (What I'd really prefer is…) zvolíš peníze podle karty.
+  reakce: Of course, that's absolutely fine.
+
+ŠPATNĚ: A voucher sounds great — I'll take it right away.
+  proč: Na kartě poukázku nechceš.
+  reakce: Wonderful, here it is.
+
+ŠPATNĚ: I'd rather have both, to be honest — and a free upgrade to business class for my next two trips as well.
+  proč: Přehnaný požadavek.
+  reakce: I'm afraid it's one or the other.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zdvořile odmítni poukázku a zvol kompenzaci.
+musí obsahovat: compensation | apply | online | money | cash | claim
+nesmí obsahovat: voucher sounds | take it | both | upgrade
+příklad správně: I'd prefer to claim the compensation online, thanks.
+příklad správně: No voucher, please, I'll apply for the money.
+příklad špatně: I'll take the voucher.
+příklad špatně: I want both and an upgrade.
+
+
+TAH: T6
+úroveň: B2+
+replika: That's absolutely fine. My colleague said you had to be somewhere early tomorrow?
+překlad: To je v pořádku. Kolega říkal, že zítra brzy musíte někde být?
+témata: GR-B2-REPORTED-SPEECH, FN-GIVING-INFO
+nápověda: Nepřímá řeč: I told him (that) I had to be at work by nine (have to → had to).
+
+SPRÁVNĚ: Yes, I told him that I had to be at work by nine tomorrow.
+  proč: Nepřímá řeč s posunem času (had to) a fakt z karty.
+  reakce: Then let's make sure you get there.
+
+ŠPATNĚ: Yes, I told him that I could easily start work next week instead, no problem.
+  proč: Nesouhlasí s kartou — zítra v devět máš být v práci.
+  reakce: Oh, so there's no rush then?
+
+ŠPATNĚ: No, I've got nothing to do tomorrow, so it doesn't matter.
+  proč: Na kartě máš zítra práci.
+  reakce: I see. Then the morning flight is fine.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, co jsi kolegovi řekl/a o zítřku.
+musí obsahovat: work | job | office | meeting
+musí obsahovat: nine | 9
+nesmí obsahovat: next week | nothing to do
+příklad správně: Yes, I said I needed to be at work at nine.
+příklad správně: I told him I have to be in the office by 9 tomorrow.
+příklad špatně: I can start work next week.
+příklad špatně: I've got nothing to do tomorrow.
+
+
+TAH: T10
+úroveň: B2+
+replika: I can hold the seven fifteen flight while I check one last time with our partners. If a seat tonight did become available, would you want us to call you?
+překlad: Mohu podržet místo na letu v 7:15, než se ještě jednou zeptám partnerských linek. Kdyby se uvolnilo místo na dnešek, chcete, abychom vám zavolali?
+témata: GR-B2P-INVERSION, GR-B2-DIPLOMATIC, FN-NEGOTIATION
+nápověda: Podmínku můžeš formulovat jako Should a seat become available… Požádej o kontakt kvůli dřívějšímu letu.
+
+SPRÁVNĚ: Should a seat become available tonight, I'd appreciate a call so I can take the earlier flight.
+  proč: Pokud se uvolní dnešní let, chceš se o něm dozvědět a využít ho.
+  reakce: Of course. I'll leave the earlier option open.
+
+ŠPATNĚ: Please confirm tomorrow's flight straight away. I don't want to hear about seats that might become available tonight after all.
+  proč: Podle karty potřebuješ nejbližší let.
+  reakce: I can keep tomorrow's seat while we check tonight's flights.
+
+ŠPATNĚ: Please cancel the morning booking and wait for a seat later tomorrow, preferably well after lunch.
+  proč: Odpolední let ti nepomůže dostat se ráno do práce.
+  reakce: Let's keep the fastest option available to you.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Požádej, aby tě kontaktovali v případě uvolnění místa na dřívějším letu.
+musí obsahovat: call | ring | contact | phone | let me know
+musí obsahovat: earlier | tonight
+musí obsahovat: seat | flight | place
+nesmí obsahovat: don't want to hear | after lunch | later tomorrow
+příklad správně: Please ring me if you find a seat tonight.
+příklad správně: If an earlier flight opens up, I'd be grateful if you could let me know.
+příklad špatně: Please don't call me about any flight tonight.
+příklad špatně: Book me on a flight after lunch tomorrow.
+
+
+TAH: T7
+úroveň: B2+
+replika: In that case, the seven fifteen flight should get you there in time. If it had left earlier, it would have been even safer, but this is the best option.
+překlad: V tom případě by vás let v sedm patnáct měl dostat včas. Kdyby odlétal dřív, bylo by to ještě jistější, ale tohle je nejlepší možnost.
+témata: GR-B2-THIRD-CONDITIONAL, GR-B2P-INVERSION, FN-CLARIFY
+nápověda: Třetí kondicionál s inverzí: Had I known …, I would have … (= If I had known…) — formálnější a stručnější.
+
+SPRÁVNĚ: I understand. Had I known about the cancellation sooner, I would have tried another route myself.
+  proč: Třetí kondicionál s inverzí (Had I known…) a pochopení situace.
+  reakce: I'm sorry we couldn't tell you sooner.
+
+ŠPATNĚ: So the flight leaves at seven fifteen this evening, then?
+  proč: Let je zítra ráno, ne dnes večer.
+  reakce: No — tomorrow morning at seven fifteen.
+
+ŠPATNĚ: Then I want the plane to leave right now, technical problem or not.
+  proč: Nemožný požadavek.
+  reakce: I'm afraid that's not possible.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Reaguj třetím kondicionálem.
+musí obsahovat: known | knew | realised | realized | told
+nesmí obsahovat: this evening | right now
+příklad správně: If I had known earlier, I would have found another way.
+příklad správně: Had they told me sooner, I would have booked a train.
+příklad špatně: The flight is this evening?
+příklad špatně: Make it leave right now.
+
+
+TAH: T8
+úroveň: B1+
+replika: Here are your vouchers and your new boarding pass. I'm sorry again for the inconvenience.
+překlad: Tady jsou vaše poukazy a nový palubní lístek. Ještě jednou se omlouváme za nepříjemnosti.
+témata: GR-B2-PHRASAL-COLLOCATIONS, FN-THANKS, FN-REGISTER
+nápověda: Sort out = vyřešit, zařídit. Poděkuj klidně i po nepříjemné situaci.
+cedule: New boarding pass\nHotel and meal vouchers
+ukázat předmět: ticket
+
+SPRÁVNĚ: Thank you for sorting everything out so efficiently.
+  proč: Zdvořilé poděkování s frázovým slovesem sort out.
+  reakce: You're welcome. Have a good rest.
+
+ŠPATNĚ: Whatever. Just make sure it never happens to me or anyone else again.
+  proč: Nezdvořilé; pracovnice ti pomohla.
+  reakce: I'll pass that on.
+
+ŠPATNĚ: Thanks. And where can I buy a ticket for a flight tonight?
+  proč: Lety dnes večer jsou plné.
+  reakce: I'm afraid there's nothing tonight.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Poděkuj za vyřízení.
+musí obsahovat: thank | thanks | appreciate | grateful
+nesmí obsahovat: whatever | tonight
+příklad správně: Thanks for your help.
+příklad správně: I really appreciate you sorting this out.
+příklad špatně: Whatever.
+příklad špatně: Where can I buy a ticket for tonight?

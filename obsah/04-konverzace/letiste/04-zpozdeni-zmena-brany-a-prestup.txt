@@ -1,0 +1,344 @@
+# Rozhovor učebny 04 / Konverzace v angličtině. Jak upravovat: ../JAK-UPRAVOVAT.txt
+# Řádky začínající # hra přeskočí. ID za ROZHOVOR a TAH neměň: drží uložené výsledky a hlas.
+
+ROZHOVOR: CONV-AIRPORT-B2P-01
+úroveň: B2+
+postava: grace
+místo: airport_transfer | Přestupní přepážka
+název: Zpoždění, změna brány a přestup
+zadání: Diplomaticky zjisti zpoždění a novou bránu, zeptej se, jestli stihneš přestup a co když ne, ujasni si nárok na občerstvení a ověř si cestu.
+karta: Letíš s přestupem {hub_cs} do města {city_cs}. Na přestup máš jen {connection_cs} minut. Tvůj let má zpoždění.
+
+# Cíle pro Volný rozhovor s AI: ID | povinný/nepovinný | česky pro studenta | anglicky pro AI
+cíl AI: connect | povinný | Zeptej se, zda stihneš přestup ({hub_cs}). | Ask whether the delay leaves enough time to make the connection at {hub}.
+cíl AI: duration | povinný | Uveď čas na přestup ({connection_cs} minut). | State that the connection window is {connection_n} minutes.
+cíl AI: next_flight | povinný | Zeptej se na náhradní let, kdybys přestup zmeškal/a. | Ask what happens to the booking and whether you can take the next available flight if you miss the connection.
+cíl AI: gate | nepovinný | Zeptej se na cestu k nové bráně. | Ask for directions to the new gate.
+
+# Údaje karty: první varianta je pro Učím se, Zkouška losuje ze všech. V textech jako {klíč}.
+ÚDAJE KARTY: 1
+hub = Amsterdam
+hub_cs = v Amsterdamu
+city = Oslo
+city_cs = Oslo
+connection_n = fifty
+connection_cs = 50
+connection_wrong = ninety
+
+ÚDAJE KARTY: 2
+hub = Frankfurt
+hub_cs = ve Frankfurtu
+city = Lisbon
+city_cs = Lisabon
+connection_n = forty
+connection_cs = 40
+connection_wrong = eighty
+
+ÚDAJE KARTY: 3
+hub = Paris
+hub_cs = v Paříži
+city = Dublin
+city_cs = Dublin
+connection_n = thirty
+connection_cs = 30
+connection_wrong = seventy
+
+
+TAH: T1
+úroveň: B2+
+replika: Hello, and welcome to the transfer desk. It's been quite a busy morning, I'm afraid — how can I help?
+překlad: Dobrý den, vítejte u přestupní přepážky. Dnešní ráno je bohužel dost hektické — jak vám mohu pomoci?
+témata: GR-B2-DIPLOMATIC, GR-B1-INDIRECT-QUESTIONS, VOC-AIRPORT-DISRUPTION
+nápověda: Velmi zdvořilá nepřímá otázka: I was wondering if you could tell me whether … — po whether slovosled oznamovací věty.
+
+SPRÁVNĚ: Hello. I was wondering if you could tell me whether flight AA 302 is still on schedule.
+  proč: Diplomatická nepřímá otázka se správným slovosledem; potřebuješ vědět, jestli let nemá zpoždění.
+  reakce: Let me check.
+
+ŠPATNĚ GRAMATICKY: Hello. I was wondering if you could tell me where is flight AA 302 now.
+  proč: Gramatická chyba: v nepřímé otázce je slovosled where flight AA 302 is; navíc ptáš se na čas.
+  reakce: Flight AA 302? Let me check the screen.
+
+ŠPATNĚ: Hello. I'd like to buy a return ticket to New York for next weekend, please — the cheapest you've got.
+  proč: Letenku do New Yorku nepotřebuješ.
+  reakce: You'll need the airline desk for that.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zeptej se diplomaticky, jestli tvůj let letí včas.
+musí obsahovat: flight | 302 | aa
+musí obsahovat: time | delayed | delay | late | departure | leave | leaving | schedule
+nesmí obsahovat: new york | buy a ticket
+příklad správně: Could you tell me if my flight is delayed?
+příklad správně: I was wondering whether flight AA 302 is leaving on time.
+příklad špatně: I want a ticket to New York.
+příklad špatně: Where is flight AA 302?
+
+
+TAH: T2
+úroveň: B2+
+replika: I'm afraid it's delayed by forty minutes, and the gate has changed from B4 to C9.
+překlad: Bohužel má zpoždění čtyřicet minut a brána se změnila z B4 na C9.
+témata: GR-B1-FIRST-CONDITIONAL, VOC-AIRPORT-DISRUPTION
+nápověda: První kondicionál o reálné možnosti: If it leaves forty minutes late, is there any chance I'll …? (po if přítomný čas).
+
+SPRÁVNĚ: Oh no. If it leaves forty minutes late, is there any chance I'll still make my connection in {hub}?
+  proč: První kondicionál a obava o přestup podle karty.
+  reakce: How long is your connection?
+
+ŠPATNĚ: Oh no. So the gate has changed from C9 to B4, has it?
+  proč: Obráceně: z B4 na C9.
+  reakce: No, from B4 to C9.
+
+ŠPATNĚ: Oh good. Then I've got more time for shopping in the duty-free.
+  proč: Ignoruješ hrozbu zmeškaného přestupu.
+  reakce: Well… how long is your connection?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zeptej se, jestli stihneš přestup.
+musí obsahovat: connection | connecting | transfer | next flight | catch | make it
+nesmí obsahovat: shopping
+příklad správně: Will I make my connection in {hub}?
+příklad správně: If it's forty minutes late, can I still catch my next flight?
+příklad špatně: Good, more time for shopping.
+příklad špatně: So the gate changed to B4?
+
+
+TAH: T9
+úroveň: B1+
+replika: Let me mark the new gate on your pass. Which gate did I just say?
+překlad: Poznamenám vám na kartu novou bránu. Kterou bránu jsem právě řekl/a?
+témata: GR-A2-PAST-SIMPLE, FN-CLARIFY, VOC-AIRPORT-DISRUPTION
+nápověda: Potvrď novou bránu číslem a písmenem. Původní brána byla B4.
+cedule: {hub} transfer\nDelayed 40 min · C9
+
+SPRÁVNĚ: You said gate C9. Could you mark that for me?
+  proč: C9 je nová brána.
+  reakce: Certainly. I've marked C9 here.
+
+ŠPATNĚ: You said I should stay at B4, so could you circle the old number that's already printed there?
+  proč: B4 byla brána před změnou.
+  reakce: It's moved from B4 to C9.
+
+ŠPATNĚ: I think you said gate C19, near the end of the concourse after the passport checks.
+  proč: Nová brána je C9.
+  reakce: C9, just one digit.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Uveď novou bránu C9.
+musí obsahovat: c9 | c 9
+nesmí obsahovat: b4 | c19
+příklad správně: The new gate is C9.
+příklad správně: You've just said C 9, thanks.
+příklad špatně: I'm still leaving from B4.
+příklad špatně: My new gate is C19.
+
+
+TAH: T3
+úroveň: B1+
+replika: That does make things a little tighter, I'm afraid. How long is your connection?
+překlad: To situaci bohužel trochu komplikuje. Jak dlouhý máte přestup?
+témata: VOC-NUMBERS-TIMES, GR-B1-RELATIVE-CLAUSES
+nápověda: Řekni přesný čas z karty a doplň vztažnou větou: …, which was tight enough even before the delay (což bylo málo už před zpožděním).
+
+SPRÁVNĚ: Only {connection_n} minutes, which was tight enough even before the delay.
+  proč: Přesný údaj z karty a vztažná věta which, která komentuje celou situaci.
+  reakce: Hmm, that is tight.
+
+ŠPATNĚ: I've got {connection_wrong} minutes between the two flights, so there's really no rush at all.
+  proč: Délka přestupu nesouhlasí s kartou.
+  reakce: Then you should be fine. Are you sure?
+
+ŠPATNĚ: My connection is in {city}, if that helps.
+  proč: Ptá se na délku přestupu, ne na místo.
+  reakce: I mean how long you have between flights.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, jak dlouhý máš přestup.
+musí obsahovat: {connection_n}
+musí obsahovat: minute | minutes | connection
+příklad správně: Only {connection_n} minutes.
+příklad správně: My connection is {connection_n} minutes, which is very tight.
+příklad špatně: {connection_wrong} minutes.
+příklad špatně: It's in {city}.
+
+
+TAH: T4
+úroveň: B2+
+replika: Then you might be lucky. The airline usually holds the connecting flight if several passengers are transferring.
+překlad: Pak možná budete mít štěstí. Aerolinka obvykle na navazující let počká, když přestupuje víc cestujících.
+témata: GR-B2-SECOND-CONDITIONAL, GR-B1-MODALS, VOC-AIRPORT-DISRUPTION
+nápověda: Hypotéza: Supposing I did miss it, would the airline …? (Dejme tomu, že bych ho zmeškal/a, …by…?)
+
+SPRÁVNĚ: I see. And supposing I did miss it — would the airline put me on the next available flight?
+  proč: Hypotetická otázka (supposing…, would…) na náhradní řešení.
+  reakce: Yes, it would.
+
+ŠPATNĚ: Great, so the connecting flight will definitely wait for me, then.
+  proč: Might znamená možná, ne určitě.
+  reakce: I said you might be lucky — it isn't guaranteed.
+
+ŠPATNĚ: I see. And if I miss it, I'll simply walk to {city}.
+  proč: Nesmyslné řešení.
+  reakce: That's a very long walk!
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zeptej se, co když přestup zmeškáš.
+musí obsahovat: miss | missed
+musí obsahovat: next | another | later | rebook | new
+nesmí obsahovat: definitely | walk
+příklad správně: What happens if I miss it? Will I get another flight?
+příklad správně: Supposing I missed the connection, would they rebook me?
+příklad špatně: So it will definitely wait.
+příklad špatně: I'll walk there.
+
+
+TAH: T5
+úroveň: B2+
+replika: Yes — you'd be rebooked automatically. Had the delay been over two hours, you'd also have been given a meal voucher.
+překlad: Ano — automaticky by vám změnili rezervaci. Kdyby zpoždění bylo přes dvě hodiny, dostal/a byste i poukaz na jídlo.
+témata: GR-B2P-INVERSION, FN-CLARIFY, VOC-AIRPORT-DISRUPTION
+nápověda: Grace mluví inverzí: Had the delay been… = If the delay had been… Ověř, co z toho plyne: So …, is that right?
+
+SPRÁVNĚ: I see — so with a forty-minute delay I'm not entitled to a meal voucher, is that right?
+  proč: Ověříš, co z inverze (Had the delay been…) plyne pro tebe.
+  reakce: That's right, I'm afraid.
+
+ŠPATNĚ: Great, so I'll get a free meal anyway — where exactly do I pick up the voucher, and how much is it worth?
+  proč: Poukaz by byl až při zpoždění přes dvě hodiny.
+  reakce: I'm afraid not — only if the delay were over two hours.
+
+ŠPATNĚ: So the delay is going to be over two hours now?
+  proč: Grace mluvila hypoteticky; zpoždění je čtyřicet minut.
+  reakce: No, it's forty minutes — I was just explaining the rules.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Ověř, jestli máš nárok na poukaz na jídlo.
+musí obsahovat: voucher | meal | food | entitled | free
+nesmí obsahovat: pick up | anyway | how much is it worth
+zápor nevadí: ano
+příklad správně: So I don't get a meal voucher for forty minutes?
+příklad správně: I'm not entitled to a voucher, then?
+příklad špatně: Where do I pick up my free meal?
+příklad špatně: So the delay is over two hours now?
+
+
+TAH: T10
+úroveň: B2+
+replika: I can send a note to our connecting-flight team. What would you like me to tell them about your transfer before you leave for the gate?
+překlad: Mohu poslat zprávu týmu, který má na starosti přestupy. Co jim mám o vašem přestupu říct, než půjdete k bráně?
+témata: GR-B2-REPORTED-SPEECH, FN-NEGOTIATION, VOC-NUMBERS-TIMES
+nápověda: Předej větu zdvořile pomocí Could you let them know that…? Uveď místo i délku původního přestupu.
+
+SPRÁVNĚ: Could you let them know that I originally had {connection_n} minutes to change planes in {hub} and may now miss the connection?
+  proč: Předáš místo přestupu a původní čas podle karty.
+  reakce: I'll pass both details on.
+
+ŠPATNĚ: Could you tell them I had {connection_wrong} minutes to transfer in {hub}, so there's no need to check whether I'll make it?
+  proč: Čas přestupu nesouhlasí s kartou a zpoždění ho ohrožuje.
+  reakce: I'll need the original time from your booking.
+
+ŠPATNĚ: Please tell them I've decided to stay at the airport until tomorrow instead of going on to {city} this morning.
+  proč: Tvým cílem je přestup stihnout, nebo se nechat přebookovat.
+  reakce: You may still be able to connect today.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Uveď místo přestupu a kolik minut na něj původně bylo.
+musí obsahovat: {hub}
+musí obsahovat: {connection_n}
+musí obsahovat: minutes | minute
+nesmí obsahovat: {connection_wrong} | until tomorrow
+příklad správně: Please tell the team in {hub} I had {connection_n} minutes for my connection before the delay.
+příklad správně: Could you tell them I was due to change in {hub} with only {connection_n} minutes between flights?
+příklad špatně: I had {connection_wrong} minutes to change in {hub}.
+příklad špatně: Tell them that I'm staying here until tomorrow.
+
+
+TAH: T6
+úroveň: B2+
+replika: That's right, I'm afraid — the meal vouchers only apply to longer delays. Is there anything else I can help you with?
+překlad: Přesně tak, bohužel — poukazy na jídlo platí jen při delším zpoždění. Mohu vám ještě s něčím pomoci?
+témata: FN-POLITE-REQUEST, GR-B2-PHRASAL-COLLOCATIONS, VOC-AIRPORT-ORIENTATION
+nápověda: Zdvořilá prosba o cestu: Could you point me in the direction of …? (Mohl/a byste mi ukázat směr k…?)
+
+SPRÁVNĚ: Fair enough. In that case, could you point me in the direction of gate C9?
+  proč: Zdvořilá prosba s ustáleným spojením point me in the direction of; nová brána je C9.
+  reakce: Of course.
+
+ŠPATNĚ: Fair enough. Could you point me in the direction of gate B4, then?
+  proč: B4 je stará brána; nová je C9.
+  reakce: Your gate is C9 now, not B4.
+
+ŠPATNĚ: That's good. Could you phone my family for me and tell them I'll probably be a bit late?
+  proč: Nepřiměřená žádost.
+  reakce: I'm afraid I can't do that.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zeptej se na cestu k nové bráně.
+musí obsahovat: c9 | c 9
+musí obsahovat: where | way | find | get | direction | point
+nesmí obsahovat: b4 | b 4 | phone my family
+příklad správně: How do I get to gate C9?
+příklad správně: Could you point me towards gate C9?
+příklad špatně: Where is gate B4?
+příklad špatně: Can you phone my family?
+
+
+TAH: T7
+úroveň: B2+
+replika: Go through passport control, then follow the signs for gates C1 to C20. It's about ten minutes on foot.
+překlad: Projděte pasovou kontrolou a pak sledujte značení k branám C1 až C20. Pěšky je to asi deset minut.
+témata: FN-CLARIFY, VOC-AIRPORT-ORIENTATION
+nápověda: Ověř porozumění shrnutím: So, once I'm through passport control, I just follow the signs…
+
+SPRÁVNĚ: So, once I'm through passport control, I just follow the signs for the C gates. Thanks!
+  proč: Shrneš cestu a ověříš ji.
+  reakce: Exactly.
+
+ŠPATNĚ: So I don't actually need to go through passport control at all to get to the C gates, then?
+  proč: Grace řekla, že pasovou kontrolou projít musíš.
+  reakce: You do — it's on the way.
+
+ŠPATNĚ: So it's a ten-minute bus ride from here, then?
+  proč: Je to deset minut pěšky.
+  reakce: No, it's on foot.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Shrň cestu k bráně.
+musí obsahovat: passport
+musí obsahovat: sign | signs | c gates | follow
+nesmí obsahovat: bus | don't need to go
+příklad správně: Passport control first, then the signs to the C gates.
+příklad správně: After passport control I just follow the signs, right?
+příklad špatně: It's a bus ride?
+příklad špatně: I don't need passport control?
+
+
+TAH: T8
+úroveň: B2+
+replika: Exactly — and keep an eye on the departure boards, in case the gate changes again. Anything else I can help you with?
+překlad: Přesně tak — a sledujte odletové tabule, kdyby se brána znovu změnila. Mohu vám ještě s něčím pomoci?
+témata: GR-B1-WILL-GOING-TO, FN-GREETING
+nápověda: Rozhodnutí teď: I'll head straight to the gate (zamířím rovnou k bráně); just in case = pro jistotu.
+cedule: Transfers\nGates C1–C20
+
+SPRÁVNĚ: No, that's all. I'll head straight to the gate now, just in case.
+  proč: Rozhodnutí s will — s krátkým přestupem jdeš hned.
+  reakce: Good luck!
+
+ŠPATNĚ: No, that's all. I think I'm going to sleep here on the bench until tomorrow morning.
+  proč: Odlétáš dnes, spát tu nebudeš.
+  reakce: Er… your flight leaves today!
+
+ŠPATNĚ: Yes, can you make the plane wait for me, please?
+  proč: To nemůže zařídit.
+  reakce: I'm afraid I can't do that.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Ukonči rozhovor a řekni, co teď uděláš.
+musí obsahovat: gate
+musí obsahovat: go | straight | now | head | way
+nesmí obsahovat: sleep | tomorrow | wait for me
+příklad správně: No thanks, I'll head to the gate now.
+příklad správně: That's all, I'm going straight to my gate.
+příklad špatně: I'm going to sleep here.
+příklad špatně: Make the plane wait for me.

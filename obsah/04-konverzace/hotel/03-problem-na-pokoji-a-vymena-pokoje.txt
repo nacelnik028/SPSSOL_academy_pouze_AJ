@@ -1,0 +1,304 @@
+# Rozhovor učebny 04 / Konverzace v angličtině. Jak upravovat: ../JAK-UPRAVOVAT.txt
+# Řádky začínající # hra přeskočí. ID za ROZHOVOR a TAH neměň: drží uložené výsledky a hlas.
+
+ROZHOVOR: CONV-HOTEL-B1P-03
+úroveň: B1+
+postava: emma
+místo: hotel_room_move | Výměna pokoje
+název: Problém na pokoji a výměna pokoje
+zadání: Zdvořile nahlas problém na pokoji, požádej o jiný pokoj, vyber vhodný podle karty a domluv pomoc se zavazadlem.
+karta: Bydlíš v pokoji {room_no}: {problem_cs}. Půl hodiny se to snažíš opravit. Zítra ráno máš důležitou schůzku, takže chceš jiný pokoj, a to tichý do zahrady. Máš těžký kufr.
+
+# Cíle pro Volný rozhovor s AI: ID | povinný/nepovinný | česky pro studenta | anglicky pro AI
+cíl AI: problem | povinný | Nahlas závadu v pokoji {room_no}. | Report that the {problem_key} is not working in room {room_no}.
+cíl AI: move | povinný | Požádej o výměnu za tichý pokoj. | Ask to move rooms and say that you need a quiet room.
+cíl AI: garden | povinný | Vyber pokoj do zahrady. | Ask for or choose a room facing the garden.
+cíl AI: luggage | nepovinný | Domluv se na pomoci s těžkým kufrem. | Request or accept help with the heavy suitcase.
+
+# Údaje karty: první varianta je pro Učím se, Zkouška losuje ze všech. V textech jako {klíč}.
+ÚDAJE KARTY: 1
+room_no = 205
+problem = the air conditioning has stopped working
+problem_key = air conditioning
+problem_cs = přestala fungovat klimatizace
+
+ÚDAJE KARTY: 2
+room_no = 318
+problem = the shower has stopped working
+problem_key = shower
+problem_cs = přestala fungovat sprcha
+
+ÚDAJE KARTY: 3
+room_no = 127
+problem = the heating has broken down
+problem_key = heating
+problem_cs = porouchalo se topení
+
+
+TAH: T1
+úroveň: B2+
+replika: Good evening. You look a little stressed — how can I help?
+překlad: Dobrý večer. Vypadáte trochu nervózně — jak vám mohu pomoci?
+témata: GR-B1-PRESENT-PERFECT, GR-B1-PRESENT-PERFECT-CONTINUOUS, FN-COMPLAINT, VOC-HOTEL-PROBLEMS
+nápověda: Problém, který trvá, se popisuje předpřítomným časem (has stopped working); činnost, která trvá dosud, předpřítomným průběhovým (I've been trying for half an hour).
+
+SPRÁVNĚ: Good evening. I'm afraid {problem} in room {room_no}, and I've been trying to fix it for half an hour.
+  proč: Zdvořilý začátek, problém v předpřítomném čase a předpřítomný průběhový čas pro snahu, která trvá dosud.
+  reakce: Oh dear, I'm sorry to hear that.
+
+ŠPATNĚ: Good evening. I'm afraid I've lost my key card — I think I left it somewhere in the restaurant downstairs.
+  proč: Na kartě nemáš ztracenou kartu, ale porouchaný pokoj.
+  reakce: Don't worry, I can make you a new one. Is everything else all right?
+
+ŠPATNĚ: Good evening. I'd like to check out early, please — tonight, if possible.
+  proč: Neodjíždíš, chceš vyřešit problém a jiný pokoj.
+  reakce: Check out tonight? Is something wrong with the room?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zdvořile popiš problém na pokoji.
+musí obsahovat: {problem_key}
+musí obsahovat: problem | broken | working | work | stopped | cold | fix
+nesmí obsahovat: key card | check out
+příklad správně: I'm afraid the {problem_key} in my room is broken.
+příklad správně: There's a problem: {problem}, and I've been trying to fix it.
+příklad špatně: I've lost my key card.
+příklad špatně: I'd like to check out.
+
+
+TAH: T8
+úroveň: B1+
+replika: Before I look up the booking, which room are you staying in at the moment?
+překlad: Než vyhledám vaši rezervaci, v kterém pokoji právě bydlíte?
+témata: GR-A2-PRESENT-CONTINUOUS, FN-CLARIFY, VOC-HOTEL-ROOM
+nápověda: Pro současný dočasný pobyt použij I'm staying in room… a číslo z karty.
+
+SPRÁVNĚ: I'm staying in room {room_no} at the moment.
+  proč: Uvedeš číslo stávajícího pokoje z karty.
+  reakce: Thank you, I've got your booking here.
+
+ŠPATNĚ: I'm waiting for room 612 to be cleaned. I haven't checked in yet this evening.
+  proč: Už bydlíš v pokoji s problémem. Číslo 612 přijde na řadu až při přesunu.
+  reakce: I meant the room you're in now.
+
+ŠPATNĚ: I'm only here to meet someone, so I don't have a room number to give you.
+  proč: Recepční řeší závadu v tvém stávajícím pokoji.
+  reakce: I need the number of the room with the fault.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Uveď stávající číslo pokoje.
+musí obsahovat: {room_no}
+příklad správně: I'm in room {room_no}.
+příklad správně: My current room is number {room_no}, thank you.
+příklad špatně: I'm staying in room 612.
+příklad špatně: I don't have a room here.
+
+
+TAH: T2
+úroveň: B1+
+replika: Oh dear, I'm sorry about that. Have you tried switching it off and on again?
+překlad: To je mi líto. Zkoušel/a jste to vypnout a znovu zapnout?
+témata: GR-B1-PRESENT-PERFECT, VOC-HOTEL-PROBLEMS
+nápověda: Na otázku Have you tried…? se krátce odpoví Yes, I have / No, I haven't.
+cedule: Room {room_no}\n{problem_key}
+
+SPRÁVNĚ: Yes, I have, but it still doesn't work.
+  proč: Krátká odpověď v předpřítomném čase (Yes, I have) a doplnění, že problém trvá.
+  reakce: I see.
+
+ŠPATNĚ GRAMATICKY: Yes, I tried it tomorrow, but it still doesn't work.
+  proč: Gramatická chyba: tomorrow (zítra) nejde s minulým časem; správně Yes, I have / I tried it an hour ago.
+  reakce: Tomorrow? You mean you've already tried it?
+
+ŠPATNĚ: No, I'd prefer to try it again tomorrow morning, when I'm less tired.
+  proč: Zítra ráno máš schůzku, problém chceš vyřešit hned.
+  reakce: Are you sure? It might be a long night.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, že jsi to už zkusil/a a stále to nefunguje.
+musí obsahovat: yes | tried | already | have
+nesmí obsahovat: tomorrow
+příklad správně: Yes, I have, it still isn't working.
+příklad správně: I've already tried that, but nothing happens.
+příklad špatně: No, I'll try it tomorrow.
+příklad špatně: I tried it tomorrow.
+
+
+TAH: T3
+úroveň: B1+
+replika: I'm really sorry. I can send someone from maintenance, but it might take an hour or so.
+překlad: Moc se omlouvám. Mohu poslat někoho z údržby, ale může to trvat zhruba hodinu.
+témata: GR-B1-POLITE-REQUESTS, GR-B1-MODALS, FN-POLITE-REQUEST
+nápověda: Zdvořilá žádost: Would it be possible to …? / Could I …? Might = možná, může se stát.
+
+SPRÁVNĚ: Would it be possible to move to another room instead? I've got an early meeting tomorrow.
+  proč: Zdvořilá žádost (Would it be possible…?) a důvod podle karty.
+  reakce: Of course, let me check.
+
+ŠPATNĚ: That's fine, I'll just wait in my room for the technician. There's no hurry, I'm not tired at all.
+  proč: Na kartě chceš jiný pokoj, protože ráno máš schůzku.
+  reakce: All right, I'll call maintenance.
+
+ŠPATNĚ: Can you send someone next week, please? I'm too busy at the moment.
+  proč: Příští týden už v hotelu nebudeš; problém chceš vyřešit dnes.
+  reakce: Next week? I'm not sure that would help you.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zdvořile požádej o jiný pokoj.
+musí obsahovat: another | different | change | move | new | other
+musí obsahovat: room | rooms
+nesmí obsahovat: wait | next week
+zdvořile: ano
+příklad správně: Could I move to another room, please?
+příklad správně: Would it be possible to change rooms? I have an early meeting.
+příklad špatně: That's fine, I'll wait.
+příklad špatně: Send someone next week.
+
+
+TAH: T4
+úroveň: B1+
+replika: Let me check… I've got two rooms available. One is on the second floor, facing the street. The other one is on the sixth floor and faces the garden.
+překlad: Podívám se… Mám dva volné pokoje. Jeden ve druhém patře do ulice, druhý v šestém patře do zahrady.
+témata: GR-B1-RELATIVE-CLAUSES, GR-A2-COMPARATIVES, GR-B1-MODALS
+nápověda: Vztažná věta: the one that faces the garden (ten, který vede do zahrady). Quieter = tišší (2. stupeň).
+
+SPRÁVNĚ: I'd prefer the one that faces the garden — it should be quieter.
+  proč: Vztažná věta (the one that…) a stupňování quieter; tichý pokoj do zahrady odpovídá kartě.
+  reakce: Good idea.
+
+ŠPATNĚ: I'd prefer the one that faces the street, so I can hear what's going on.
+  proč: Pokoj do ulice bude hlučný; na kartě chceš tichý do zahrady.
+  reakce: Are you sure? It can be noisy there.
+
+ŠPATNĚ: Could I have both rooms for the same price, so that my friends can stay too?
+  proč: Potřebuješ jeden pokoj; dva za stejnou cenu je nepřiměřená žádost.
+  reakce: I'm afraid that's not possible.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Vyber pokoj podle karty a řekni proč.
+musí obsahovat: garden | sixth | 6
+nesmí obsahovat: street | both rooms
+příklad správně: The one on the sixth floor, facing the garden, please.
+příklad správně: I'll take the garden room, it's quieter.
+příklad špatně: The one facing the street.
+příklad špatně: Both rooms, please.
+
+
+TAH: T9
+úroveň: B2+
+replika: The garden room is ready. Once I switch the booking, your old key will stop working. Do you need to collect anything first?
+překlad: Pokoj do zahrady je připravený. Jakmile změním rezervaci, stará karta přestane fungovat. Potřebujete si napřed pro něco dojít?
+témata: GR-B2P-CLEFT, GR-B2-PASSIVE, FN-POLITE-REQUEST, VOC-HOTEL-ROOM
+nápověda: Řekni, co potřebuješ udělat před vypnutím karty. What I'd appreciate is… zdůrazní prosbu.
+cedule: Street · floor 2\nGarden · floor 6
+
+SPRÁVNĚ: What I'd appreciate is a few minutes to collect my suitcase before the old card is deactivated.
+  proč: Nejprve si vyzvedneš kufr, než se deaktivuje karta.
+  reakce: Of course. I'll wait before switching the room.
+
+ŠPATNĚ: Please deactivate the card first. I'll take the lift straight upstairs and collect the suitcase without it.
+  proč: Po deaktivaci se do současného pokoje nedostaneš.
+  reakce: You'd be locked out of the old room.
+
+ŠPATNĚ: Please cancel the move altogether and leave the suitcase by the street-side window until tomorrow morning.
+  proč: Chceš se přesunout do tichého pokoje a vzít si kufr.
+  reakce: The garden room is still available if you want it.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Požádej o vyzvednutí kufru před vypnutím staré karty.
+musí obsahovat: collect | get | take | fetch
+musí obsahovat: suitcase | luggage | bag
+musí obsahovat: before | first | keep
+nesmí obsahovat: deactivate the card first | cancel the move
+příklad správně: Could I fetch my luggage before you switch the booking?
+příklad správně: I'd like to get my suitcase first, if that's possible.
+příklad špatně: Please turn off my old card first.
+příklad špatně: I'd rather cancel the move.
+
+
+TAH: T5
+úroveň: B1+
+replika: Good choice. Do you need any help with your luggage?
+překlad: Dobrá volba. Potřebujete pomoct se zavazadly?
+témata: GR-B1-TOO-ENOUGH, FN-AGREE-DECLINE, FN-OFFER
+nápověda: Too + přídavné jméno = příliš: too heavy to carry (příliš těžký na nošení).
+
+SPRÁVNĚ: Yes, please. My suitcase is too heavy to carry upstairs.
+  proč: Přijmeš nabídku a použiješ too + přídavné jméno; na kartě máš těžký kufr.
+  reakce: No problem.
+
+ŠPATNĚ: No, thanks. My suitcase isn't heavy enough to need any help.
+  proč: Na kartě máš těžký kufr, pomoc se hodí.
+  reakce: All right, as you like.
+
+ŠPATNĚ: Yes, please. Can you carry my suitcase all the way to the airport?
+  proč: Kufr potřebuješ do nového pokoje, ne na letiště.
+  reakce: To the airport? I only meant to your new room.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Přijmi pomoc s kufrem a řekni proč.
+musí obsahovat: yes | please | help | great | thank | thanks
+musí obsahovat: suitcase | luggage | bag | bags | case
+nesmí obsahovat: airport
+příklad správně: Yes please, my suitcase is really heavy.
+příklad správně: That would be great, my luggage is too heavy.
+příklad špatně: No, my suitcase is light.
+příklad špatně: Please take my suitcase to the airport.
+
+
+TAH: T6
+úroveň: B1+
+replika: No problem. Here's your new key card for room 612. Shall I cancel the maintenance request?
+překlad: Žádný problém. Tady je nová karta od pokoje 612. Mám zrušit požadavek na údržbu?
+témata: GR-B1-WILL-GOING-TO, FN-AGREE-DECLINE
+nápověda: Rozhodnutí v okamžiku mluvení: I'll …; zápor won't need = nebudu potřebovat.
+
+SPRÁVNĚ: Yes, please cancel it — I won't need it now.
+  proč: Souhlasíš a zdůvodníš (won't need); opravu už nepotřebuješ.
+  reakce: Done.
+
+ŠPATNĚ: No, please send them to room 612 as well, just in case.
+  proč: V novém pokoji je vše v pořádku, údržba tam nemá co dělat.
+  reakce: Room 612 is fine, though. Are you sure?
+
+ŠPATNĚ: Yes, and please cancel my whole booking for tomorrow night too.
+  proč: Rezervaci rušit nechceš, jen požadavek na opravu.
+  reakce: Your booking? You mean just the maintenance, I hope!
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, ať požadavek zruší.
+musí obsahovat: yes | cancel
+nesmí obsahovat: booking | reservation | send them
+příklad správně: Yes, you can cancel it, thanks.
+příklad správně: Please cancel the request, I don't need it any more.
+příklad špatně: Please cancel my booking.
+příklad špatně: Send them to room 612.
+
+
+TAH: T7
+úroveň: B1+
+replika: Done. Again, I'm very sorry for the trouble. Is there anything else I can do for you?
+překlad: Hotovo. Ještě jednou se omlouvám za potíže. Mohu pro vás udělat ještě něco?
+témata: FN-THANKS, FN-APOLOGY, FN-REGISTER
+nápověda: Přijmi omluvu klidně a poděkuj. Příliš ostrá věta nebo přehnaný požadavek se v hotelu nehodí.
+cedule: New key card · 612
+
+SPRÁVNĚ: No, that's all. Thank you for sorting it out so quickly.
+  proč: Přijmeš omluvu a poděkuješ; přiměřený zdvořilý tón.
+  reakce: You're welcome. Sleep well!
+
+ŠPATNĚ: No. And next time, please check the rooms before guests arrive!
+  proč: Příliš ostrý tón; problém už je vyřešený.
+  reakce: I understand. I'm sorry again.
+
+ŠPATNĚ: Yes, I'd like a refund for the whole stay, to be honest.
+  proč: Přehnaný požadavek — problém byl vyřešen hned.
+  reakce: I'm afraid I can't do that, but I can ask the manager tomorrow.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Poděkuj a ukonči rozhovor.
+musí obsahovat: thank | thanks | all | fine
+nesmí obsahovat: refund | next time
+příklad správně: That's all, thanks for your help.
+příklad správně: No, thank you, everything is fine now.
+příklad špatně: I want a refund for the whole stay.
+příklad špatně: Next time check the rooms!

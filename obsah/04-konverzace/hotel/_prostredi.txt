@@ -1,0 +1,19 @@
+# Prostředí učebny 04 a jeho postavy. Jak upravovat: ../JAK-UPRAVOVAT.txt
+# ikona: bell / plane / plate; oblečení a hlas postav jsou dané modely a nahrávkami ve hře.
+
+PROSTŘEDÍ: hotel
+název: Hotel
+ikona: bell
+popis: Recepce hotelu Academy: pozdní příjezd, večerní požadavky, problémy na pokoji, pozdní odjezd, reklamace účtu a změny rezervace.
+
+POSTAVA: emma
+jméno: Emma
+role: Reception
+oblečení: reception
+hlas: jenny
+
+POSTAVA: oliver
+jméno: Oliver
+role: Duty Manager
+oblečení: manager
+hlas: jenny_low

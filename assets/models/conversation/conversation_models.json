@@ -1,0 +1,212 @@
+{
+ "airport_seats": {
+  "aabb_max": [
+   1.15,
+   0.965,
+   0.34
+  ],
+  "aabb_min": [
+   -1.15,
+   0.0,
+   -0.25
+  ],
+  "seconds": 24.4,
+  "texture": 1024,
+  "triangles": 6244,
+  "uv": {
+   "coverage": 0.504,
+   "islands": 258,
+   "outside_points": 0,
+   "overlap_texels": 0
+  }
+ },
+ "bar_bottles": {
+  "aabb_max": [
+   1.043,
+   0.763,
+   0.048
+  ],
+  "aabb_min": [
+   -1.043,
+   0.0,
+   -0.048
+  ],
+  "seconds": 15.7,
+  "texture": 1024,
+  "triangles": 7632,
+  "uv": {
+   "coverage": 0.432,
+   "islands": 417,
+   "outside_points": 0,
+   "overlap_texels": 0
+  }
+ },
+ "bar_stool": {
+  "aabb_max": [
+   0.2,
+   0.815,
+   0.2
+  ],
+  "aabb_min": [
+   -0.2,
+   0.0,
+   -0.2
+  ],
+  "seconds": 39.4,
+  "texture": 512,
+  "triangles": 2644,
+  "uv": {
+   "coverage": 0.489,
+   "islands": 62,
+   "outside_points": 0,
+   "overlap_texels": 0
+  }
+ },
+ "bistro_chair": {
+  "aabb_max": [
+   0.22,
+   0.957,
+   0.3
+  ],
+  "aabb_min": [
+   -0.22,
+   -0.0,
+   -0.21
+  ],
+  "seconds": 63.1,
+  "texture": 1024,
+  "triangles": 2276,
+  "uv": {
+   "coverage": 0.449,
+   "islands": 141,
+   "outside_points": 0,
+   "overlap_texels": 0
+  }
+ },
+ "coffee_table": {
+  "aabb_max": [
+   0.32,
+   0.47,
+   0.52
+  ],
+  "aabb_min": [
+   -0.32,
+   0.0,
+   -0.52
+  ],
+  "seconds": 90.9,
+  "texture": 1024,
+  "triangles": 1592,
+  "uv": {
+   "coverage": 0.705,
+   "islands": 83,
+   "outside_points": 0,
+   "overlap_texels": 0
+  }
+ },
+ "hotel_sofa": {
+  "aabb_max": [
+   1.06,
+   0.88,
+   0.45
+  ],
+  "aabb_min": [
+   -1.06,
+   0.0,
+   -0.43
+  ],
+  "seconds": 30.6,
+  "texture": 1024,
+  "triangles": 2484,
+  "uv": {
+   "coverage": 0.715,
+   "islands": 90,
+   "outside_points": 0,
+   "overlap_texels": 0
+  }
+ },
+ "queue_post": {
+  "aabb_max": [
+   0.16,
+   1.007,
+   0.16
+  ],
+  "aabb_min": [
+   -0.16,
+   0.0,
+   -0.16
+  ],
+  "seconds": 6.7,
+  "texture": 512,
+  "triangles": 892,
+  "uv": {
+   "coverage": 0.417,
+   "islands": 30,
+   "outside_points": 0,
+   "overlap_texels": 0
+  }
+ },
+ "restaurant_table": {
+  "aabb_max": [
+   0.605,
+   0.77,
+   0.506
+  ],
+  "aabb_min": [
+   -0.579,
+   0.0,
+   -0.504
+  ],
+  "seconds": 22.0,
+  "texture": 1024,
+  "triangles": 9332,
+  "uv": {
+   "coverage": 0.467,
+   "islands": 117,
+   "outside_points": 0,
+   "overlap_texels": 0
+  }
+ },
+ "suitcase_leather": {
+  "aabb_max": [
+   0.28,
+   0.257,
+   0.123
+  ],
+  "aabb_min": [
+   -0.28,
+   -0.24,
+   -0.128
+  ],
+  "seconds": 34.5,
+  "texture": 512,
+  "triangles": 1464,
+  "uv": {
+   "coverage": 0.741,
+   "islands": 91,
+   "outside_points": 0,
+   "overlap_texels": 0
+  }
+ },
+ "suitcase_shell": {
+  "aabb_max": [
+   0.367,
+   0.242,
+   0.134
+  ],
+  "aabb_min": [
+   -0.33,
+   -0.223,
+   -0.134
+  ],
+  "seconds": 14.9,
+  "texture": 512,
+  "triangles": 3620,
+  "uv": {
+   "coverage": 0.371,
+   "islands": 326,
+   "outside_points": 0,
+   "overlap_texels": 0
+  }
+ }
+}

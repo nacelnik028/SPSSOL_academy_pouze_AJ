@@ -1,0 +1,299 @@
+# Rozhovor učebny 04 / Konverzace v angličtině. Jak upravovat: ../JAK-UPRAVOVAT.txt
+# Řádky začínající # hra přeskočí. ID za ROZHOVOR a TAH neměň: drží uložené výsledky a hlas.
+
+ROZHOVOR: CONV-HOTEL-B1P-04
+úroveň: B1+
+postava: emma
+místo: hotel_lost_property | Ztráty a nálezy
+název: Zapomenutá věc po odjezdu
+zadání: Popiš zapomenutou věc a domluv její vyzvednutí.
+karta: Po odjezdu sis všiml/a, že ti chybí {item_cs}. Zůstala v pokoji {room}, {place_cs}. Popis: {color_cs}. Odjíždíš až večer a můžeš se vrátit v {time}. Zapiš si číslo nálezu.
+
+# Cíle pro Volný rozhovor s AI: ID | povinný/nepovinný | česky pro studenta | anglicky pro AI
+cíl AI: report | povinný | Nahlas zapomenutou věc a číslo pokoje. | Report leaving the {item} in room {room}.
+cíl AI: describe | povinný | Popiš barvu a místo podle karty. | Describe the {color} item and say it was {place}.
+cíl AI: collect | povinný | Domluv se na vyzvednutí v {time}. | Arrange to collect it in person at {time}.
+cíl AI: reference | nepovinný | Ověř číslo nálezu, které ti obsluha sdělí. | Confirm claim reference {ref} after the receptionist gives it.
+
+# Údaje karty: první varianta je pro Učím se, Zkouška losuje ze všech. V textech jako {klíč}.
+ÚDAJE KARTY: 1
+item = umbrella
+item_cs = deštník
+color = navy
+color_cs = tmavě modrý
+room = 407
+place = behind the door
+place_cs = za dveřmi
+time = 16:00
+ref = LF42
+
+ÚDAJE KARTY: 2
+item = notebook
+item_cs = zápisník
+color = green
+color_cs = zelený
+room = 305
+place = on the desk
+place_cs = na psacím stole
+time = 17:00
+ref = LF58
+
+ÚDAJE KARTY: 3
+item = scarf
+item_cs = šála
+color = red
+color_cs = červená
+room = 218
+place = on the chair
+place_cs = na židli
+time = 15:00
+ref = LF63
+
+
+TAH: T1
+úroveň: B1+
+replika: Good afternoon, this is lost property. Were you staying with us, or did you leave something in one of the public areas?
+překlad: Dobré odpoledne, tady ztráty a nálezy. Bydlel/a jste u nás, nebo jste něco nechal/a ve společných prostorách?
+témata: FN-GIVING-INFO, GR-A2-PAST-SIMPLE
+nápověda: Nahlas věc a číslo pokoje.
+
+SPRÁVNĚ: I left my {item} in room {room}.
+  proč: Recepce ví, co má hledat a ve kterém pokoji.
+  reakce: I'll check the list from housekeeping.
+
+ŠPATNĚ: I think my passport fell out of my coat near the hotel entrance.
+  proč: Karta popisuje jinou věc i místo.
+  reakce: I'll check the entrance later.
+
+ŠPATNĚ: I found somebody else's coat in my luggage on the way home.
+  proč: Hlásíš cizí věc, přitom hledáš svou.
+  reakce: Do you remember where you found it?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: report
+musí obsahovat: {item}
+musí obsahovat: {room}
+příklad správně: I left my {item} in room {room}.
+příklad správně: My {item} is missing; I stayed in room {room}.
+příklad špatně: I dropped my room key outside the hotel.
+
+
+TAH: T2
+úroveň: B1+
+replika: Housekeeping collected a few things this morning. What colour is yours, and where in the room should we look for it?
+překlad: Pokojské dnes ráno sesbíraly několik věcí. Jakou má ta vaše barvu a kde v pokoji ji máme hledat?
+témata: GR-A2-PREPOSITIONS, FN-CLARIFY
+nápověda: Spoj barvu a přesné místo z karty.
+
+SPRÁVNĚ: It's {color}. I left it {place}.
+  proč: Barva i místo odpovídají kartě.
+  reakce: Thanks, that narrows it down.
+
+ŠPATNĚ: It was a bright yellow one that I left by the lift on the ground floor.
+  proč: Barva a místo jsou jiné.
+  reakce: Let me check what came from the lobby.
+
+ŠPATNĚ: It was black, and I'm fairly sure I left it in the breakfast room.
+  proč: Karta popisuje jinou barvu a pokoj.
+  reakce: I'll check with the restaurant.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: describe
+musí obsahovat: {color}
+musí obsahovat: {place}
+příklad správně: It is {color} and was {place}.
+příklad správně: The {color} one was {place}.
+příklad špatně: It was yellow and I left it in the hotel garden.
+
+
+TAH: T3
+úroveň: B1+
+replika: I can see an entry for both the room and the description. Could you tell me whether you have already checked out?
+překlad: Vidím záznam se stejným pokojem i popisem. Můžete mi říct, jestli už jste se odhlásil/a?
+témata: GR-B1-PRESENT-PERFECT, FN-GIVING-INFO
+nápověda: Odhlášení už proběhlo.
+
+SPRÁVNĚ: Yes, I've already checked out.
+  proč: Potvrzuješ dokončený odjezd.
+  reakce: Then we'll keep it at reception.
+
+ŠPATNĚ: No, my booking begins tonight and my room isn't ready yet.
+  proč: Karta říká, že pobyt už skončil.
+  reakce: Then check with the front desk first.
+
+ŠPATNĚ: I'll be keeping the room until tomorrow so you can leave it inside.
+  proč: Karta říká, že pokoj už nepoužíváš.
+  reakce: We'd need permission to enter.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: departed
+musí obsahovat: checked out | left the hotel | already left
+příklad správně: I've already checked out.
+příklad správně: I checked out this morning.
+příklad špatně: I am going to check in tonight.
+
+
+TAH: T4
+úroveň: B2+
+replika: We can keep it here or arrange a delivery at your expense. If you were still close enough to come back, which option would suit you better?
+překlad: Můžeme věc nechat tady nebo zajistit doručení na vaše náklady. Pokud jste ještě poblíž, která možnost vám vyhovuje víc?
+témata: GR-B2-SECOND-CONDITIONAL, FN-AGREE-DECLINE
+nápověda: Před odjezdem se můžeš vrátit osobně.
+
+SPRÁVNĚ: I'd prefer to collect it in person.
+  proč: Vyzvednutí jde stihnout před odjezdem.
+  reakce: I'll reserve it for you.
+
+ŠPATNĚ: Please send it to my office by express courier even if there's an extra charge.
+  proč: Zbytečně volíš doručení, přestože se můžeš vrátit.
+  reakce: I'll need a delivery address.
+
+ŠPATNĚ: I'd rather have it delivered to the station locker while I'm on the train.
+  proč: Vyzvednutí osobně odpovídá zadání.
+  reakce: We can't deliver to a locker.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: collect
+musí obsahovat: collect | pick up | come back
+nesmí obsahovat: delivery
+nesmí obsahovat: send it
+nesmí obsahovat: ship it
+příklad správně: I'd prefer to collect it in person.
+příklad správně: I can come back to pick it up.
+příklad špatně: I would prefer a delivery to another city.
+
+
+TAH: T5
+úroveň: B1+
+replika: We'll be at the desk all afternoon. What time would you be able to get here?
+překlad: Celé odpoledne budeme na recepci. Kdy sem můžete přijít?
+témata: VOC-NUMBERS-TIMES, GR-A2-PREPOSITIONS
+nápověda: Uveď čas, kdy můžeš podle karty přijít.
+
+SPRÁVNĚ: I can be there at {time}.
+  proč: Uvádíš smluvený čas podle karty.
+  reakce: That works for us.
+
+ŠPATNĚ: I'll arrive at midnight, long after my train has already left.
+  proč: Čas nesedí a cesta už bude za tebou.
+  reakce: Can you make it earlier than that?
+
+ŠPATNĚ: Someone from my office will come in at ten tomorrow morning.
+  proč: Máš přijít osobně dnes odpoledne.
+  reakce: We need to know whom to expect.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: pickup_time
+musí obsahovat: {time}
+příklad správně: I can be there at {time}.
+příklad správně: Could I collect it at {time}?
+příklad špatně: I can collect it at midnight.
+
+
+TAH: T6
+úroveň: B1+
+replika: Please bring some photo ID so we can match the claim to the right guest. What can you show us?
+překlad: Přineste prosím průkaz s fotografií, ať můžeme ověřit, komu věc patří. Co nám můžete ukázat?
+témata: FN-GIVING-INFO, GR-A2-CAN-COULD
+nápověda: Nabídni průkaz s fotografií, například pas nebo občanský průkaz.
+
+SPRÁVNĚ: I can show my passport.
+  proč: Pas umožní ověřit totožnost.
+  reakce: A passport is fine.
+
+ŠPATNĚ: I have a train ticket showing the destination and the time I need to leave.
+  proč: Jízdenka obvykle nemá fotografii držitele.
+  reakce: Is there a photo ID you can bring?
+
+ŠPATNĚ: I'll give you the business card of the person who made the hotel booking.
+  proč: Cizí vizitka nepotvrdí tvou totožnost.
+  reakce: We need to match the name to you.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: id
+musí obsahovat: passport | photo id | identity card | driving licence
+příklad správně: I can show my passport.
+příklad správně: I'll bring my photo ID.
+příklad špatně: I'll show a train ticket.
+
+
+TAH: T7
+úroveň: B2+
+replika: I've entered your claim under reference {ref}. To avoid any confusion when my colleague takes over the desk, could you read that back to me?
+překlad: Uložila jsem váš požadavek pod číslem {ref}. Můžete ho zopakovat, aby nedošlo k záměně, až mě vystřídá kolega?
+témata: FN-CLARIFY, GR-B1-POLITE-REQUESTS
+nápověda: Zopakuj číslo nálezu z repliky.
+
+SPRÁVNĚ: That's reference {ref}, right?
+  proč: Potvrzuješ číslo, které obsluha právě řekla.
+  reakce: Yes, I've added it to the duty log.
+
+ŠPATNĚ: I'll use the reservation reference from my very first visit, then.
+  proč: Rezervace a nález mají jiný identifikátor.
+  reakce: You'll need the lost property reference.
+
+ŠPATNĚ: The only number I'll need is the number on my old room key.
+  proč: Číslo pokoje nenahrazuje číslo nálezu.
+  reakce: I'll repeat the claim number.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: reference
+musí obsahovat: {ref}
+příklad správně: I have lost property reference {ref}.
+příklad správně: That's reference {ref}, right?
+příklad špatně: I have reference number ZX91.
+
+
+TAH: T8
+úroveň: B1+
+replika: That's right. The item will be behind the main reception desk. Where will you go when you arrive?
+překlad: Správně. Věc bude za hlavním recepčním pultem. Kam půjdete, až dorazíte?
+témata: GR-B1-WILL-GOING-TO, FN-CLARIFY
+nápověda: Potvrď místo vyzvednutí.
+cedule: Reception collection · {ref}
+
+SPRÁVNĚ: I'll go straight to reception.
+  proč: Obsluha ví, kde tě čekat.
+  reakce: I'll leave a note for the receptionist.
+
+ŠPATNĚ: I'll head upstairs and knock on the door of the room where I stayed last night.
+  proč: Do pokoje po odhlášení nechoď.
+  reakce: Bring the reference to reception.
+
+ŠPATNĚ: I'll wait by the breakfast tables so someone can carry it out to me.
+  proč: Věc je za recepčním pultem.
+  reakce: Reception is where we keep it.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: desk
+musí obsahovat: reception | front desk
+příklad správně: I'll come to the reception desk.
+příklad správně: I'll go straight to reception.
+příklad špatně: I'll go to my old room.
+
+
+TAH: T9
+úroveň: B1+
+replika: We have everything we need. I'll make sure it's ready before you arrive. Is there anything else I can do for you today?
+překlad: Máme vše potřebné. Věc připravím před vaším příjezdem. Mohu pro vás ještě něco udělat?
+témata: FN-THANKS, FN-GREETING
+nápověda: Poděkuj a uzavři domluvu.
+
+SPRÁVNĚ: Thanks very much. See you later.
+  proč: Zdvořile končíš se zachováním domluvy.
+  reakce: See you this afternoon.
+
+ŠPATNĚ: I'd like to cancel the claim and ask you to send it to a different hotel.
+  proč: Rušíš domluvené vyzvednutí.
+  reakce: Shall I take it off the collection list?
+
+ŠPATNĚ: Yes, I'd like to start the report again with a completely different room number.
+  proč: Už víš, kde i kdy věc dostaneš.
+  reakce: Can you tell me what's changed?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: close
+musí obsahovat: thank you | thanks
+příklad správně: Thank you for helping me find it.
+příklad správně: Thanks very much, see you later.
+příklad špatně: I want to cancel the collection.

@@ -1,0 +1,347 @@
+# Rozhovor učebny 04 / Konverzace v angličtině. Jak upravovat: ../JAK-UPRAVOVAT.txt
+# Řádky začínající # hra přeskočí. ID za ROZHOVOR a TAH neměň: drží uložené výsledky a hlas.
+
+ROZHOVOR: CONV-RESTAURANT-B2P-02
+úroveň: B2+
+postava: lucy
+místo: restaurant_complaint | Stůl u vedoucí směny
+název: Diplomatická stížnost na jídlo a obsluhu
+zadání: Diplomaticky si stěžuj na dlouhé čekání a problém s jídlem, vyjednej přiměřené řešení a přijmi omluvu.
+karta: Na jídlo čekáte už {wait_cs} minut, i když vám slíbili dvacet. Když konečně přišlo, {problem_cs}. Chceš problém vyřešit zdvořile a jako řešení stačí {wish_cs}.
+
+# Cíle pro Volný rozhovor s AI: ID | povinný/nepovinný | česky pro studenta | anglicky pro AI
+cíl AI: wait | povinný | Slušně vysvětli čekání podle karty ({wait_cs} minut). | Politely tell the manager that the wait was {wait_n} minutes despite a shorter promise.
+cíl AI: issue | povinný | Popiš, co bylo s jídlem špatně ({problem_cs}). | Describe the card's defect involving {problem_key}.
+cíl AI: solution | povinný | Sděl, jakou nápravu si přeješ ({wish_cs}). | Ask politely for the card's remedy involving {wish_key}.
+cíl AI: close | nepovinný | Poděkuj za vyřešení. | Thank the manager or waiter for helping to resolve the complaint.
+
+# Údaje karty: první varianta je pro Učím se, Zkouška losuje ze všech. V textech jako {klíč}.
+ÚDAJE KARTY: 1
+wait_n = fifty
+wait_cs = 50
+wait_wrong = five
+problem = my steak was cold
+problem_key = cold
+problem_cs = steak byl studený
+wish = a freshly cooked steak
+wish_key = fresh|freshly|new
+wish_cs = nově připravený steak
+
+ÚDAJE KARTY: 2
+wait_n = forty
+wait_cs = 40
+wait_wrong = ten
+problem = I was served the wrong dish
+problem_key = wrong
+problem_cs = dostal/a jsi špatné jídlo
+wish = the dish I actually ordered
+wish_key = ordered|right|correct
+wish_cs = jídlo, které sis opravdu objednal/a
+
+ÚDAJE KARTY: 3
+wait_n = sixty
+wait_cs = 60
+wait_wrong = fifteen
+problem = the pasta was far too salty
+problem_key = salty|salt
+problem_cs = těstoviny byly přesolené
+wish = a different dish instead
+wish_key = different|another|replacement
+wish_cs = jiné jídlo místo toho
+
+
+TAH: T1
+úroveň: B2+
+replika: Good evening, I'm Lucy, the restaurant manager. I understand you wanted to speak to me?
+překlad: Dobrý večer, jsem Lucy, vedoucí restaurace. Prý jste se mnou chtěl/a mluvit?
+témata: GR-B2-DIPLOMATIC, FN-COMPLAINT, FN-REGISTER
+nápověda: Diplomatický začátek stížnosti: I hate to complain, but there seems to have been a problem…
+
+SPRÁVNĚ: Yes, thank you for coming over. I hate to complain, but there seems to have been a problem with our order.
+  proč: Poděkování a diplomatická formulace stížnosti (there seems to have been).
+  reakce: I'm sorry to hear that.
+
+ŠPATNĚ: Yes. Your restaurant is a complete disaster, frankly.
+  proč: Útočný tón; vedoucí ti chce pomoct.
+  reakce: I'm sorry you feel that way.
+
+ŠPATNĚ: Yes, I just wanted to say the music is lovely.
+  proč: Na kartě máš stížnost.
+  reakce: Oh, thank you! Is everything else all right?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Diplomaticky začni stížnost.
+musí obsahovat: problem | issue | complain | complaint | order | wrong
+nesmí obsahovat: disaster | music
+zdvořile: ano
+příklad správně: I'm sorry to say there's been a problem with our order.
+příklad správně: Thank you for coming. I'm afraid we've had an issue with our food.
+příklad špatně: Your restaurant is a disaster.
+příklad špatně: The music is lovely.
+
+
+TAH: T2
+úroveň: B2+
+replika: I'm sorry to hear that, and thank you for raising it with me directly. What exactly happened?
+překlad: To mě mrzí a děkuji, že jste to řekl/a přímo mně. Co přesně se stalo?
+témata: GR-B2-PASSIVE, GR-B2-REPORTED-SPEECH, GR-B1-PRESENT-PERFECT-CONTINUOUS, VOC-REST-COMPLAINT
+nápověda: Trpný rod a nepřímá řeč (We were told the food would be ready…) a předpřítomný průběhový čas pro čekání, které trvá dosud (we've been waiting).
+
+SPRÁVNĚ: We were told the food would be ready in twenty minutes, but we've been waiting for {wait_n} minutes now.
+  proč: Trpný rod, nepřímá řeč, předpřítomný průběhový čas a přesný údaj z karty.
+  reakce: That's far too long.
+
+ŠPATNĚ: We waited a little, but honestly it's fine, these things happen.
+  proč: Zlehčuješ problém, který chceš řešit.
+  reakce: Oh, I see. So there's no problem?
+
+ŠPATNĚ: We were told the food would be ready in twenty minutes, and it took only {wait_wrong}.
+  proč: Údaj nesouhlasí s kartou a stížnost by nedávala smysl.
+  reakce: Then I'm not sure what the problem is.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Popiš, jak dlouho čekáte a co vám slíbili.
+musí obsahovat: wait | waiting | waited | long
+musí obsahovat: {wait_n}
+nesmí obsahovat: it's fine | {wait_wrong}
+příklad správně: We've been waiting for {wait_n} minutes, but they said twenty.
+příklad správně: They told us twenty minutes and we've waited {wait_n}.
+příklad špatně: We waited a little, it's fine.
+příklad špatně: It only took {wait_wrong} minutes.
+
+
+TAH: T9
+úroveň: B1+
+replika: Just so I can tell the kitchen, how long did you actually wait?
+překlad: Jak dlouho jste opravdu čekali? Ať to mohu říct v kuchyni.
+témata: GR-A2-PAST-SIMPLE, FN-CLARIFY, VOC-NUMBERS-TIMES
+nápověda: Uveď skutečné čekání podle karty, ne slibovaných dvacet minut. Začni We waited…
+
+SPRÁVNĚ: We waited {wait_n} minutes in the end.
+  proč: Řekneš skutečnou dobu čekání podle karty.
+  reakce: Thank you. I'll pass that on to the kitchen.
+
+ŠPATNĚ: We waited twenty minutes, exactly as the waiter had said when we were shown to our table earlier.
+  proč: Dvacet minut byl slibovaný čas.
+  reakce: And how long did you actually wait?
+
+ŠPATNĚ: We only waited {wait_wrong} minutes, so the meal arrived before we expected it, as far as I can remember.
+  proč: Skutečná doba podle karty byla delší.
+  reakce: Let's use the time you had to wait in total.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, jak dlouho jste skutečně čekali.
+musí obsahovat: {wait_n}
+musí obsahovat: minute | minutes
+nesmí obsahovat: {wait_wrong} minutes
+příklad správně: It took {wait_n} minutes for the food to arrive.
+příklad správně: In total we were waiting for {wait_n} minutes.
+příklad špatně: It took twenty minutes.
+příklad špatně: We waited {wait_wrong} minutes.
+
+
+TAH: T3
+úroveň: B2+
+replika: I do apologise. We're very busy tonight, and one of our chefs is off sick.
+překlad: Velmi se omlouvám. Dnes večer máme hodně práce a jeden z kuchařů je nemocný.
+témata: FN-COMPLAINT, VOC-REST-COMPLAINT, GR-A2-PAST-SIMPLE
+nápověda: Uznej omluvu, ale doplň druhý problém: I appreciate that, but when the food finally arrived, …
+
+SPRÁVNĚ: I appreciate that, but when the food finally arrived, {problem}.
+  proč: Uznáš vysvětlení a věcně doplníš problém z karty.
+  reakce: Oh no.
+
+ŠPATNĚ: Oh, that explains everything, so there's no problem at all — don't worry about it.
+  proč: Na kartě je s jídlem ještě problém.
+  reakce: I'm glad you understand.
+
+ŠPATNĚ: Then you should have closed the restaurant for the evening.
+  proč: Nepřiměřeně ostré.
+  reakce: I understand you're frustrated.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Popiš problém s jídlem.
+musí obsahovat: {problem_key}
+nesmí obsahovat: no problem at all | closed
+příklad správně: I understand, but {problem}.
+příklad správně: When it came, {problem}.
+příklad špatně: So there's no problem at all.
+příklad špatně: You should have closed the restaurant.
+
+
+TAH: T4
+úroveň: B2+
+replika: That's really not acceptable. Something must have gone wrong in the kitchen.
+překlad: To opravdu není přijatelné. V kuchyni se muselo něco pokazit.
+témata: GR-B2-MODALS-DEDUCTION
+nápověda: Dedukce o minulosti: must have been … (muselo být …).
+cedule: Kitchen check
+
+SPRÁVNĚ: That's what I thought — the kitchen must have been under a lot of pressure.
+  proč: Dedukce must have been a pochopení.
+  reakce: Exactly, but that's no excuse.
+
+ŠPATNĚ: That can't be right — I must have ordered it like that myself without noticing.
+  proč: Chyba nebyla tvoje.
+  reakce: Oh, no, I'm sure you didn't.
+
+ŠPATNĚ: Something must go wrong every day here, judging by tonight.
+  proč: Sarkastické a nepřiměřené.
+  reakce: I hope not!
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Reaguj odhadem, co se stalo.
+musí obsahovat: must | kitchen | pressure | busy | mistake
+nesmí obsahovat: myself | every day
+příklad správně: The kitchen must have been very busy.
+příklad správně: It must have been a mistake in the kitchen.
+příklad špatně: I must have ordered it like that myself.
+příklad špatně: Things go wrong every day here.
+
+
+TAH: T5
+úroveň: B2+
+replika: Please accept my apologies on behalf of the whole team. What would you like us to do to put this right?
+překlad: Přijměte prosím omluvu za celý tým. Co bychom pro vás mohli udělat, abychom to napravili?
+témata: FN-NEGOTIATION, GR-B2P-CLEFT, GR-B2-PHRASAL-COLLOCATIONS
+nápověda: Vytýkací věta zdůrazní, co chceš: What I'd really appreciate is … (Co bych opravdu ocenil/a, je…).
+
+SPRÁVNĚ: What I'd really appreciate is {wish}, if that's at all possible.
+  proč: Vytýkací věta (What I'd really appreciate is…) a přiměřený požadavek z karty.
+  reakce: Of course.
+
+ŠPATNĚ: Ideally, I'd like everything here for free for the rest of the year, if that's possible.
+  proč: Přehnaný požadavek.
+  reakce: I'm afraid that's not possible.
+
+ŠPATNĚ: Nothing, really. Forget it — it's not worth the trouble.
+  proč: Na kartě chceš problém vyřešit.
+  reakce: Are you sure?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, jaké řešení chceš.
+musí obsahovat: {wish_key}
+nesmí obsahovat: free for | next year | forget it
+příklad správně: I'd appreciate {wish}, please.
+příklad správně: Could we have {wish}?
+příklad špatně: Everything free for a year.
+příklad špatně: Nothing, forget it.
+
+
+TAH: T10
+úroveň: B2+
+replika: The chef will need a few minutes. Would you be happy to wait at the table if we deal with your request straight away?
+překlad: Kuchař bude potřebovat pár minut. Počkáte u stolu, pokud začneme váš požadavek hned řešit?
+témata: GR-B2-DIPLOMATIC, GR-B1-FIRST-CONDITIONAL, FN-NEGOTIATION
+nápověda: Souhlas s podmínkou vyjádříš pomocí as long as nebo provided that. Zopakuj řešení z karty.
+
+SPRÁVNĚ: I'm happy to wait a little longer, provided that you can bring me {wish}.
+  proč: Souhlasíš s čekáním pod podmínkou, že dostaneš řešení z karty.
+  reakce: That's fair. I'll speak to the chef now.
+
+ŠPATNĚ: I don't want the kitchen to do anything about the food. I'll keep this dish and just ask for the bill when everyone is ready.
+  proč: Karta uvádí, jak má kuchyň problém napravit.
+  reakce: We can still put this right for you.
+
+ŠPATNĚ: Please bring me another plate of exactly the same food from the same batch. There's no need to check with the chef first.
+  proč: Chceš řešení původního problému, ne jídlo ze stejné várky.
+  reakce: I'll ask the chef to deal with the problem before we bring anything.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Souhlas s krátkým čekáním na požadované řešení z karty.
+musí obsahovat: wait | waiting | wait a little | a few minutes
+musí obsahovat: {wish_key}
+nesmí obsahovat: same batch | keep this dish | just ask for the bill
+příklad správně: I can wait if the chef can make {wish}.
+příklad správně: I'll wait for {wish}, as long as it won't take too long.
+příklad špatně: I'll keep this dish and ask for the bill.
+příklad špatně: Please bring another plate from the same batch.
+
+
+TAH: T6
+úroveň: B2+
+replika: Of course. I'll ask the chef to prepare it straight away, and your dessert will be on the house.
+překlad: Samozřejmě. Požádám kuchaře, aby to hned připravil, a dezert máte na účet podniku.
+témata: GR-B2-THIRD-CONDITIONAL, FN-THANKS
+nápověda: Třetí kondicionál: If we had been told about the delay earlier, we wouldn't have minded waiting.
+
+SPRÁVNĚ: That's very generous of you. If we'd been told about the delay earlier, we wouldn't have minded waiting.
+  proč: Poděkování a třetí kondicionál o minulosti.
+  reakce: You're right, we should have told you.
+
+ŠPATNĚ: On the house? I'd rather you paid for my taxi home.
+  proč: Nepřiměřené.
+  reakce: I'm afraid I can't do that.
+
+ŠPATNĚ: Dessert? We don't eat dessert, so that's completely useless.
+  proč: Nezdvořilé odmítnutí gesta.
+  reakce: I'm sorry, I only meant to help.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Poděkuj a řekni, co by pomohlo dřív.
+musí obsahovat: generous | kind | thank | thanks | appreciate
+nesmí obsahovat: useless | taxi
+příklad správně: That's very kind. If we'd known about the delay, it would have been fine.
+příklad správně: Thank you, that's generous.
+příklad špatně: That's useless.
+příklad špatně: Pay for my taxi instead.
+
+
+TAH: T7
+úroveň: B2+
+replika: You're absolutely right — we should have told you about the delay. I'll make sure the staff do that in future.
+překlad: Máte naprostou pravdu — měli jsme vám o zpoždění říct. Postarám se, aby to personál příště dělal.
+témata: FN-APOLOGY, FN-REGISTER
+nápověda: Přijmi omluvu velkoryse: Thank you. I'm sure it was just an unlucky evening.
+
+SPRÁVNĚ: Thank you. I'm sure it was just an unlucky evening.
+  proč: Velkoryse přijmeš omluvu.
+  reakce: That's very kind of you.
+
+ŠPATNĚ: I doubt it. I'll be writing a very bad review about this place tonight.
+  proč: Eskalace po vyřešené stížnosti.
+  reakce: I'm sorry to hear that.
+
+ŠPATNĚ: Thank you, but you should fire the chef first thing tomorrow.
+  proč: Nepřiměřené.
+  reakce: I don't think that's necessary.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Přijmi omluvu.
+musí obsahovat: thank | thanks | sure | understand | appreciate | fine
+nesmí obsahovat: review | fire
+příklad správně: Thank you, these things happen.
+příklad správně: I understand, thanks for apologising.
+příklad špatně: I'll write a bad review.
+příklad špatně: Fire the chef.
+
+
+TAH: T8
+úroveň: B1+
+replika: Here's your fresh meal. Please enjoy it, and do let me know if there's anything else.
+překlad: Tady je vaše čerstvé jídlo. Dobrou chuť a dejte mi vědět, kdybyste ještě něco potřebovali.
+témata: GR-B2-PHRASAL-COLLOCATIONS, FN-THANKS
+nápověda: Deal with = vyřídit. Thank you for dealing with it so professionally.
+cedule: Replacement served
+ukázat předmět: replacement
+
+SPRÁVNĚ: It looks wonderful. Thank you for dealing with it so professionally.
+  proč: Poděkování s frázovým slovesem deal with.
+  reakce: My pleasure. Enjoy!
+
+ŠPATNĚ: Finally. It took you long enough, didn't it?
+  proč: Sarkastické.
+  reakce: Enjoy your meal.
+
+ŠPATNĚ: Thanks. Can I have the first dish back as well, so we can compare them?
+  proč: Nesmyslný požadavek.
+  reakce: Er… I don't think you'd want it!
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Poděkuj za vyřízení.
+musí obsahovat: thank | thanks | appreciate | wonderful | lovely | great
+nesmí obsahovat: finally | long enough | first dish | compare
+příklad správně: Thank you, that looks great.
+příklad správně: Thanks for sorting it out so quickly.
+příklad špatně: Finally, it took you long enough.
+příklad špatně: Can I have the first dish back?

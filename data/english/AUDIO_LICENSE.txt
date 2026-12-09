@@ -1,0 +1,23 @@
+Voices of the characters in 04 / Konverzace v angličtině (assets/audio/conversation/).
+
+Pre-generated neural speech (Piper), not recordings of real people made for this project.
+
+1. "jenny" — Jenny (Dioco), Piper voice en_GB-jenny_dioco-medium.
+   Dataset and terms: https://github.com/dioco-group/jenny-tts-dataset
+   Model: https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/en/en_GB/jenny_dioco/medium/MODEL_CARD
+   The source permits distribution of generated clips, including commercial use. Attribution retained here,
+   in docs/KONVERZACE.md and in the game (conversation selection, under the speech toggle).
+2. "jenny_low" — the same generated Jenny speech with the pitch lowered by ffmpeg (asetrate 0.86, tempo restored)
+   for the male characters. A derived rendering of the same permitted generated clips; no other voice or dataset.
+
+The model was fine-tuned from the voice of Cori Samuel (reader 92), Hi-Fi
+Multi-Speaker English TTS Dataset by E. Bakhturina, V. Lavrukhin, B. Ginsburg and
+Y. Zhang, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Dataset: https://www.openslr.org/109/
+
+The standard Windows and PICO builds use prerecorded clips. The separate AI
+presets also include Jenny (Dioco) in a quantised format and the local lexicon.
+Male dynamic voices are shifted by a factor of 0.86 with playback tempo preserved.
+See SPEECH_LICENSE.txt for runtime and model origins. Python and ffmpeg are development tools.
+Mapping (id -> voice -> exact text -> files -> SHA256): conversation_audio.json.
+Reproduction: tools/build_conversation_audio.py (developer tools piper-tts and ffmpeg).

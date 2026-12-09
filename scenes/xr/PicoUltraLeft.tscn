@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/xr/pico_ultra_left.glb" id="1"]
+
+[node name="PicoUltraLeft" type="Node3D"]
+
+[node name="Replica" parent="." instance=ExtResource("1")]

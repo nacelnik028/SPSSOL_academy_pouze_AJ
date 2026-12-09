@@ -1,0 +1,360 @@
+# Rozhovor učebny 04 / Konverzace v angličtině. Jak upravovat: ../JAK-UPRAVOVAT.txt
+# Řádky začínající # hra přeskočí. ID za ROZHOVOR a TAH neměň: drží uložené výsledky a hlas.
+
+ROZHOVOR: CONV-RESTAURANT-B2P-03
+úroveň: B2+
+postava: lucy
+místo: restaurant_booking | Telefon a plán sálu
+název: Rezervace pro skupinu s podmínkami
+zadání: Zarezervuj stůl pro skupinu, domluv úpravu menu kvůli dietě, bezbariérový přístup a podmínky vratné zálohy.
+karta: Chceš rezervovat stůl pro {group_cs} lidí na {day_cs} v {time_cs}. {diet_cs} Jeden host jezdí na vozíku. Restaurace chce zálohu — chceš, aby byla vratná, kdyby se akce zrušila. Rezervace bude na jméno {surname}. Lituješ, že jsi nevolal/a dřív.
+
+# Cíle pro Volný rozhovor s AI: ID | povinný/nepovinný | česky pro studenta | anglicky pro AI
+cíl AI: booking | povinný | Uveď počet hostů, den a čas podle karty. | Request a reservation for {group} people on {day} at {time}.
+cíl AI: diet | povinný | Upozorni na stravovací potřeby z karty. | Ask for the group menu to accommodate the guests who are {diet_key}.
+cíl AI: access | povinný | Ověř přístup pro hosta na vozíku. | Ask whether the venue is accessible to a wheelchair user.
+cíl AI: deposit | povinný | Ověř, že je záloha při zrušení vratná. | Ask whether the deposit would be returned if the event were cancelled.
+cíl AI: surname | nepovinný | Uveď příjmení {surname} pro rezervaci. | Give the fictional surname {surname} for the booking.
+
+# Údaje karty: první varianta je pro Učím se, Zkouška losuje ze všech. V textech jako {klíč}.
+ÚDAJE KARTY: 1
+group = twelve
+group_cs = 12
+group_wrong = twenty
+day = Friday
+day_cs = pátek
+time = seven o'clock
+time_cs = 19:00
+diet = two of our guests are vegan
+diet_key = vegan|vegans
+diet_cs = Dva hosté jsou vegani.
+cancel_day = Tuesday
+surname = Novák
+surname_wrong = Smith
+
+ÚDAJE KARTY: 2
+group = fifteen
+group_cs = 15
+group_wrong = fifty
+day = Saturday
+day_cs = sobotu
+time = half past seven
+time_cs = 19:30
+diet = three of our guests are vegetarian
+diet_key = vegetarian|vegetarians
+diet_cs = Tři hosté jsou vegetariáni.
+cancel_day = Wednesday
+surname = Dvořáková
+surname_wrong = Brown
+
+ÚDAJE KARTY: 3
+group = ten
+group_cs = 10
+group_wrong = thirty
+day = Thursday
+day_cs = čtvrtek
+time = eight o'clock
+time_cs = 20:00
+diet = one of our guests needs gluten-free food
+diet_key = gluten|glutenfree|coeliac
+diet_cs = Jeden host potřebuje jídlo bez lepku.
+cancel_day = Monday
+surname = Svoboda
+surname_wrong = Jones
+
+
+TAH: T1
+úroveň: B2+
+replika: Good afternoon, the Academy Kitchen, Lucy speaking. How can I help?
+překlad: Dobré odpoledne, Academy Kitchen, u telefonu Lucy. Jak vám mohu pomoci?
+témata: VOC-NUMBERS-TIMES, GR-A2-WOULD-LIKE, FN-POLITE-REQUEST
+nápověda: Rezervace: I'd like to book a table for … people on … at …
+
+SPRÁVNĚ: Good afternoon. I'd like to book a table for {group} people on {day} at {time}.
+  proč: Jasná rezervace se všemi údaji z karty.
+  reakce: Let me check.
+
+ŠPATNĚ: Good afternoon. I'd like to book a table for {group_wrong} people on {day}, if possible.
+  proč: Počet lidí nesouhlasí s kartou.
+  reakce: {group_wrong}? That's a big group!
+
+ŠPATNĚ: Good afternoon. Could you tell me the quickest way to the station from your restaurant, please?
+  proč: Voláš kvůli rezervaci.
+  reakce: I'm afraid I'm not the best person to ask!
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zarezervuj stůl se všemi údaji.
+musí obsahovat: {group}
+musí obsahovat: table | book | booking | reservation | reserve
+nesmí obsahovat: {group_wrong} | station
+příklad správně: Could I book a table for {group} on {day} at {time}?
+příklad správně: A table for {group} people on {day}, please.
+příklad špatně: A table for {group_wrong}.
+příklad špatně: How do I get to the station?
+
+
+TAH: T9
+úroveň: B1+
+replika: That week is busy for us. Could you confirm which day you want the table?
+překlad: Ten týden máme plno. Můžete potvrdit, na který den chcete stůl?
+témata: GR-A2-PREPOSITIONS, FN-CLARIFY, VOC-NUMBERS-TIMES
+nápověda: U dne v týdnu použij on. Správný den najdeš na kartě.
+
+SPRÁVNĚ: It's for {day} evening, please. Thanks for checking.
+  proč: Potvrzuješ den uvedený na kartě.
+  reakce: I'll check the bookings for that evening.
+
+ŠPATNĚ: Please put it down for Sunday afternoon, if possible. We'd rather have lunch with the group this weekend.
+  proč: Na kartě máš jiný den a večerní čas.
+  reakce: Could you check the day and time for me?
+
+ŠPATNĚ: Any evening next month would be fine. We haven't actually fixed a date with the rest of the group yet.
+  proč: Skupina má na kartě určený konkrétní den.
+  reakce: I'll need the date to check whether we have room.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Potvrď den rezervace podle karty.
+musí obsahovat: {day}
+nesmí obsahovat: sunday | next month
+příklad správně: We'd like to come on {day}, please.
+příklad správně: Could you book us in for {day} evening?
+příklad špatně: On Sunday afternoon, please.
+příklad špatně: Any evening next month is fine.
+
+
+TAH: T2
+úroveň: B2+
+replika: Let me check… Yes, that's possible. For a group that size we'd normally offer our set menu.
+překlad: Podívám se… Ano, to jde. Pro takhle velkou skupinu obvykle nabízíme pevné menu.
+témata: GR-B2-PASSIVE, VOC-REST-DIET, FN-NEGOTIATION
+nápověda: Trpný rod: as long as the set menu can be adapted (pokud se menu dá upravit).
+
+SPRÁVNĚ: That sounds good, as long as the set menu can be adapted — {diet}.
+  proč: Podmínka as long as, trpný rod a dieta z karty.
+  reakce: That's no problem at all.
+
+ŠPATNĚ: That sounds good. Everyone eats everything, so no changes are needed.
+  proč: Na kartě má někdo dietu.
+  reakce: Wonderful, that's easy then.
+
+ŠPATNĚ: No set menu, please. We'd like to bring our own food.
+  proč: Vlastní jídlo do restaurace nenosíte.
+  reakce: I'm afraid that's not possible.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, že menu musí zohlednit dietu.
+musí obsahovat: {diet_key}
+musí obsahovat: adapt | adapted | change | option | options | version | alternative | menu
+nesmí obsahovat: everyone eats | own food
+příklad správně: The set menu is fine if it can be adapted, because {diet}.
+příklad správně: {diet} — could the menu be changed for them?
+příklad špatně: Everyone eats everything.
+příklad špatně: We'll bring our own food.
+
+
+TAH: T3
+úroveň: B2+
+replika: That's no problem at all; the chef can prepare a separate main course.
+překlad: To vůbec není problém, kuchař může připravit samostatný hlavní chod.
+témata: FN-GIVING-INFO, VOC-REST-ORDERING
+nápověda: Wheelchair = vozík; fully accessible = plně bezbariérový.
+cedule: Group booking\n{day}
+
+SPRÁVNĚ: Wonderful. One of our guests uses a wheelchair — is the restaurant fully accessible?
+  proč: Důležitá informace a otázka na bezbariérovost z karty.
+  reakce: Yes, it is.
+
+ŠPATNĚ: Wonderful. One of our guests uses a wheelchair, but he can climb the stairs easily on his own.
+  proč: Odporuje to vozíku.
+  reakce: Oh… so access isn't a problem?
+
+ŠPATNĚ: Wonderful. Do you have a parking space for a helicopter?
+  proč: Nesmysl.
+  reakce: I'm afraid not!
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zeptej se na bezbariérový přístup.
+musí obsahovat: wheelchair | accessible | access | step free | ramp | lift
+nesmí obsahovat: climb | helicopter
+příklad správně: Is there wheelchair access?
+příklad správně: One guest uses a wheelchair. Is it accessible?
+příklad špatně: He can climb stairs easily.
+příklad špatně: Is there a helicopter pad?
+
+
+TAH: T4
+úroveň: B2+
+replika: Yes, there's a ramp at the entrance and an accessible toilet. We'd also need a deposit of one hundred pounds to confirm the booking.
+překlad: Ano, u vchodu je rampa a bezbariérová toaleta. Na potvrzení rezervace bychom ještě potřebovali zálohu sto liber.
+témata: GR-B2-SECOND-CONDITIONAL, GR-B2-PASSIVE, VOC-REST-PAYING
+nápověda: Druhý kondicionál s trpným rodem: Would the deposit be refunded if the event were cancelled?
+
+SPRÁVNĚ: That's fine. Would the deposit be refunded if the event were cancelled?
+  proč: Druhý kondicionál a trpný rod; na kartě chceš vratnou zálohu.
+  reakce: Good question.
+
+ŠPATNĚ: A deposit? That's outrageous — I'm not paying anything in advance for a simple dinner.
+  proč: Útočný tón; záloha je běžná.
+  reakce: I'm afraid it's our policy.
+
+ŠPATNĚ: That's fine. And could you refund it even if we all come?
+  proč: Nesmyslné — záloha se započte.
+  reakce: If you come, it goes towards the bill.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zeptej se, jestli by záloha byla vratná.
+musí obsahovat: deposit | money | it
+musí obsahovat: refund | refunded | back | returned | refundable
+nesmí obsahovat: outrageous | all come | even if
+příklad správně: Would we get the deposit back if we had to cancel?
+příklad správně: Is the deposit refundable if the event is cancelled?
+příklad špatně: That's outrageous!
+příklad špatně: Refund it even if we come.
+
+
+TAH: T5
+úroveň: B2+
+replika: If you cancelled at least seventy-two hours before, we would refund it in full.
+překlad: Kdybyste zrušili alespoň sedmdesát dva hodin předem, vrátili bychom ji celou.
+témata: FN-CLARIFY, GR-B2-SECOND-CONDITIONAL, GR-B2P-INVERSION
+nápověda: Ověř podmínky inverzí se should: So, should we need to cancel, we'd just have to let you know by …? (Kdybychom museli zrušit…)
+
+SPRÁVNĚ: That seems fair. So, should we need to cancel, we'd just have to let you know by {cancel_day}?
+  proč: Ověření lhůty a inverze se should (= kdyby).
+  reakce: Exactly.
+
+ŠPATNĚ: So if I cancel on the day itself, I'll still get everything back?
+  proč: Lhůta je tři dny předem.
+  reakce: No — at least seventy-two hours before.
+
+ŠPATNĚ: So I can cancel an hour before and still get it all back?
+  proč: Opět špatně pochopená lhůta.
+  reakce: I'm afraid not.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Ověř si lhůtu pro vrácení zálohy.
+musí obsahovat: {cancel_day}
+nesmí obsahovat: hour before | on the day
+příklad správně: So by {cancel_day} at the latest?
+příklad správně: If I cancel by {cancel_day}, we get the full deposit back?
+příklad špatně: On the day itself?
+příklad špatně: An hour before?
+
+
+TAH: T10
+úroveň: B2+
+replika: And if you moved the event to another evening instead of cancelling it altogether, what would you want us to do with the deposit?
+překlad: Kdybyste akci přesunuli na jiný večer a úplně ji nezrušili, jak máme naložit se zálohou?
+témata: GR-B2-SECOND-CONDITIONAL, GR-B2-DIPLOMATIC, FN-NEGOTIATION
+nápověda: Rozliš přesun zálohy na nový termín od vrácení při zrušení. Začni If we moved it, could you…?
+
+SPRÁVNĚ: If we moved it, could you transfer the deposit to the new date? We'd only ask for a refund if we cancelled it.
+  proč: Při přesunu žádáš převod zálohy. Vrácení řešíš, pokud akci zrušíš.
+  reakce: That's fine. We'd carry it over to the new date.
+
+ŠPATNĚ: Please keep the original deposit and ask me for a second one whenever we move the booking, even if there's plenty of notice.
+  proč: Není důvod přijít o původní zálohu při změně termínu.
+  reakce: We can usually move the deposit to the new date.
+
+ŠPATNĚ: I'd ask for a refund immediately and just turn up on the new evening without a confirmed reservation or another deposit.
+  proč: Nový termín potřebuje potvrzenou rezervaci. Zálohu lze přenést.
+  reakce: We'd need to confirm the new date with you first.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Požádej o přesun zálohy na nový termín, pokud se akce koná jindy.
+musí obsahovat: transfer | move | carry | apply
+musí obsahovat: deposit
+musí obsahovat: new date | new evening | another date | new booking | different evening
+nesmí obsahovat: second one | refund immediately
+příklad správně: Could you carry the deposit over to the new date if we rescheduled?
+příklad správně: If we booked a different evening, I'd ask you to transfer the deposit to that new evening.
+příklad špatně: Keep my deposit and charge me again.
+příklad špatně: I want a refund immediately. I'll turn up without a booking.
+
+
+TAH: T6
+úroveň: B2+
+replika: Exactly. And if you'd booked a week earlier, we could have given you our private room, but it's already taken.
+překlad: Přesně tak. A kdybyste rezervovali o týden dřív, mohli jsme vám dát salonek, ale ten už je obsazený.
+témata: GR-B2P-WISH, GR-B2P-MIXED-CONDITIONAL, GR-B2-THIRD-CONDITIONAL
+nápověda: Lítost: I wish I'd called sooner (wish + předminulý čas). Smíšený kondicionál: If I'd booked last week (minulost), we'd have the room now (přítomnost).
+
+SPRÁVNĚ: What a pity — I wish I'd called you sooner. If I'd booked last week, we'd have the private room now.
+  proč: Wish + předminulý čas pro lítost a smíšený kondicionál (minulá příčina, přítomný následek).
+  reakce: Next time!
+
+ŠPATNĚ GRAMATICKY: What a pity — I wish I called you sooner. If I'd booked last week, we'd have the private room now.
+  proč: Gramatická chyba: lítost nad minulostí se vyjadřuje wish + předminulý čas — I wish I'd called, ne I wish I called.
+  reakce: Next time, then!
+
+ŠPATNĚ: Then please give us the private room anyway, even if it's already booked by another group — we were here first.
+  proč: Salonek je obsazený.
+  reakce: I'm afraid it's booked by another group.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Vyjádři lítost, že jsi nevolal/a dřív.
+musí obsahovat: known | knew | realised | realized | sooner | earlier | wish | booked
+nesmí obsahovat: anyway
+příklad správně: I wish I had called you sooner.
+příklad správně: Shame — if I'd booked earlier, we'd have the private room.
+příklad špatně: Give us the private room anyway.
+příklad špatně: We don't care.
+
+
+TAH: T7
+úroveň: B1+
+replika: Wonderful, that's everything I need for now. Shall I put the booking under your name?
+překlad: Výborně, to je zatím všechno, co potřebuji. Mám rezervaci zapsat na vaše jméno?
+témata: GR-B2-PHRASAL-COLLOCATIONS, FN-GIVING-INFO
+nápověda: Put a booking under a name = zapsat rezervaci na jméno. Řekni jméno z karty.
+cedule: Deposit refundable\n72 h notice
+
+SPRÁVNĚ: Yes, please put it under {surname}, and I'll send the deposit today.
+  proč: Jméno z karty a slib zálohy.
+  reakce: Perfect.
+
+ŠPATNĚ: Yes, put it under {surname_wrong}, please.
+  proč: Jméno nesouhlasí s kartou.
+  reakce: {surname_wrong}? I thought you said {surname}.
+
+ŠPATNĚ: No, just put it under 'the group' — I'd rather not give you my name at all.
+  proč: Bez jména rezervaci nepotvrdí.
+  reakce: I'm afraid I need a name.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, na jaké jméno má rezervace být.
+musí obsahovat: {surname}
+nesmí obsahovat: {surname_wrong} | rather not
+příklad správně: Under the name {surname}, please.
+příklad správně: Yes, {surname}. I'll pay the deposit today.
+příklad špatně: Under {surname_wrong}.
+příklad špatně: I'd rather not give my name.
+
+
+TAH: T8
+úroveň: B2+
+replika: Perfect. I'll email you the confirmation, the menu and the deposit details this afternoon.
+překlad: Výborně. Potvrzení, menu a údaje k záloze vám pošlu e-mailem dnes odpoledne.
+témata: GR-B2-PHRASAL-COLLOCATIONS, FN-THANKS, FN-REGISTER
+nápověda: Look forward to + -ing: I look forward to receiving it.
+
+SPRÁVNĚ: Thank you, I look forward to receiving it.
+  proč: Look forward to + -ing a zdvořilé poděkování.
+  reakce: Thank you. See you on {day}!
+
+ŠPATNĚ: Thanks, but I don't use email, so don't bother sending it.
+  proč: Potvrzení potřebuješ.
+  reakce: Then I'll post it instead.
+
+ŠPATNĚ: No need — we'll just turn up on the day and see what happens.
+  proč: Ignoruješ dohodnuté podmínky.
+  reakce: I'd still like to send you the confirmation.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Poděkuj a rozluč se.
+musí obsahovat: thank | thanks | look forward | great | perfect
+nesmí obsahovat: bother | turn up
+příklad správně: Great, thank you. I look forward to it.
+příklad správně: Thanks, I'll look out for the email.
+příklad špatně: Don't bother.
+příklad špatně: We'll just turn up.

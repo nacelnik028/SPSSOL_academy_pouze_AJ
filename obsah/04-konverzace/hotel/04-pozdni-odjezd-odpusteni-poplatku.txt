@@ -1,0 +1,346 @@
+# Rozhovor učebny 04 / Konverzace v angličtině. Jak upravovat: ../JAK-UPRAVOVAT.txt
+# Řádky začínající # hra přeskočí. ID za ROZHOVOR a TAH neměň: drží uložené výsledky a hlas.
+
+ROZHOVOR: CONV-HOTEL-B2P-01
+úroveň: B2+
+postava: emma
+místo: hotel_checkout | Odjezd a úschova
+název: Pozdní odjezd, odpuštění poplatku a úschova zavazadel
+zadání: Diplomaticky požádej o pozdní odjezd, vyjednej odpuštění poplatku jako pravidelný host, nech si uschovat zavazadla a zdvořile odmítni taxi.
+karta: Dnes odjíždíš, vlak jede v {train_cs}. Chceš pozdní odjezd do {late_cs}. Jsi tu letos už potřetí, tak zkusíš požádat o odpuštění poplatku 20 £. Pak chceš nechat zavazadla v úschovně do {pickup_cs}. Na nádraží půjdeš pěšky.
+
+# Cíle pro Volný rozhovor s AI: ID | povinný/nepovinný | česky pro studenta | anglicky pro AI
+cíl AI: departure | povinný | Domluv pozdní odjezd do {late_cs}. | Request late checkout at {late}, not an earlier or later time.
+cíl AI: fee | povinný | Požádej o odpuštění poplatku při třetím pobytu. | Politely request a fee waiver and give the third stay this year as the reason.
+cíl AI: storage | povinný | Požádej o úschovu zavazadel do {pickup_cs}. | Request hotel luggage storage until {pickup}.
+cíl AI: taxi | nepovinný | Odmítni taxi a řekni, že půjdeš pěšky. | Decline a taxi politely and say that you will walk to the station.
+
+# Údaje karty: první varianta je pro Učím se, Zkouška losuje ze všech. V textech jako {klíč}.
+ÚDAJE KARTY: 1
+late = one o'clock
+late_cs = 13:00
+late_wrong = four o'clock
+pickup = four o'clock
+pickup_cs = 16:00
+train = five o'clock
+train_cs = 17:00
+
+ÚDAJE KARTY: 2
+late = half past twelve
+late_cs = 12:30
+late_wrong = three o'clock
+pickup = five o'clock
+pickup_cs = 17:00
+train = six o'clock
+train_cs = 18:00
+
+ÚDAJE KARTY: 3
+late = two o'clock
+late_cs = 14:00
+late_wrong = five o'clock
+pickup = half past three
+pickup_cs = 15:30
+train = half past four
+train_cs = 16:30
+
+
+TAH: T1
+úroveň: B2+
+replika: Good morning! Are you checking out, or is there anything I can help you with first?
+překlad: Dobré ráno! Odhlašujete se, nebo vám mohu nejdřív s něčím pomoci?
+témata: GR-B2-DIPLOMATIC, VOC-HOTEL-CHECKIN
+nápověda: Diplomatická žádost minulým časem: I was wondering whether it might be possible to … (Zajímalo by mě, jestli by bylo možné…).
+
+SPRÁVNĚ: Good morning. Not quite yet — I was wondering whether it might be possible to have a late check-out today.
+  proč: Diplomatická žádost (I was wondering whether…) o pozdní odjezd podle karty.
+  reakce: Let me see what I can do.
+
+ŠPATNĚ: Good morning. Yes, here's my key card — I'm leaving right now, so I won't need the room.
+  proč: Odejít hned nechceš; chceš pozdní odjezd.
+  reakce: Oh, already? All right.
+
+ŠPATNĚ: Good morning. I'd like to stay three more nights, if there's a room available.
+  proč: Další noci nechceš, dnes odjíždíš.
+  reakce: Three more nights? Let me check.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Diplomaticky požádej o pozdní odjezd.
+musí obsahovat: late | later
+musí obsahovat: check out | checkout | leave | stay
+nesmí obsahovat: nights | leaving now
+příklad správně: I was wondering if I could check out a bit later today.
+příklad správně: Would a late check-out be possible?
+příklad špatně: I'm leaving now.
+příklad špatně: I'd like three more nights.
+
+
+TAH: T9
+úroveň: B1+
+replika: Let me find your booking. Are you leaving today or tomorrow?
+překlad: Vyhledám vaši rezervaci. Odjíždíte dnes, nebo zítra?
+témata: GR-A2-PRESENT-CONTINUOUS, FN-CLARIFY, VOC-HOTEL-CHECKIN
+nápověda: Dnešní domluvený odjezd můžeš vyjádřit jako I'm leaving today.
+
+SPRÁVNĚ: I'm leaving today. I'd just like a little more time.
+  proč: Potvrdíš dnešní odjezd a potřebu pozdního odhlášení.
+  reakce: All right. Let's see what we can do.
+
+ŠPATNĚ: I'm leaving tomorrow afternoon, so there's no need to do anything about my room this morning.
+  proč: Karta uvádí odjezd dnes.
+  reakce: Your booking shows a departure today.
+
+ŠPATNĚ: I'm checking in today and staying until the end of the week, if you still have space.
+  proč: Už v hotelu bydlíš a řešíš odjezd.
+  reakce: We've already checked you in. It's your departure I need.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Potvrď, že odjíždíš dnes.
+musí obsahovat: today | this afternoon | this evening
+nesmí obsahovat: tomorrow | checking in | next week
+příklad správně: I'm checking out today, please.
+příklad správně: My train leaves this afternoon, so today is my last day.
+příklad špatně: I'm leaving tomorrow morning.
+příklad špatně: I'm checking in today.
+
+
+TAH: T2
+úroveň: B2+
+replika: Check-out is normally at eleven, but we can sometimes be a little flexible if the room isn't needed straight away. What time did you have in mind?
+překlad: Odjezd je běžně v jedenáct, ale někdy můžeme být trochu flexibilní, pokud pokoj hned nepotřebujeme. Na kolik jste myslel/a?
+témata: VOC-NUMBERS-TIMES, FN-NEGOTIATION
+nápověda: Navrhni čas a zdůvodni ho: Would one o'clock be at all possible? My train doesn't leave until … (vlak jede až v…).
+
+SPRÁVNĚ: Would {late} be at all possible? My train doesn't leave until {train}, so I'd rather not wait at the station for hours.
+  proč: Navrhneš čas z karty a přesvědčivě ho zdůvodníš (doesn't leave until, I'd rather not).
+  reakce: Let me check the bookings.
+
+ŠPATNĚ: Would {late_wrong} be all right? I don't really mind missing the next train.
+  proč: Čas nesouhlasí s kartou.
+  reakce: {late_wrong}? That's very late. Your card says {late}, doesn't it?
+
+ŠPATNĚ: I'm thinking of eleven o'clock in the morning, the normal check-out time.
+  proč: Jedenáct je běžný odjezd; chceš později.
+  reakce: That's the normal time, so no problem.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Navrhni čas pozdního odjezdu a zdůvodni ho.
+musí obsahovat: {late}
+nesmí obsahovat: eleven
+příklad správně: Could I stay until {late}? My train isn't until {train}.
+příklad správně: {late} would be perfect, if that's possible.
+příklad špatně: Until {late_wrong}, please.
+příklad špatně: Eleven is fine.
+
+
+TAH: T3
+úroveň: B2+
+replika: That's possible, although late check-out until {late} normally costs twenty pounds.
+překlad: To je možné, i když pozdní odjezd do {late_cs} běžně stojí dvacet liber.
+témata: FN-NEGOTIATION, GR-B2-DIPLOMATIC, VOC-HOTEL-BILL
+nápověda: Vyjednávání: připomeň důvod a zdvořile požádej: Given that …, would you be willing to waive the fee? (Vzhledem k tomu, že…, odpustil/a byste poplatek?)
+cedule: Standard check-out · 11:00
+
+SPRÁVNĚ: I see. Given that this is my third stay with you this year, would you be willing to waive the fee?
+  proč: Zdvořilé vyjednávání s důvodem z karty (Given that…, would you be willing to…).
+  reakce: That's a fair point.
+
+ŠPATNĚ: Twenty pounds? That's daylight robbery — I'm not paying a penny.
+  proč: Útočný tón; vyjednává se zdvořile.
+  reakce: I understand, but that's our standard fee.
+
+ŠPATNĚ: Fine, but I'll only pay it next month, when my salary comes in.
+  proč: Platí se při odjezdu, ne příští měsíc.
+  reakce: I'm afraid it has to be paid today.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zdvořile požádej o odpuštění poplatku a zdůvodni to.
+musí obsahovat: waive | free | charge | fee | discount | pay
+musí obsahovat: stay | stayed | regular | third | loyal | times | guest
+nesmí obsahovat: robbery | penny | next month
+zdvořile: ano
+zápor nevadí: ano
+příklad správně: As this is my third stay this year, could you waive the fee?
+příklad správně: I've stayed here three times this year — would it be possible not to charge me?
+příklad špatně: That's daylight robbery.
+příklad špatně: I'll pay next month.
+
+
+TAH: T4
+úroveň: B2+
+replika: Since you're one of our regular guests, I'm happy to waive it this time.
+překlad: Protože jste náš pravidelný host, tentokrát vám ho ráda odpustím.
+témata: FN-THANKS, GR-B2P-CLEFT, FN-REGISTER
+nápověda: Vytýkací věta zdůrazní, za co děkuješ: What I really appreciate is … (Čeho si opravdu vážím, je…).
+
+SPRÁVNĚ: Thank you — what I really appreciate is how flexible you've always been with me.
+  proč: Vytýkací věta (What I really appreciate is…) zdůrazní poděkování; přiměřený tón.
+  reakce: It's our pleasure.
+
+ŠPATNĚ: About time. You should have offered it before I had to ask.
+  proč: Nevděčný tón poté, co ti hotel vyšel vstříc.
+  reakce: I see. Well, it's done now.
+
+ŠPATNĚ: Great. Could you waive the price of last night's room as well, while you're at it?
+  proč: Přehnaný požadavek nad rámec karty.
+  reakce: I'm afraid that's not something I can do.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Poděkuj za vstřícnost.
+musí obsahovat: thank | thanks | appreciate | grateful | kind | generous
+nesmí obsahovat: about time | last night
+příklad správně: Thank you, I really appreciate your flexibility.
+příklad správně: That's very generous of you, thanks.
+příklad špatně: About time.
+příklad špatně: Waive last night's room as well.
+
+
+TAH: T5
+úroveň: B2+
+replika: You're welcome — it's the least we can do for a regular guest. Is there anything else I can help you with before you go?
+překlad: Není zač — pro pravidelného hosta je to to nejmenší. Mohu vám ještě s něčím pomoci, než odejdete?
+témata: GR-B2P-INVERSION, VOC-HOTEL-CHECKIN
+nápověda: Zdvořilá podmínka s inverzí: Should I need to … , would that be a problem? (Kdybych potřeboval/a…). Po should stojí základní tvar.
+
+SPRÁVNĚ: Just one more thing: should I need to leave my luggage here until {pickup}, would that be a problem?
+  proč: Inverze se should (= kdybych…) a úschova zavazadel do času z karty.
+  reakce: Not at all.
+
+ŠPATNĚ GRAMATICKY: Just one more thing: should I needed to leave my luggage here until {pickup}, would that be a problem?
+  proč: Gramatická chyba: po should v inverzi stojí základní tvar — should I need, ne should I needed.
+  reakce: Your luggage until {pickup}? Not at all.
+
+ŠPATNĚ: Just one more thing: could you have my luggage sent to the station instead?
+  proč: Zavazadla chceš nechat v hotelu a vyzvednout si je sám/sama.
+  reakce: I'm afraid we don't offer that.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zeptej se, jestli můžeš nechat zavazadla v hotelu do odpoledne.
+musí obsahovat: luggage | bags | suitcase | suitcases | cases | bag
+musí obsahovat: leave | store | keep
+nesmí obsahovat: station
+příklad správně: Could I leave my bags here until {pickup}?
+příklad správně: Should I need to, could you keep my luggage until {pickup}?
+příklad špatně: Send my luggage to the station.
+příklad špatně: I don't have any luggage.
+
+
+TAH: T6
+úroveň: B2+
+replika: Not at all. We have a luggage room next to reception, and it's free for guests.
+překlad: Vůbec ne. Úschovnu máme vedle recepce a pro hosty je zdarma.
+témata: GR-B1-INDIRECT-QUESTIONS, GR-B1-WILL-GOING-TO
+nápověda: Nepřímá otázka: Do you happen to know whether …? (Nevíte náhodou, jestli…?) — slovosled jako v oznamovací větě.
+
+SPRÁVNĚ: Wonderful. Do you happen to know whether there'll be someone at reception at {pickup}?
+  proč: Nepřímá otázka (Do you happen to know whether…) se správným slovosledem; zavazadla si vyzvedneš.
+  reakce: Yes, don't worry.
+
+ŠPATNĚ: Great. And how much does it cost per bag, roughly?
+  proč: Recepční právě řekla, že je to zdarma.
+  reakce: As I said, it's free for guests.
+
+ŠPATNĚ: Great. Do you know if the railway station is anywhere near the airport?
+  proč: Na letiště nejedeš; jdeš pěšky na nádraží.
+  reakce: I'm not sure. Do you need anything else?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zeptej se nepřímo, jestli tam někdo bude, až si přijdeš pro zavazadla.
+musí obsahovat: someone | anyone | somebody | reception | open | staff
+musí obsahovat: {pickup}
+nesmí obsahovat: cost | airport
+příklad správně: Do you know if reception is open at {pickup}?
+příklad správně: Will somebody be here at {pickup}?
+příklad špatně: How much does it cost?
+příklad špatně: Is the station near the airport?
+
+
+TAH: T10
+úroveň: B2+
+replika: I'll give you a claim ticket when you leave your bags. Suppose the train time changed again. How would you arrange an earlier collection?
+překlad: Až necháte zavazadla v úschovně, dostanete lístek. Představte si, že se čas vlaku znovu změní. Jak si domluvíte dřívější vyzvednutí?
+témata: GR-B2-SECOND-CONDITIONAL, FN-CLARIFY, VOC-HOTEL-CHECKIN
+nápověda: Hypotetická změna času: If my train were brought forward, could I…? Zmiň lístek u recepce.
+
+SPRÁVNĚ: If my train were brought forward, could I collect my bags earlier by showing the ticket at reception?
+  proč: Druhý kondicionál popisuje možný plán. U recepce předložíš lístek.
+  reakce: Certainly, just come back to the desk with it.
+
+ŠPATNĚ: If the train time changed, I'd give the ticket to the taxi driver and ask them to collect my bags without coming to reception myself.
+  proč: Karta uvádí cestu pěšky a lístek máš předložit u recepce.
+  reakce: The quickest way is to show us the ticket yourself.
+
+ŠPATNĚ: I'd leave the ticket in the room and go straight into the luggage store on my own, without telling anyone.
+  proč: Lístek budeš potřebovat při vyzvednutí.
+  reakce: Please keep it with you and come to reception.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zeptej se na dřívější vyzvednutí zavazadel s lístkem u recepce.
+musí obsahovat: earlier | early | sooner
+musí obsahovat: ticket | receipt
+musí obsahovat: reception | desk
+nesmí obsahovat: taxi driver | on my own | leave the ticket
+příklad správně: Could I come to reception sooner with the claim ticket if my train changed?
+příklad správně: If I needed the bags earlier, I'd bring the receipt to the desk.
+příklad špatně: I'll ask the taxi driver to pick them up.
+příklad špatně: I'll go into the store without my ticket.
+
+
+TAH: T7
+úroveň: B2+
+replika: Yes, reception is staffed around the clock. Just show this ticket when you come back.
+překlad: Ano, recepce funguje nonstop. Až se vrátíte, ukažte tento lístek.
+témata: GR-B1-WILL-GOING-TO, VOC-HOTEL-CHECKIN
+nápověda: I'll … = rozhodnutí teď (I'll keep the ticket). So that I don't lose it = abych ho neztratil/a.
+cedule: Luggage storage\nCollect at {pickup_cs}
+ukázat předmět: ticket
+
+SPRÁVNĚ: Perfect. I'll keep the ticket in my wallet so that I don't lose it.
+  proč: Rozhodnutí s will a důvod; lístek budeš potřebovat.
+  reakce: Good idea.
+
+ŠPATNĚ: I don't need a ticket — I'm sure I'll recognise my bags.
+  proč: Bez lístku zavazadla nevydají.
+  reakce: I'm afraid you'll need it.
+
+ŠPATNĚ: Perfect. I'll give the ticket back to you now, so you can keep it safe for me.
+  proč: Lístek potřebuješ při vyzvednutí.
+  reakce: Oh no, keep it, please — you'll need it later.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, že si lístek schováš.
+musí obsahovat: ticket
+musí obsahovat: keep | take | have | put
+nesmí obsahovat: give | don't need
+příklad správně: OK, I'll keep the ticket safe.
+příklad správně: I'll put the ticket in my wallet.
+příklad špatně: I don't need the ticket.
+příklad špatně: Here's the ticket back.
+
+
+TAH: T8
+úroveň: B1+
+replika: Would you like me to call a taxi for you later, or will you be making your own way to the station?
+překlad: Mám vám později zavolat taxi, nebo se na nádraží dostanete sám/sama?
+témata: GR-A2-GOING-TO, FN-AGREE-DECLINE, FN-OFFER, GR-B2-PHRASAL-COLLOCATIONS
+nápověda: Zdvořile odmítni a řekni svůj plán s going to (už rozhodnuto): That's kind of you, but I'm going to walk. I could do with some fresh air = přišel by mi vhod čerstvý vzduch.
+
+SPRÁVNĚ: That's kind of you, but I'm going to walk — the station isn't far, and I could do with some fresh air.
+  proč: Zdvořile odmítneš, řekneš předem rozhodnutý plán (going to) a použiješ ustálené spojení could do with; na nádraží jdeš pěšky.
+  reakce: Of course. Have a good journey!
+
+ŠPATNĚ: Yes, please. Call a taxi to the airport for {pickup}, and make it a big one.
+  proč: Na letiště nejedeš a taxi nepotřebuješ.
+  reakce: To the airport? Your card says the station.
+
+ŠPATNĚ: No, thank you. I'm going to drive my own car to the station.
+  proč: Auto na kartě nemáš; jdeš pěšky.
+  reakce: Oh, I didn't know you had a car.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Odmítni taxi a řekni, jak se dostaneš na nádraží.
+musí obsahovat: walk | walking | foot
+nesmí obsahovat: taxi to | airport | car | drive
+příklad správně: No thanks, I'll walk to the station.
+příklad správně: That's kind, but I'm going on foot.
+příklad špatně: Yes, call a taxi to the airport.
+příklad špatně: I'm going to drive.

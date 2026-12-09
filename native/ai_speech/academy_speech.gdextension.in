@@ -1,0 +1,19 @@
+[configuration]
+entry_symbol="academy_speech_init"
+compatibility_minimum="4.5"
+reloadable=false
+
+[libraries]
+windows.x86_64="res://ai_runtime/windows/academy_speech.dll"
+android.arm64="res://ai_runtime/android/libacademy_speech.so"
+
+[dependencies]
+windows.x86_64={
+"res://ai_runtime/windows/onnxruntime.dll": "",
+"res://ai_runtime/windows/onnxruntime_providers_shared.dll": "",
+"res://ai_runtime/windows/sherpa-onnx-c-api.dll": ""
+}
+android.arm64={
+"res://ai_runtime/android/libonnxruntime.so": "",
+"res://ai_runtime/android/libsherpa-onnx-c-api.so": ""
+}

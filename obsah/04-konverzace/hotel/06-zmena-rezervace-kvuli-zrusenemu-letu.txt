@@ -1,0 +1,337 @@
+# Rozhovor učebny 04 / Konverzace v angličtině. Jak upravovat: ../JAK-UPRAVOVAT.txt
+# Řádky začínající # hra přeskočí. ID za ROZHOVOR a TAH neměň: drží uložené výsledky a hlas.
+
+ROZHOVOR: CONV-HOTEL-B2P-03
+úroveň: B2+
+postava: emma
+místo: hotel_reservations | Rezervace a prodloužení pobytu
+název: Změna rezervace kvůli zrušenému letu
+zadání: Prodluž pobyt kvůli zrušenému letu, zjisti podmínky storna a vyber pružnou sazbu, aby šla noc zrušit zdarma.
+karta: Tvůj let domů byl zrušen. Potřebuješ prodloužit pobyt o {extra_cs}. Tvoje rezervace je bez možnosti storna. Kdyby ti aerolinka zítra našla dřívější let, chceš noc zrušit zdarma. Aerolinka slíbila, že se ozve do večera.
+
+# Cíle pro Volný rozhovor s AI: ID | povinný/nepovinný | česky pro studenta | anglicky pro AI
+cíl AI: extension | povinný | Kvůli zrušenému letu požádej o prodloužení o {extra_cs}. | Explain the cancelled flight and ask to extend the stay by {extra_nights}.
+cíl AI: flexible | povinný | Zeptej se na sazbu se stornem zdarma. | Ask how to cancel without a fee if the airline finds an earlier flight.
+cíl AI: confirm | povinný | Potvrď {extra_cs} v pružné sazbě. | Confirm {extra_nights} on the flexible rate.
+cíl AI: airline | nepovinný | Uveď, kdy se má aerolinka ozvat. | Say the airline promised to call back by this evening.
+
+# Údaje karty: první varianta je pro Učím se, Zkouška losuje ze všech. V textech jako {klíč}.
+ÚDAJE KARTY: 1
+extra = one
+extra_nights = one more night
+extra_cs = jednu noc
+wrong_nights = two more nights
+
+ÚDAJE KARTY: 2
+extra = two
+extra_nights = two more nights
+extra_cs = dvě noci
+wrong_nights = three more nights
+
+ÚDAJE KARTY: 3
+extra = one
+extra_nights = one more night
+extra_cs = jednu noc
+wrong_nights = two more nights
+
+
+TAH: T1
+úroveň: B2+
+replika: Good afternoon. You look a little worried — is everything all right, or has something gone wrong with your travel plans?
+překlad: Dobré odpoledne. Vypadáte trochu ustaraně — je všechno v pořádku, nebo se vám něco pokazilo v cestovních plánech?
+témata: GR-B2-PASSIVE, VOC-AIRPORT-DISRUPTION, VOC-HOTEL-CHECKIN
+nápověda: Trpný rod: My flight has been cancelled (let byl zrušen). Extend my stay = prodloužit pobyt.
+
+SPRÁVNĚ: Not really. My flight home has been cancelled, so I'd like to extend my stay by {extra_nights}.
+  proč: Trpný rod (has been cancelled) a jasná žádost o prodloužení podle karty.
+  reakce: Oh no, I'm sorry to hear that.
+
+ŠPATNĚ GRAMATICKY: Not really. My flight home has cancelled, so I'd like to extend my stay by {extra_nights}.
+  proč: Gramatická chyba: let nezrušil sám sebe — trpný rod has been cancelled.
+  reakce: I'm sorry — your flight has been cancelled?
+
+ŠPATNĚ: Yes, everything's fine, thanks. I'm checking out now and heading straight to the airport for my flight home.
+  proč: Odjet nemůžeš, let byl zrušen.
+  reakce: Oh, all right. Have a safe trip!
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, že let byl zrušen a chceš prodloužit pobyt.
+musí obsahovat: cancelled | canceled | cancel
+musí obsahovat: extend | stay | longer | extra | another | more
+nesmí obsahovat: checking out
+příklad správně: My flight was cancelled, so I need to stay {extra_nights}.
+příklad správně: My flight's been cancelled, could I extend my stay?
+příklad špatně: Everything's fine, I'm checking out.
+příklad špatně: My flight is on time.
+
+
+TAH: T9
+úroveň: B1+
+replika: Are you still using your room, or have you already checked out?
+překlad: Ještě máte svůj pokoj, nebo už jste se odhlásil/a?
+témata: GR-B1-PRESENT-PERFECT, FN-CLARIFY, VOC-HOTEL-CHECKIN
+nápověda: Přítomný průběhový čas popíše, že dočasně stále bydlíš na pokoji. Použij still.
+
+SPRÁVNĚ: I'm still in my room. Could I keep it a little longer?
+  proč: Potvrdíš, že pokoj pořád máš a chceš ho na delší dobu.
+  reakce: I'll see whether it's available.
+
+ŠPATNĚ: I checked out this morning and collected my bags. I'm here to ask where to find the bus stop.
+  proč: Podle situace se ještě vracíš do pokoje a chceš prodloužení.
+  reakce: I thought you wanted to extend your stay.
+
+ŠPATNĚ: I haven't booked a room at this hotel yet. I'd just like the number for the airline desk before I go.
+  proč: Rezervaci už máš. Potřebuješ domluvit její prodloužení.
+  reakce: Let's see if you can stay where you are.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Potvrď, že stávající pokoj ještě využíváš.
+musí obsahovat: still | keep | using | staying
+musí obsahovat: room
+nesmí obsahovat: checked out | bus stop | haven't booked
+příklad správně: I'm still using the room. Could I keep it another night?
+příklad správně: I'm still staying in the same room at the moment.
+příklad špatně: I checked out this morning.
+příklad špatně: I haven't booked anything here yet.
+
+
+TAH: T2
+úroveň: B2+
+replika: I'm sorry to hear that. Let me see… Yes, your room is available. However, your booking is non-refundable.
+překlad: To mě mrzí. Podívám se… Ano, váš pokoj je volný. Vaše rezervace je ale nevratná.
+témata: FN-CLARIFY, VOC-HOTEL-BILL
+nápověda: Ověř podmínky: Does that mean …? (Znamená to, že …?) Non-refundable = nevratná, bez storna.
+
+SPRÁVNĚ: I see. Does that mean the extra night would be non-refundable as well?
+  proč: Ověříš, jestli podmínky platí i pro novou noc — přesně to potřebuješ vědět.
+  reakce: Not necessarily.
+
+ŠPATNĚ: Great, so I can cancel everything for free.
+  proč: Opak: nevratná znamená bez vrácení peněz.
+  reakce: I'm afraid not — it's non-refundable.
+
+ŠPATNĚ: I see. In that case I'll sleep at the airport tonight instead of paying for a room.
+  proč: Pokoj je volný a prodloužit chceš.
+  reakce: There's no need for that!
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Ověř, jestli i nová noc bude nevratná.
+musí obsahovat: refundable | nonrefundable | refund | cancel | money back
+musí obsahovat: extra | new | additional | night | nights
+nesmí obsahovat: free | airport
+zápor nevadí: ano
+příklad správně: Would the extra night also be non-refundable?
+příklad správně: Does that mean I can't cancel the additional night?
+příklad špatně: So everything is free to cancel.
+příklad špatně: I'll sleep at the airport.
+
+
+TAH: T3
+úroveň: B2+
+replika: Not necessarily. For extensions we can offer our flexible rate, which is ten pounds more per night.
+překlad: Ne nutně. Pro prodloužení vám můžeme nabídnout pružnou sazbu, která je o deset liber dražší za noc.
+témata: GR-B2-SECOND-CONDITIONAL, FN-NEGOTIATION
+nápověda: Druhý kondicionál o hypotetické situaci: If I chose …, would I be able to …?
+cedule: Current room available
+
+SPRÁVNĚ: If I chose the flexible rate, would I be able to cancel without a fee?
+  proč: Druhý kondicionál (If I chose…, would I…) a ověření storna, které potřebuješ.
+  reakce: Yes, you would.
+
+ŠPATNĚ: Ten pounds more? Forget it, that's ridiculous.
+  proč: Hrubý tón; pružná sazba je to, co podle karty chceš.
+  reakce: It's our standard flexible rate, I'm afraid.
+
+ŠPATNĚ: If I chose the flexible rate, would breakfast be served in bed every morning?
+  proč: Snídaně do postele na kartě není; jde o storno.
+  reakce: I'm afraid not. Anything about the cancellation terms?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zeptej se, jestli by šlo s pružnou sazbou zrušit zdarma.
+musí obsahovat: flexible | that rate | it
+musí obsahovat: cancel | cancellation | cancelling | canceling | refund | fee | free of charge
+nesmí obsahovat: ridiculous | forget it | breakfast
+příklad správně: With the flexible rate, could I cancel for free?
+příklad správně: If I took the flexible rate, would cancelling be free of charge?
+příklad špatně: That's ridiculous.
+příklad špatně: Would breakfast be in bed?
+
+
+TAH: T4
+úroveň: B2+
+replika: Yes, you could cancel free of charge until six p.m. on the day of arrival.
+překlad: Ano, mohl/a byste zrušit bez poplatku do šesti večer v den příjezdu.
+témata: GR-B2-REPORTED-SPEECH, VOC-AIRPORT-DISRUPTION
+nápověda: Nepřímá řeč o slibu: The airline said they would call me back (řekli, že zavolají).
+
+SPRÁVNĚ: That sounds reasonable. The airline said they would call me back by this evening.
+  proč: Nepřímá řeč (said they would call) a fakt z karty, proč se storno hodí.
+  reakce: Then the flexible rate is ideal.
+
+ŠPATNĚ: That sounds reasonable. The airline says they already called me back yesterday, but I missed the call.
+  proč: Časově nesmyslné: aerolinka se teprve ozve dnes večer.
+  reakce: Yesterday? I'm not sure I follow.
+
+ŠPATNĚ: That's no good. I need to be able to cancel at midnight.
+  proč: Půlnoc není potřeba; do večera se dozvíš, jestli letíš.
+  reakce: I'm afraid six p.m. is our deadline.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, co ti slíbila aerolinka.
+musí obsahovat: airline | they
+musí obsahovat: call | phone | contact | tell | let me know | email
+nesmí obsahovat: yesterday | midnight
+příklad správně: The airline told me they would call me tonight.
+příklad správně: They said they would let me know by this evening.
+příklad špatně: They called me yesterday.
+příklad špatně: I need to cancel at midnight.
+
+
+TAH: T10
+úroveň: B2+
+replika: Let's say the airline calls you at half past five with an earlier flight. What would you need to do before six?
+překlad: Řekněme, že vám aerolinka v 17:30 nabídne dřívější let. Co musíte udělat do šesti?
+témata: GR-B2P-INVERSION, FN-CLARIFY, VOC-NUMBERS-TIMES
+nápověda: Použij podmínku Should they offer… a potvrď, kdy musíš zrušit prodloužení.
+cedule: Flexible rate\nCancel by 18:00
+
+SPRÁVNĚ: Should they offer an earlier flight, I'd call to cancel the extension before six.
+  proč: Podmínka s inverzí vyjadřuje možnost dřívějšího letu a správnou lhůtu pro zrušení.
+  reakce: Exactly. If you call before then, there's no charge.
+
+ŠPATNĚ: I'd wait until after six and then call the reception desk to cancel at the same rate, once I'd checked my email properly.
+  proč: Po šesté už skončí lhůta pro bezplatné zrušení.
+  reakce: Please call us sooner if the flight works for you.
+
+ŠPATNĚ: I'd cancel the entire original booking as soon as the airline phoned, including the nights I've already spent here.
+  proč: Ruší se jen prodloužení pobytu, pokud je dřívější let.
+  reakce: You only need to cancel the extension.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, že do šesti zrušíš prodloužení, pokud dostaneš dřívější let.
+musí obsahovat: cancel
+musí obsahovat: extension | extra night | extra nights
+musí obsahovat: before six | by six | before 6 | by 6 | 18:00
+nesmí obsahovat: after six | after 6 | entire original
+příklad správně: If they find an earlier flight, I'll cancel the extra night before six.
+příklad správně: I'd ring you by six to cancel the extension if I could fly sooner.
+příklad špatně: I'd wait until after six to cancel.
+příklad špatně: I'd cancel the entire original booking.
+
+
+TAH: T5
+úroveň: B2+
+replika: Of course. Given the uncertainty with your flight, shall I put the extension on the flexible rate, then?
+překlad: Samozřejmě. Vzhledem k nejistotě s vaším letem mám tedy prodloužení zadat v pružné sazbě?
+témata: GR-B2P-MIXED-CONDITIONAL, FN-AGREE-DECLINE, VOC-HOTEL-CHECKIN, VOC-NUMBERS-TIMES
+nápověda: Smíšený kondicionál: If I'd booked … (minulost), I wouldn't be … now (přítomnost) — Kdybych tehdy…, teď bych nemusel/a… Potvrď počet nocí a sazbu.
+
+SPRÁVNĚ: Yes, please. If I'd booked the flexible rate in the first place, I wouldn't be worrying about this now — so {extra_nights} on the flexible rate, please.
+  proč: Smíšený kondicionál (minulá příčina, přítomný následek) a potvrzení počtu nocí a sazby z karty.
+  reakce: Done.
+
+ŠPATNĚ: Yes, please book {wrong_nights} on the flexible rate, just to be safe.
+  proč: Počet nocí nesouhlasí s kartou.
+  reakce: {wrong_nights}? Your card says {extra_nights}.
+
+ŠPATNĚ: No, put it on the non-refundable rate instead — it's cheaper, and I'll take the risk.
+  proč: Nevratná sazba by ti znemožnila zrušit noc, kdyby aerolinka našla let.
+  reakce: Are you sure? You wouldn't be able to cancel.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Potvrď prodloužení v pružné sazbě.
+musí obsahovat: flexible
+musí obsahovat: {extra}
+nesmí obsahovat: nonrefundable
+příklad správně: Yes, {extra_nights} on the flexible rate, please.
+příklad správně: Please book the flexible rate for {extra_nights}.
+příklad špatně: The non-refundable rate, it's cheaper.
+příklad špatně: Book {wrong_nights}.
+
+
+TAH: T6
+úroveň: B2+
+replika: Done. By the way, if your flight had been cancelled a day earlier, you could have used the airline's hotel.
+překlad: Hotovo. Mimochodem, kdyby váš let zrušili o den dřív, mohl/a jste využít hotel aerolinky.
+témata: GR-B2P-WISH, GR-B2-THIRD-CONDITIONAL, FN-CLARIFY
+nápověda: Lítost nad minulostí: I wish I'd known (Kéž bych to byl/a věděl/a) + třetí kondicionál I would have …
+
+SPRÁVNĚ: Really? I wish I'd known that — I would have contacted the airline straight away.
+  proč: Wish + předminulý čas (I wish I'd known) pro lítost a would have pro nesplněný důsledek.
+  reakce: It's worth asking them anyway.
+
+ŠPATNĚ: Really? Then I'll ask the airline to pay for my whole holiday last week as well, just to be fair.
+  proč: Minulý týden s tím nesouvisí.
+  reakce: I'm not sure that would work.
+
+ŠPATNĚ: Really? So the airline will pay for my room tonight, then.
+  proč: Recepční mluvila o hypotetické minulé situaci, ne o dnešku.
+  reakce: Not automatically, I'm afraid.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Reaguj lítostí — co bys udělal/a, kdybys to věděl/a.
+musí obsahovat: known | knew | realised | realized | wish
+nesmí obsahovat: last week | tonight
+příklad správně: If I'd known, I would have called the airline.
+příklad správně: I wish I had known that earlier.
+příklad špatně: The airline will pay tonight.
+příklad špatně: I'll ask them to pay for last week.
+
+
+TAH: T7
+úroveň: B2+
+replika: It might still be worth asking them to cover some of the cost. Do you have their booking reference?
+překlad: Možná by stálo za to požádat je o úhradu části nákladů. Máte jejich číslo rezervace?
+témata: GR-B2-MODALS-DEDUCTION, GR-B2-PHRASAL-COLLOCATIONS
+nápověda: Must have + příčestí = určitě jsem…: I must have left it in my room. Come back = vrátit se.
+cedule: Extension confirmed\n{extra_nights}
+
+SPRÁVNĚ: I'm not entirely sure — I must have left the email upstairs. I'll go and check, and come straight back.
+  proč: Dedukce (must have left) a rozumný další krok.
+  reakce: Good idea.
+
+ŠPATNĚ: No, and I honestly can't be bothered to look for it.
+  proč: Neochotný tón; náhrada nákladů je ve tvém zájmu.
+  reakce: As you wish.
+
+ŠPATNĚ: Yes, it must already be in your system somewhere — the airline always sends everything to the hotels themselves.
+  proč: Hotel číslo rezervace aerolinky nemá.
+  reakce: I'm afraid we don't have it.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, kde asi číslo rezervace je a co uděláš.
+musí obsahovat: room | email | check | look | phone | upstairs
+nesmí obsahovat: bothered | your system
+příklad správně: I must have left it upstairs, I'll go and check.
+příklad správně: It's probably in an email in my room.
+příklad špatně: I can't be bothered.
+příklad špatně: It's in your system.
+
+
+TAH: T8
+úroveň: B1+
+replika: No problem at all — these things happen. Just let us know as soon as possible if your plans change again.
+překlad: Vůbec žádný problém — takové věci se stávají. Dejte nám co nejdřív vědět, kdyby se vaše plány znovu změnily.
+témata: GR-B2-PHRASAL-COLLOCATIONS, FN-THANKS
+nápověda: Go out of your way = udělat něco navíc; sort out = vyřešit. Poděkuj a krátce potvrď: I will.
+
+SPRÁVNĚ: I will. Thank you for going out of your way to sort this out.
+  proč: Potvrdíš a poděkuješ ustáleným spojením go out of your way a frázovým slovesem sort out.
+  reakce: You're welcome.
+
+ŠPATNĚ: Fine. I just hope you'll be a bit more flexible with me next time, though.
+  proč: Pasivně agresivní; recepce ti vyšla vstříc.
+  reakce: We did our best.
+
+ŠPATNĚ: OK. I'll check out tomorrow at six a.m. then.
+  proč: Pobyt jsi právě prodloužil/a.
+  reakce: But you've just extended your stay…
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Poděkuj za pomoc.
+musí obsahovat: thank | thanks | grateful | appreciate
+nesmí obsahovat: next time | check out
+příklad správně: Thank you for your help.
+příklad správně: I really appreciate it, thanks.
+příklad špatně: Be more flexible next time.
+příklad špatně: I'll check out tomorrow at six.

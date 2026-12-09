@@ -1,0 +1,44 @@
+SPŠSOL ACADEMY – ANGLIČTINA · SPUŠTĚNÍ VE WINDOWS
+
+1. Rozbal celý ZIP do vlastní složky (ne do Program Files).
+2. Spusť SPSSOL-Academy-Anglictina-AI.exe (edice AI) nebo
+   SPSSOL-Academy-Anglictina.exe (běžná edice bez sítě).
+   Přiložené DLL nech vedle EXE. Herní data jsou v EXE.
+3. Kontrolní součty jsou v příloze vydání SHA256SUMS.txt
+   (Get-FileHash -Algorithm SHA256 -LiteralPath 'cesta-k-souboru').
+   Vydání: https://github.com/nacelnik028/SPSSOL_academy_pouze_AJ/releases
+
+Postup se ukládá do %APPDATA%\Godot\app_userdata\SPSSOL Academy Anglictina
+(academy_save.json). Před aktualizací ho zazálohuj.
+
+HLAVNÍ MENU A OVLÁDÁNÍ
+Hra začne v hlavním menu: Vstoupit do učebny, Spustit ve VR (s brýlemi
+připojenými k PC přes OpenXR), Studijní materiály, Ovládání, Nastavení
+a Ukončit hru. Hra má jedinou učebnu, nikam jinam se z ní nedostaneš.
+WASD = chůze, myš = rozhlížení, Shift = rychlá chůze, E = interakce,
+Tab = zadání a panel rozhovoru, Esc = pauza / zpět, F1 = ovládání,
+F11 = celá obrazovka. Klávesy změníš v Nastavení → Ovládání.
+
+KONVERZACE V ANGLIČTINĚ
+V předsíni vyber tabuli Hotel, Letiště nebo Restaurace, jeden ze sedmi
+rozhovorů a režim Učím se nebo Zkouška. Postava řekne repliku nahlas
+(lze vypnout), ty vybereš jednu ze tří odpovědí myší, E na kartě, klávesami
+1–3, nebo napíšeš vlastní anglickou větu. Enter = Pokračovat. Na konci uvidíš
+„X z N správně“ s vysvětlením a odkazem na teorii. Výsledky se ukládají;
+nedokončený rozhovor se při odchodu neodevzdá. V pauze jsou Studijní
+materiály se zápisy z angličtiny.
+
+VOLNÝ ROZHOVOR S AI (jen edice AI)
+Učitel ověří /v1/health školního serveru, v předsíni otevře tabuli,
+Nastavení učitele → Odemknout, zadá PIN, HTTPS adresu a kód třídy a zvolí
+Ověřit spojení a Uložit. Pro mluvení podrž V nebo levé tlačítko myši na kartě
+Mluvit, pusť pro přepis, uprav ho a Enterem odešli. Můžeš i rovnou psát.
+Řeč se rozpoznává v počítači a nikam se neposílá. Používej jen údaje ze hry.
+Postup hodiny: docs/SKOLNI_AI_UCITEL.md, provoz serveru: docs/SKOLNI_AI_SPRAVCE.md.
+
+UPOZORNĚNÍ SMARTSCREEN „WINDOWS PROTECTED YOUR PC / UNKNOWN PUBLISHER“
+EXE je bez podpisu Authenticode. SmartScreen posuzuje reputaci této kopie.
+Ověř SHA-256 ZIPu proti SHA256SUMS.txt a při upozornění se obrať na školní IT.
+Při konkrétní detekci Defenderu zaznamenej její název a SHA-256 souboru
+a předej je správci.
+https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation

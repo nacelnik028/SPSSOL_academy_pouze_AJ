@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "generator": "tools/build_service_audio.py",
+  "seed": 42051,
+  "origin": "Original procedural synthesis for IT Support Simulator",
+  "license": "CC0-1.0",
+  "sample_rate": 16000,
+  "clips": [
+    {
+      "id": "step",
+      "path": "res://assets/audio/service/step.wav",
+      "duration": 0.16,
+      "frames": 2560,
+      "sha256": "2935704071be7904273b7e8344a7872860424921b7594a0709665db1fd02c356"
+    },
+    {
+      "id": "ok",
+      "path": "res://assets/audio/service/ok.wav",
+      "duration": 0.22,
+      "frames": 3520,
+      "sha256": "96554b102d46a582151b765bc1041c5abcb21b7806f027eb85c5b5beb2d8a187",
+      "feedback": true,
+      "seed": 42101
+    },
+    {
+      "id": "retry",
+      "path": "res://assets/audio/service/retry.wav",
+      "duration": 0.2,
+      "frames": 3200,
+      "sha256": "e675f5411b1d3ee9bafda29c1325ca07a200771c436443a724dab8ebc474dbe2",
+      "feedback": true,
+      "seed": 42102
+    },
+    {
+      "id": "submitted",
+      "path": "res://assets/audio/service/submitted.wav",
+      "duration": 0.1,
+      "frames": 1600,
+      "sha256": "8cb94bebe1e7b0506781ce207a0be65091dd500207d4e71f5f7d45f4e14cf07f",
+      "feedback": true,
+      "seed": 42103
+    },
+    {
+      "id": "task_done",
+      "path": "res://assets/audio/service/task_done.wav",
+      "duration": 0.5,
+      "frames": 8000,
+      "sha256": "6c4bc406f7096ea455a830295d908fe47f61d5b9c8c14b70cdc618ebdb5121e1",
+      "feedback": true,
+      "seed": 42105
+    },
+    {
+      "id": "finished",
+      "path": "res://assets/audio/service/finished.wav",
+      "duration": 1.25,
+      "frames": 20000,
+      "sha256": "2a09201b1155052116de6eb01d070b2db0d98268e76a056963722d49071427ff",
+      "feedback": true,
+      "seed": 42106
+    },
+    {
+      "id": "vr_hover",
+      "path": "res://assets/audio/service/vr_hover.wav",
+      "duration": 0.02,
+      "frames": 320,
+      "sha256": "2d4670e548fa9372875f18fcaa7b7b3f15eb60a2591e1055e4d16770a21f6c1d",
+      "feedback": true,
+      "seed": 42601
+    },
+    {
+      "id": "vr_key",
+      "path": "res://assets/audio/service/vr_key.wav",
+      "duration": 0.05,
+      "frames": 800,
+      "sha256": "207d82f6302753f8b27e511f02f0120fc754c5de0e7ab9842cef56eecbc23b98",
+      "feedback": true,
+      "seed": 42602
+    },
+    {
+      "id": "step_hard",
+      "path": "res://assets/audio/service/step_hard.wav",
+      "duration": 0.148,
+      "frames": 2368,
+      "sha256": "e0bc163d9bff42e7f4b54ce914b680528e3d892be895b462c903c55c8c6092be",
+      "footstep": true,
+      "seed": 42201
+    },
+    {
+      "id": "step_vinyl",
+      "path": "res://assets/audio/service/step_vinyl.wav",
+      "duration": 0.147,
+      "frames": 2352,
+      "sha256": "07296985962f9b255ca83c64cbf5219f767621d8d33dece20f59e4007234e516",
+      "footstep": true,
+      "seed": 42202
+    },
+    {
+      "id": "step_carpet",
+      "path": "res://assets/audio/service/step_carpet.wav",
+      "duration": 0.126,
+      "frames": 2016,
+      "sha256": "4466f8f19b9c9b21763f6ac77f2b206b80b7009fd81ae69f1c804475e77f7ab2",
+      "footstep": true,
+      "seed": 42204
+    },
+    {
+      "id": "step_wood",
+      "path": "res://assets/audio/service/step_wood.wav",
+      "duration": 0.16,
+      "frames": 2560,
+      "sha256": "10858e8576a5a0fbbcf924ff894dbb6affd97a8a1b4921e6879568892a03b410",
+      "footstep": true,
+      "seed": 42205
+    },
+    {
+      "id": "station_bell",
+      "path": "res://assets/audio/service/station_bell.wav",
+      "duration": 0.67,
+      "frames": 10720,
+      "sha256": "b7dd1b4b3dee185682be471c907a36382771955d4ab05b81a16d746aecb45f99",
+      "station_sound": true,
+      "seed": 42801
+    },
+    {
+      "id": "station_tray",
+      "path": "res://assets/audio/service/station_tray.wav",
+      "duration": 0.52,
+      "frames": 8320,
+      "sha256": "27fc51b695506125f723ff9cfbac0f01d4f2eaf96f06cec36403a0f0bc2056d7",
+      "station_sound": true,
+      "seed": 42802
+    },
+    {
+      "id": "station_crockery",
+      "path": "res://assets/audio/service/station_crockery.wav",
+      "duration": 0.47,
+      "frames": 7520,
+      "sha256": "3f97f92f6aaf17aade46b701e6b2e7728351aac599feb434d513386e9aedfa8d",
+      "station_sound": true,
+      "seed": 42803
+    }
+  ]
+}

@@ -1,0 +1,324 @@
+# Rozhovor učebny 04 / Konverzace v angličtině. Jak upravovat: ../JAK-UPRAVOVAT.txt
+# Řádky začínající # hra přeskočí. ID za ROZHOVOR a TAH neměň: drží uložené výsledky a hlas.
+
+ROZHOVOR: CONV-AIRPORT-B1P-03
+úroveň: B1+
+postava: daniel
+místo: airport_security | Příprava u bezpečnostní kontroly
+název: Bezpečnostní kontrola
+zadání: Projdi bezpečnostní kontrolou: přiznej tekutinu, vyřeš ji, vyndej notebook a nahlas věc zapomenutou v přihrádce.
+karta: V příručním zavazadle máš {liquid_cs} (víc než 100 ml) a notebook. Kufr už je odbavený. V přihrádce jsi zapomněl/a {forgotten_cs}: {desc_cs}.
+
+# Cíle pro Volný rozhovor s AI: ID | povinný/nepovinný | česky pro studenta | anglicky pro AI
+cíl AI: liquid | povinný | Nahlas tekutinu z karty ({liquid_cs}). | Disclose the liquid {liquid_word} above 100 ml in hand luggage.
+cíl AI: dispose | povinný | Domluv se, že tekutinu necháš u kontroly. | Offer or agree to leave the liquid at security.
+cíl AI: laptop | povinný | Zeptej se, jestli vyndat notebook. | Ask whether the laptop needs to come out of the bag.
+cíl AI: missing | povinný | Nahlas věc v přihrádce ({forgotten_cs}). | Report that you left your {forgotten_word} in the tray.
+cíl AI: describe | nepovinný | Popiš zapomenutou věc podle karty. | Describe the forgotten item with the matching visible features {desc_key}.
+
+# Údaje karty: první varianta je pro Učím se, Zkouška losuje ze všech. V textech jako {klíč}.
+ÚDAJE KARTY: 1
+liquid = a bottle of water
+liquid_word = water
+liquid_cs = láhev vody
+forgotten = my phone
+forgotten_word = phone
+forgotten_cs = telefon
+desc = a black phone in a blue case
+desc_key = black|blue
+desc_wrong = a white phone
+desc_wrong_key = white
+desc_cs = černý v modrém obalu
+
+ÚDAJE KARTY: 2
+liquid = a large bottle of shampoo
+liquid_word = shampoo
+liquid_cs = velký šampon
+forgotten = my watch
+forgotten_word = watch
+forgotten_cs = hodinky
+desc = a silver watch with a leather strap
+desc_key = silver|leather
+desc_wrong = a gold watch
+desc_wrong_key = gold
+desc_cs = stříbrné s koženým řemínkem
+
+ÚDAJE KARTY: 3
+liquid = a jar of honey
+liquid_word = honey
+liquid_cs = sklenici medu
+forgotten = my belt
+forgotten_word = belt
+forgotten_cs = pásek
+desc = a brown leather belt
+desc_key = brown
+desc_wrong = a black belt
+desc_wrong_key = black
+desc_cs = hnědý kožený
+
+
+TAH: T1
+úroveň: B1+
+replika: Good morning. Before you put your bag on the belt — have you got any liquids in it?
+překlad: Dobré ráno. Než položíte tašku na pás — máte v ní nějaké tekutiny?
+témata: VOC-AIRPORT-SECURITY, FN-GIVING-INFO, GR-A2-QUANTIFIERS, GR-B1-PRESENT-PERFECT
+nápověda: Odpověz pravdivě podle karty. I've just remembered = právě jsem si vzpomněl/a; more than a hundred millilitres = víc než 100 ml.
+
+SPRÁVNĚ: Yes — I've just remembered that I've got {liquid} in there, and I think it's more than a hundred millilitres.
+  proč: Pravdivě přiznáš tekutinu z karty i její množství (předpřítomný čas pro čerstvou událost).
+  reakce: Thank you for telling me.
+
+ŠPATNĚ: No, I haven't got any liquids or anything like that in my bag — only clothes and books.
+  proč: Na kartě tekutinu máš.
+  reakce: Are you sure? The scanner says otherwise.
+
+ŠPATNĚ: Yes, I've got a laptop, but it's switched off.
+  proč: Notebook není tekutina; ptá se na tekutiny.
+  reakce: That's not a liquid, but please take it out later.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Přiznej tekutinu z karty.
+musí obsahovat: yes | got | have
+musí obsahovat: {liquid_word}
+nesmí obsahovat: laptop
+příklad správně: Yes, I have {liquid} in my bag.
+příklad správně: I've got some {liquid_word}, more than 100 ml.
+příklad špatně: No, I haven't got any liquids.
+příklad špatně: I've got a laptop.
+
+
+TAH: T8
+úroveň: B1+
+replika: Is the container itself over a hundred millilitres? We check the size of the container even if it isn't full.
+překlad: Má samotná nádoba přes sto mililitrů? Kontrolujeme její objem, i když není plná.
+témata: GR-A2-QUANTIFIERS, FN-CLARIFY, VOC-NUMBERS-TIMES
+nápověda: Potvrď objem slovy more than a hundred millilitres nebo over 100 ml.
+
+SPRÁVNĚ: Yes, the container holds more than a hundred millilitres.
+  proč: Údaj o objemu odpovídá kartě.
+  reakce: Thanks for confirming. I'll explain the options.
+
+ŠPATNĚ: No, it only holds fifty millilitres and has the size printed on the bottom if you'd like to check.
+  proč: Podle karty jde o nádobu nad sto mililitrů.
+  reakce: Let's check the size on the container.
+
+ŠPATNĚ: I'm sure it's under the limit because the bottle is only half full and looks quite small from here.
+  proč: Rozhoduje celý objem nádoby.
+  reakce: Even half full, the same container size applies.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Potvrď, že se do nádoby vejde víc než sto mililitrů.
+musí obsahovat: over | more than | above
+musí obsahovat: hundred | 100
+nesmí obsahovat: under | less than
+příklad správně: Yes, it's over 100 ml.
+příklad správně: The container is larger than the limit. It holds more than a hundred millilitres.
+příklad špatně: It holds fifty millilitres.
+příklad špatně: No, it's under the limit.
+
+
+TAH: T2
+úroveň: B1+
+replika: I'm afraid you can't take liquids over a hundred millilitres through security. You'll have to leave it here or put it in your checked bag.
+překlad: Bohužel tekutiny nad 100 ml nesmíte vzít přes kontrolu. Musíte ji tu nechat, nebo dát do odbaveného zavazadla.
+témata: GR-B1-MODALS, GR-B1-WILL-GOING-TO, VOC-AIRPORT-SECURITY
+nápověda: Have to = musím (z vnějšího důvodu). Kufr už je odbavený, takže zbývá nechat věc tady: I'll leave it here.
+
+SPRÁVNĚ: I see. My suitcase is already checked in, so I'll leave it here.
+  proč: Rozumné rozhodnutí (I'll leave it) podle karty — kufr je odbavený.
+  reakce: Thank you. I'll take it.
+
+ŠPATNĚ GRAMATICKY: I see. Then I must to put it in my pocket.
+  proč: Gramatická chyba: po must nestojí to (správně I must put); a do kapsy to stejně nejde.
+  reakce: I'm afraid that won't work either.
+
+ŠPATNĚ: That's fine, I'll just keep it and drink it all on the plane later.
+  proč: Tekutinu přes kontrolu vzít nesmíš.
+  reakce: I'm afraid it can't go through at all.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Rozhodni, co s tekutinou uděláš.
+musí obsahovat: leave | throw | bin | give | keep it | checked in
+nesmí obsahovat: pocket | plane
+příklad správně: OK, I'll leave it here then.
+příklad správně: You can keep it, my suitcase is already checked in.
+příklad špatně: I'll drink it on the plane.
+příklad špatně: I'll put it in my pocket.
+
+
+TAH: T3
+úroveň: B1+
+replika: Thank you. Do you have a laptop or a tablet in your bag?
+překlad: Děkuji. Máte v tašce notebook nebo tablet?
+témata: GR-B1-MODALS, VOC-AIRPORT-SECURITY
+nápověda: Should I …? = Mám …? (zdvořilá otázka na postup).
+
+SPRÁVNĚ: Yes, I've got a laptop. Should I take it out of the bag?
+  proč: Odpovíš podle karty a zeptáš se na postup (should).
+  reakce: Yes, please.
+
+ŠPATNĚ: No, I've only got a book and a few magazines.
+  proč: Na kartě notebook máš.
+  reakce: Are you sure? Something looks like a laptop.
+
+ŠPATNĚ: Yes, but I'd rather not show it to anyone — it's got private files on it.
+  proč: Při kontrole musíš notebook ukázat.
+  reakce: I'm afraid it has to be scanned separately.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, že máš notebook, a zeptej se, co s ním.
+musí obsahovat: laptop | computer | notebook
+nesmí obsahovat: book | rather not
+příklad správně: Yes, a laptop. Do I need to take it out?
+příklad správně: I have a laptop, should I put it in a tray?
+příklad špatně: No, only a book.
+příklad špatně: I'd rather not show it.
+
+
+TAH: T4
+úroveň: B1+
+replika: Yes, please put it in a separate tray. Could you also take off your jacket and belt?
+překlad: Ano, dejte ho prosím do zvláštní přihrádky. Mohl/a byste si také sundat bundu a pásek?
+témata: GR-B2-PHRASAL-COLLOCATIONS, GR-B1-MODALS
+nápověda: Frázové sloveso take off = sundat (oblečení). Need to = muset (Do I need to …?).
+
+SPRÁVNĚ: Of course. Do I need to take off my shoes as well?
+  proč: Souhlasíš a zeptáš se na další krok (need to, take off).
+  reakce: No, shoes are fine.
+
+ŠPATNĚ: Of course not. I never take off my jacket, whatever the rules say.
+  proč: Odmítnutí při kontrole nepomůže.
+  reakce: I'm afraid it's required, sir.
+
+ŠPATNĚ: Of course. But can I keep my jacket on? I'm really cold this morning.
+  proč: Bundu máš podle pokynu sundat.
+  reakce: I'm afraid it has to go in the tray.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Souhlas a zeptej se, jestli máš sundat i boty.
+musí obsahovat: course | sure | yes | okay | ok | fine
+nesmí obsahovat: never | keep my jacket
+příklad správně: Sure. Should I take off my shoes too?
+příklad správně: Yes, of course. Do my shoes need to come off as well?
+příklad špatně: I never take off my jacket.
+příklad špatně: Can I keep my jacket on?
+
+
+TAH: T5
+úroveň: B1+
+replika: Thank you. You can collect your things at the end of the belt.
+překlad: Děkuji. Věci si vyzvedněte na konci pásu.
+témata: GR-B1-PRESENT-PERFECT, VOC-AIRPORT-SECURITY
+nápověda: Čerstvá událost s následkem teď: I've left … (nechal/a jsem tam …) — předpřítomný čas.
+přejít na místo: airport_security_pickup
+
+SPRÁVNĚ: Great, thanks. Excuse me — I think I've left {forgotten} in one of the trays.
+  proč: Předpřítomný čas (I've left) pro čerstvý problém podle karty.
+  reakce: No problem, let's have a look.
+
+ŠPATNĚ: Great, thanks. I think I left {forgotten} on the plane yesterday, somewhere under my seat.
+  proč: Věc jsi nechal/a v přihrádce u kontroly, ne v letadle.
+  reakce: I'm afraid you'd need to call the airline about that.
+
+ŠPATNĚ: Great, thanks. Where can I buy a new {forgotten_word} around here?
+  proč: Nehledáš novou věc, tu svou máš v přihrádce.
+  reakce: There are shops upstairs. Have you lost yours?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, že jsi v přihrádce nechal/a věc z karty.
+musí obsahovat: {forgotten_word}
+musí obsahovat: left | forgot | forgotten | lost
+nesmí obsahovat: plane | buy
+příklad správně: I think I've left my {forgotten_word} in a tray.
+příklad správně: Sorry, I forgot my {forgotten_word} in the tray.
+příklad špatně: I left my {forgotten_word} on the plane.
+příklad špatně: Where can I buy a new {forgotten_word}?
+
+
+TAH: T9
+úroveň: B2+
+replika: There were several trays on the belt. Can you narrow down where you last saw it so I can ask the right colleague to look?
+překlad: Na pásu bylo několik přihrádek. Můžete upřesnit, kde jste věc naposledy viděl/a, abych požádal o pomoc správného kolegu?
+témata: GR-B2-MODALS-DEDUCTION, FN-CLARIFY, VOC-AIRPORT-SECURITY
+nápověda: Pomocí must have left… vyvoď, kde věc nejspíš zůstala. V příběhu jde o druhou přihrádku.
+
+SPRÁVNĚ: I must have left it in the second tray, the one I put my loose things in before the scanner.
+  proč: Důvodná domněnka pomocí must have a správná přihrádka.
+  reakce: Right, I'll ask the colleague collecting those trays.
+
+ŠPATNĚ: I must have packed it in my checked suitcase earlier, so there's probably nothing for you to find beside the conveyor belt.
+  proč: Věc zůstala v přihrádce u bezpečnostní kontroly.
+  reakce: You said you left it in one of the trays here.
+
+ŠPATNĚ: It must be somewhere at the first check-in desk. I didn't put anything loose into one of your trays.
+  proč: Podle scénáře jsi věc do přihrádky uložil/a.
+  reakce: The second tray is the most likely place to look.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, že věc nejspíš zůstala ve druhé přihrádce.
+musí obsahovat: second | 2 | number two
+musí obsahovat: tray | bin
+nesmí obsahovat: checked suitcase | first tray | check-in desk
+příklad správně: I think I left it in the second tray by the scanner.
+příklad správně: It must be in tray number two. That's where I put my loose things.
+příklad špatně: It was in the first tray.
+příklad špatně: It's in my checked suitcase.
+
+
+TAH: T6
+úroveň: B1+
+replika: No problem. What does it look like?
+překlad: To nevadí. Jak vypadá?
+témata: GR-B1-RELATIVE-CLAUSES, FN-GIVING-INFO
+nápověda: Vztažná věta doplní podrobnost: …, which I put in the second tray (kterou jsem dal/a…).
+
+SPRÁVNĚ: It's {desc}, which I put in the second tray.
+  proč: Přesný popis z karty a vztažná věta which.
+  reakce: Ah yes, I can see it.
+
+ŠPATNĚ: It's {desc_wrong}, and I'm absolutely sure I put it in the very last tray.
+  proč: Popis nesouhlasí s kartou.
+  reakce: Hmm, I can't see one like that.
+
+ŠPATNĚ: It looks like a normal one, I don't know.
+  proč: Bez popisu ji nenajde.
+  reakce: Could you be a bit more specific?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Popiš svou věc.
+musí obsahovat: {desc_key}
+nesmí obsahovat: {desc_wrong_key} | normal one
+příklad správně: It's {desc}.
+příklad správně: {desc}, I put it in the second tray.
+příklad špatně: It's {desc_wrong}.
+příklad špatně: A normal one.
+
+
+TAH: T7
+úroveň: B2+
+replika: Here it is. You should check the trays before you leave next time.
+překlad: Tady je. Příště byste měl/a přihrádky zkontrolovat, než odejdete.
+témata: FN-THANKS, GR-B1-TOO-ENOUGH, GR-B1-MODALS
+nápověda: Should have + příčestí = měl/a jsem…: I should have double-checked. Přiznej chybu a poděkuj; vymlouvat se (too small) nepůsobí dobře.
+cedule: Item recovered
+
+SPRÁVNĚ: You're right — I should have double-checked. Thank you so much for finding it.
+  proč: Přiznáš chybu (should have double-checked) a poděkuješ.
+  reakce: You're welcome. Have a good flight.
+
+ŠPATNĚ: It's not my fault — your trays are far too small for all my things, and the queue was so long.
+  proč: Vymlouvání; věc jsi zapomněl/a ty.
+  reakce: I'm sure they're big enough.
+
+ŠPATNĚ: Next time I'll simply bring two of everything.
+  proč: Nesmyslná odpověď místo poděkování.
+  reakce: Er… have a good flight.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Poděkuj a přiznej chybu.
+musí obsahovat: thank | thanks | grateful | appreciate
+nesmí obsahovat: fault | too small
+příklad správně: Thanks a lot for finding it.
+příklad správně: You're right, I should have checked. Thank you.
+příklad špatně: It's not my fault.
+příklad špatně: Your trays are too small.

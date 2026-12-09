@@ -1,0 +1,32 @@
+cmake_minimum_required(VERSION 3.22)
+project(academy_speech LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+set(CMAKE_CXX_VISIBILITY_PRESET hidden)
+set(CMAKE_VISIBILITY_INLINES_HIDDEN ON)
+
+set(GODOTCPP_TARGET template_release CACHE STRING "")
+set(GODOTCPP_BUILD_PROFILE "${CMAKE_CURRENT_SOURCE_DIR}/class_profile.json" CACHE FILEPATH "")
+add_subdirectory("${GODOT_CPP}" godot-cpp EXCLUDE_FROM_ALL)
+# The 4.5 binding uses free/realloc without including their header on all toolchains.
+target_compile_options(godot-cpp PRIVATE -include cstdlib)
+
+set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+set(GGML_NATIVE OFF CACHE BOOL "" FORCE)
+set(GGML_OPENMP OFF CACHE BOOL "" FORCE)
+set(WHISPER_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(WHISPER_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(WHISPER_BUILD_SERVER OFF CACHE BOOL "" FORCE)
+set(WHISPER_CURL OFF CACHE BOOL "" FORCE)
+add_subdirectory("${WHISPER_CPP}" whisper EXCLUDE_FROM_ALL)
+
+add_library(academy_speech SHARED academy_speech.cpp)
+target_include_directories(academy_speech PRIVATE "${SHERPA_HEADERS}")
+target_link_libraries(academy_speech PRIVATE godot-cpp whisper "${SHERPA_C_API}")
+if(ANDROID)
+    target_link_libraries(academy_speech PRIVATE "${ORT_LIBRARY}")
+elseif(WIN32)
+    target_link_options(academy_speech PRIVATE -static-libgcc -static-libstdc++)
+    set_target_properties(academy_speech PROPERTIES PREFIX "")
+endif()

@@ -1,0 +1,322 @@
+# Rozhovor učebny 04 / Konverzace v angličtině. Jak upravovat: ../JAK-UPRAVOVAT.txt
+# Řádky začínající # hra přeskočí. ID za ROZHOVOR a TAH neměň: drží uložené výsledky a hlas.
+
+ROZHOVOR: CONV-HOTEL-B1P-01
+úroveň: B1+
+postava: emma
+místo: hotel_reception | Noční recepce
+název: Pozdní příjezd s firemní rezervací
+zadání: Ubytuj se na rezervaci od firmy, potvrď počet nocí, vyjednej tišší pokoj, domluv snídani před schůzkou a zjisti, jak se připojit k Wi-Fi.
+karta: Jsi {name}. Přijíždíš pozdě večer; pokoj ti zarezervovala firma na jméno {surname}, {nights_cs} noci, {room_cs}. Špatně spíš, takže chceš pokoj dál od výtahu. Ráno máš schůzku v {meeting_cs} a chceš před ní snídat. Večer potřebuješ pracovat na Wi-Fi.
+
+# Cíle pro Volný rozhovor s AI: ID | povinný/nepovinný | česky pro studenta | anglicky pro AI
+cíl AI: booking | povinný | Uveď firemní rezervaci a příjmení {surname}. | Give the company reservation and the surname {surname}.
+cíl AI: nights | povinný | Potvrď počet nocí ({nights_cs}). | Confirm the stay for {nights} nights.
+cíl AI: quiet | povinný | Požádej o tišší pokoj dál od výtahu. | Ask for a quieter room away from the lift.
+cíl AI: breakfast | povinný | Domluv snídani před schůzkou v {meeting_cs}. | Arrange breakfast before the meeting, stating that it is at {meeting}.
+cíl AI: wifi | nepovinný | Zeptej se na připojení k Wi-Fi. | Ask how to connect to the hotel Wi-Fi or get the password.
+
+# Údaje karty: první varianta je pro Učím se, Zkouška losuje ze všech. V textech jako {klíč}.
+ÚDAJE KARTY: 1
+name = Petr Novák
+surname = Novák
+nights = two
+nights_cs = 2
+nights_wrong = three
+room = double
+room_cs = dvoulůžkový pokoj (double)
+meeting = half past eight
+meeting_cs = 8:30
+
+ÚDAJE KARTY: 2
+name = Jana Dvořáková
+surname = Dvořáková
+nights = three
+nights_cs = 3
+nights_wrong = two
+room = single
+room_cs = jednolůžkový pokoj (single)
+meeting = nine o'clock
+meeting_cs = 9:00
+
+ÚDAJE KARTY: 3
+name = Tomáš Svoboda
+surname = Svoboda
+nights = four
+nights_cs = 4
+nights_wrong = five
+room = twin
+room_cs = pokoj se dvěma postelemi (twin)
+meeting = quarter past eight
+meeting_cs = 8:15
+
+
+TAH: T1
+úroveň: B1+
+replika: Good evening, and welcome to the Academy Hotel. I'm afraid you've just missed the restaurant — it closed at ten. How can I help you?
+překlad: Dobrý večer a vítejte v hotelu Academy. Bohužel jste o chvilku propásl/a restauraci — zavřela v deset. Jak vám mohu pomoci?
+témata: FN-GREETING, FN-GIVING-INFO, VOC-HOTEL-CHECKIN, GR-B1-PRESENT-PERFECT, GR-B1-MODALS
+nápověda: Předpřítomný čas pro výsledek teď: My company has booked a room (rezervace je hotová). Should be = mělo by být.
+
+SPRÁVNĚ: Good evening. My company has booked a room for me — it should be under the name {surname}.
+  proč: Předpřítomný čas (has booked) pro hotovou rezervaci a should be pro očekávání; jméno odpovídá kartě.
+  reakce: Let me have a look… Yes, here it is.
+
+ŠPATNĚ: Good evening. In that case, could I book a table in the restaurant for later tonight?
+  proč: Restaurace už je zavřená a ty ses přišel/přišla ubytovat.
+  reakce: I'm afraid it won't open again until breakfast. Are you checking in?
+
+ŠPATNĚ: Good evening. I've booked a room for next week under the name {surname}, but I've come early.
+  proč: Přijíždíš na dnešní rezervaci, ne na příští týden.
+  reakce: Next week? I can see a booking for tonight under {surname}.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, že ti pokoj zarezervovala firma a na jaké jméno.
+musí obsahovat: book | booked | booking | reservation | reserved
+musí obsahovat: {surname}
+nesmí obsahovat: table | next week
+příklad správně: My company booked a room for me under the name {surname}.
+příklad správně: There should be a reservation for {surname}, made by my company.
+příklad špatně: Could I book a table in the restaurant?
+příklad špatně: I booked a room for next week.
+
+
+TAH: T2
+úroveň: B1+
+replika: Let me see… Yes, here it is — a {room} room. Could you just confirm how long you'll be staying with us?
+překlad: Podívám se… Ano, tady je — {room_cs}. Můžete mi jen potvrdit, jak dlouho u nás zůstanete?
+témata: GR-A2-PRESENT-CONTINUOUS, VOC-NUMBERS-TIMES, FN-CLARIFY
+nápověda: Domluvený plán = přítomný průběhový čas: I'm staying for … nights. Počet nocí najdeš na kartě.
+
+SPRÁVNĚ: Certainly — I'm staying for {nights} nights, as it says on the booking.
+  proč: Present continuous pro domluvený plán a potvrzení podle rezervace; počet nocí odpovídá kartě.
+  reakce: Perfect, {nights} nights. That matches what we have.
+
+ŠPATNĚ: I'm staying for {nights_wrong} nights, although I might have to leave a little earlier.
+  proč: Počet nocí nesouhlasí s kartou cestovatele.
+  reakce: Hmm, the booking says {nights} nights. Shall we keep it like that?
+
+ŠPATNĚ: I stayed here for a week last summer and enjoyed it very much.
+  proč: Mluvíš o loňském pobytu; recepční se ptá, jak dlouho zůstaneš teď.
+  reakce: How nice to have you back! And how long are you staying this time?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, kolik nocí zůstaneš.
+musí obsahovat: {nights}
+musí obsahovat: night | nights
+příklad správně: I'm staying {nights} nights, as booked.
+příklad správně: {nights} nights, the same as on the booking.
+příklad špatně: I'm staying {nights_wrong} nights.
+příklad špatně: I'm not staying {nights} nights.
+
+
+TAH: T3
+úroveň: B1+
+replika: Thank you. Your room is on the third floor, right next to the lift. Is that all right for you?
+překlad: Děkuji. Váš pokoj je ve třetím patře hned vedle výtahu. Vyhovuje vám to?
+témata: GR-B1-POLITE-REQUESTS, GR-A2-COMPARATIVES, VOC-HOTEL-ROOM
+nápověda: Zdvořilá žádost: Would it be possible to …? Stupňování: quiet → quieter, far → further.
+cedule: Room on floor 3
+
+SPRÁVNĚ: Actually, would it be possible to have a quieter room, further away from the lift? I'm a very light sleeper.
+  proč: Zdvořilá žádost (Would it be possible…?) se stupňováním quieter / further a důvodem podle karty.
+  reakce: Let me see what I can do.
+
+ŠPATNĚ GRAMATICKY: Actually, would it be possible to have a more quieter room, further away from the lift? I'm a very light sleeper.
+  proč: Gramatická chyba: quiet → quieter, ne more quieter (dvojí stupňování).
+  reakce: A quieter room? Let me check.
+
+ŠPATNĚ: Actually, I'd love a room with a balcony and a view of the sea, if you have one.
+  proč: Výhled na moře na kartě není; chceš hlavně tichý pokoj dál od výtahu.
+  reakce: I'm afraid we're in the city centre — no sea views, sorry. Is the room by the lift a problem?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zdvořile požádej o tišší pokoj dál od výtahu.
+musí obsahovat: quiet | quieter | away | further | farther | noise | noisy | sleep | sleeper
+nesmí obsahovat: sea | balcony
+zdvořile: ano
+příklad správně: Could I have a quieter room, away from the lift, please?
+příklad správně: Would it be possible to move further from the lift? I sleep badly when it's noisy.
+příklad špatně: I'd like a room with a sea view.
+příklad špatně: The room next to the lift is perfect.
+
+
+TAH: T9
+úroveň: B2+
+replika: I can check the rooms at the far end. You may lose a little space if I move you, so what matters most to you tonight?
+překlad: Mohu se podívat na pokoje na konci chodby. Při přesunu můžete přijít o trochu prostoru. Na čem vám dnes večer záleží nejvíc?
+témata: GR-B2P-CLEFT, FN-NEGOTIATION, VOC-HOTEL-ROOM
+nápověda: Prioritu zdůrazníš pomocí What matters most is… Na kartě cestovatele rozhoduje klid.
+
+SPRÁVNĚ: What matters most is getting some sleep. I'd be happy with a smaller, quieter room.
+  proč: Vytýkací věta zdůrazní klidný spánek jako prioritu.
+  reakce: I think I've got something suitable.
+
+ŠPATNĚ: I'd like the largest room available, even if it's right beside the lift on the busiest floor.
+  proč: Na kartě je prioritou klid a vzdálenost od výtahu.
+  reakce: The rooms by the lift are quite noisy.
+
+ŠPATNĚ: Please keep me by the lift so that I can get downstairs more quickly in the morning.
+  proč: Ponechal/a by sis pokoj, kvůli kterému hrozí špatný spánek.
+  reakce: The rooms further away would be quieter.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, že dáš přednost klidnému pokoji i za cenu menšího prostoru.
+musí obsahovat: quiet | quieter | peace | quietness | sleep
+musí obsahovat: smaller | size | less space | little space
+nesmí obsahovat: keep me by | largest room
+příklad správně: What I need is a quiet room, even if it's smaller.
+příklad správně: A smaller room is fine as long as I can get some sleep.
+příklad špatně: Keep me by the lift, please.
+příklad špatně: I want the largest room, even if it's noisy.
+
+
+TAH: T4
+úroveň: B2+
+replika: Of course — room 512 at the end of the corridor is much quieter. Breakfast is served from seven. Will you be joining us?
+překlad: Samozřejmě — pokoj 512 na konci chodby je mnohem tišší. Snídaně se podává od sedmi. Přijdete?
+témata: GR-B1-FIRST-CONDITIONAL, FN-AGREE-DECLINE, VOC-NUMBERS-TIMES
+nápověda: První kondicionál: If + přítomný čas, will … (If breakfast starts at seven, I'll have enough time). Po if není will.
+
+SPRÁVNĚ: Yes, please. If breakfast starts at seven, I'll have plenty of time before my meeting at {meeting}.
+  proč: První kondicionál (If + přítomný čas, I'll…) a schůzka v čase z karty.
+  reakce: Wonderful. I'll make a note of it.
+
+ŠPATNĚ: No, thank you. I never have time for breakfast when I'm travelling for work.
+  proč: Na kartě před schůzkou snídat chceš.
+  reakce: All right. You can always change your mind in the morning.
+
+ŠPATNĚ: Yes, please. Could someone bring it up to my room at six, before the kitchen opens?
+  proč: Kuchyně otevírá v sedm a na kartě chceš snídat v restauraci před schůzkou.
+  reakce: I'm afraid room service doesn't start until seven either.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, že budeš snídat, a zmiň schůzku.
+musí obsahovat: yes | breakfast | join | please
+musí obsahovat: {meeting} | meeting
+nesmí obsahovat: six | room service | my room
+příklad správně: Yes, I'll have breakfast at seven, before my meeting at {meeting}.
+příklad správně: Yes please, my meeting is at {meeting}, so seven is perfect.
+příklad špatně: No breakfast, thanks.
+příklad špatně: Breakfast in my room at six, please.
+
+
+TAH: T8
+úroveň: B1+
+replika: A quick update for tomorrow: breakfast will start at quarter past seven. Does that still leave you enough time before your meeting?
+překlad: Změna na zítřek: snídaně začne v 7:15. Zbude vám ještě dost času před schůzkou?
+témata: GR-B1-WILL-GOING-TO, FN-CLARIFY, VOC-NUMBERS-TIMES
+nápověda: Potvrď posunutý čas. V angličtině 7:15 vyjádříš jako seven fifteen nebo quarter past seven.
+cedule: Room 512 · 5th floor\nBreakfast · 07:00
+
+SPRÁVNĚ: Yes, seven fifteen still gives me time to eat before my meeting.
+  proč: Potvrdíš nový čas a že schůzku stihneš.
+  reakce: Excellent, I'll leave you on the breakfast list.
+
+ŠPATNĚ: Yes, I'll be there at seven sharp, as you originally suggested a moment ago.
+  proč: V sedm se zítra ještě nepodává.
+  reakce: Tomorrow is a quarter of an hour later.
+
+ŠPATNĚ: I won't make breakfast if it doesn't open until quarter past nine.
+  proč: Recepční řekla 7:15, tedy před tvou schůzkou.
+  reakce: I said quarter past seven, so you'll be fine.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Potvrď, že v 7:15 stihneš snídani před schůzkou.
+musí obsahovat: seven fifteen | quarter past seven | 7:15
+musí obsahovat: before | time | works | fine | early
+nesmí obsahovat: seven sharp | nine | won't
+příklad správně: Quarter past seven works for me. I'll eat before the meeting.
+příklad správně: Yes, 7:15 still leaves enough time before my meeting.
+příklad špatně: Breakfast at nine would be too late.
+příklad špatně: I'll eat at seven sharp before the meeting.
+
+
+TAH: T5
+úroveň: B1+
+replika: Perfect. Here's your key card for room 512. Is there anything else you need tonight?
+překlad: Výborně. Tady je karta od pokoje 512. Potřebujete dnes večer ještě něco?
+témata: GR-B1-INDIRECT-QUESTIONS, GR-A2-CAN-COULD, VOC-HOTEL-ROOM
+nápověda: Nepřímá otázka: Could you tell me how I connect …? — uvnitř je slovosled oznamovací věty (how I connect, ne how do I connect).
+cedule: Room 512 · 5th floor\nBreakfast · 07:15
+
+SPRÁVNĚ: Yes — could you tell me how I connect to the Wi-Fi? I need to finish some work tonight.
+  proč: Nepřímá otázka se správným slovosledem (how I connect) a důvod z karty.
+  reakce: Of course.
+
+ŠPATNĚ: Yes — could you tell me what time the restaurant opens again this evening? I'm absolutely starving.
+  proč: Restaurace už dnes neotevře a na kartě potřebuješ Wi-Fi na práci.
+  reakce: I'm afraid it's closed until breakfast. Anything else?
+
+ŠPATNĚ: Yes — could you wake me up at five tomorrow, just to be on the safe side?
+  proč: Buzení v pět na kartě nemáš; potřebuješ Wi-Fi na práci.
+  reakce: At five? Of course, if you're sure… but is that what you meant?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zeptej se, jak se připojit k Wi-Fi.
+musí obsahovat: wifi | internet | network
+musí obsahovat: connect | password | code | log in | access
+nesmí obsahovat: restaurant | five
+zdvořile: ano
+příklad správně: Could you tell me how to connect to the Wi-Fi, please?
+příklad správně: Do you know what the Wi-Fi password is? I need to work tonight.
+příklad špatně: What time does the restaurant open?
+příklad špatně: Wake me up at five.
+
+
+TAH: T6
+úroveň: B1+
+replika: The network is called "Academy Guest", and the password is printed on your key card holder. It's free for all guests.
+překlad: Síť se jmenuje „Academy Guest“ a heslo je vytištěné na obalu karty od pokoje. Pro všechny hosty je zdarma.
+témata: FN-CLARIFY, VOC-HOTEL-ROOM
+nápověda: Ověření porozumění: zopakuj podstatné údaje (So it's …, right?).
+
+SPRÁVNĚ: So the password is on the key card holder, and it's free. That's great, thanks.
+  proč: Zopakuješ, kde je heslo a že je připojení zdarma — ověříš, že rozumíš.
+  reakce: That's right.
+
+ŠPATNĚ: So I'll have to pay extra if I use the Wi-Fi for work?
+  proč: Recepční řekla, že je zdarma pro všechny hosty.
+  reakce: No, it's free for all guests.
+
+ŠPATNĚ: So the password is written on the back of my passport?
+  proč: Heslo je na obalu karty od pokoje, ne v pasu.
+  reakce: Not your passport — the key card holder!
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zopakuj, kde je heslo.
+musí obsahovat: card | holder | key
+nesmí obsahovat: pay | passport
+příklad správně: So the password is on the key card holder, right?
+příklad správně: Great, it's printed on my key card holder.
+příklad špatně: So I have to pay for it.
+příklad špatně: It's in my passport.
+
+
+TAH: T7
+úroveň: B1+
+replika: That's right. Breakfast is in the restaurant on the ground floor. Sleep well!
+překlad: Přesně tak. Snídaně je v restauraci v přízemí. Dobře se vyspěte!
+témata: FN-THANKS, FN-GREETING, GR-A2-PREPOSITIONS
+nápověda: Na konci poděkuj a rozluč se pozdravem na večer: Thank you for your help. Good night!
+
+SPRÁVNĚ: Thank you very much for all your help. Good night!
+  proč: Poděkuješ a rozloučíš se pozdravem na večer.
+  reakce: Good night!
+
+ŠPATNĚ: You're welcome. Sleep well too, and don't work too hard!
+  proč: You're welcome odpovídá ten, komu se děkuje; tady děkuješ ty.
+  reakce: Ha ha, thank you! Good night.
+
+ŠPATNĚ: Good morning! See you at lunch on the second floor.
+  proč: Je večer, loučí se Good night; snídaně je v přízemí.
+  reakce: Good night, I think you mean!
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Poděkuj a rozluč se.
+musí obsahovat: thank | thanks | night | grateful
+nesmí obsahovat: morning | lunch
+příklad správně: Thanks a lot for your help, good night.
+příklad správně: Thank you, have a good night.
+příklad špatně: You're welcome.
+příklad špatně: Good morning!

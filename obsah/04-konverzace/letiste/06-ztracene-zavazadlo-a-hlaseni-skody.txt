@@ -1,0 +1,354 @@
+# Rozhovor učebny 04 / Konverzace v angličtině. Jak upravovat: ../JAK-UPRAVOVAT.txt
+# Řádky začínající # hra přeskočí. ID za ROZHOVOR a TAH neměň: drží uložené výsledky a hlas.
+
+ROZHOVOR: CONV-AIRPORT-B2P-03
+úroveň: B2+
+postava: noah
+místo: airport_baggage | Výdej zavazadel a reklamace
+název: Ztracené zavazadlo a hlášení škody
+zadání: Nahlas ztracené zavazadlo, popiš ho, domluv doručení do hotelu, nahlas poškozené zavazadlo a diplomaticky vyjednej opravu.
+karta: Přiletěl/a jsi letem AA {flight} z města {city_cs}. Tvoje zavazadlo ({bag_cs}) nedorazilo. Druhé zavazadlo je poškozené: {damage_cs} (lituješ, že sis nevzal/a pevnější kufr). Bydlíš v hotelu Academy na River Street a zavazadlo potřebuješ doručit tam.
+
+# Cíle pro Volný rozhovor s AI: ID | povinný/nepovinný | česky pro studenta | anglicky pro AI
+cíl AI: missing | povinný | Nahlas ztrátu zavazadla z letu AA {flight}. | Report that luggage did not arrive and give flight AA {flight}.
+cíl AI: describe | povinný | Popiš zavazadlo podle karty ({bag_cs}). | Describe the missing bag with the matching identifying feature {bag_key}.
+cíl AI: delivery | povinný | Domluv doručení do hotelu Academy na River Street. | Ask for or agree to delivery at the fictional Academy Hotel on River Street.
+cíl AI: damage | povinný | Nahlas poškození druhého zavazadla ({damage_cs}). | Report damage to the other bag involving {damage_key}.
+cíl AI: follow_up | nepovinný | Zeptej se na dobu vyřízení. | Ask how long the claim will take to process or when the luggage will arrive.
+
+# Údaje karty: první varianta je pro Učím se, Zkouška losuje ze všech. V textech jako {klíč}.
+ÚDAJE KARTY: 1
+flight = 214
+city = Edinburgh
+city_cs = Edinburgh
+bag = a large red suitcase with a black handle
+bag_key = red
+bag_wrong = a small green bag
+bag_wrong_key = green
+bag_cs = velký červený kufr s černým držadlem
+damage = the handle has been broken off
+damage_key = handle
+damage_cs = ulomené držadlo
+
+ÚDAJE KARTY: 2
+flight = 302
+city = Dublin
+city_cs = Dublin
+bag = a dark blue rucksack
+bag_key = blue|rucksack
+bag_wrong = a brown leather bag
+bag_wrong_key = brown
+bag_cs = tmavě modrý batoh
+damage = one of the wheels is missing
+damage_key = wheel|wheels
+damage_cs = chybí kolečko
+
+ÚDAJE KARTY: 3
+flight = 118
+city = Lisbon
+city_cs = Lisabon
+bag = a grey hard-shell suitcase
+bag_key = grey|gray
+bag_wrong = a black sports bag
+bag_wrong_key = black
+bag_cs = šedý skořepinový kufr
+damage = the zip is torn
+damage_key = zip|zipper
+damage_cs = roztržený zip
+
+
+TAH: T1
+úroveň: B2+
+replika: Good afternoon. Baggage services. What seems to be the problem?
+překlad: Dobré odpoledne. Služby pro zavazadla. O jaký problém jde?
+témata: GR-B1-PRESENT-PERFECT, GR-B2-DIPLOMATIC, VOC-AIRPORT-BAGGAGE
+nápověda: I'm afraid my suitcase hasn't arrived (předpřítomný čas: stále nedorazil).
+
+SPRÁVNĚ: Good afternoon. I'm afraid my luggage hasn't arrived — I was on flight AA {flight} from {city}.
+  proč: Zdvořilý začátek, předpřítomný čas a údaje o letu z karty.
+  reakce: I'm sorry to hear that.
+
+ŠPATNĚ: Good afternoon. I'd like to send a parcel to {city}, please.
+  proč: Balík neposíláš, hledáš zavazadlo.
+  reakce: I'm afraid we don't send parcels.
+
+ŠPATNĚ: Good afternoon. My suitcase arrived on time, but I don't like the colour, so I'd like a new one.
+  proč: Nesmysl; zavazadlo nedorazilo.
+  reakce: Er… I can't help you with that.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Nahlas, že zavazadlo nedorazilo.
+musí obsahovat: suitcase | bag | luggage | rucksack | case
+musí obsahovat: lost | missing | not arrive | not arrived | not come | never arrived | not here | turned up
+nesmí obsahovat: parcel | colour
+příklad správně: My bag hasn't arrived, I was on flight AA {flight}.
+příklad správně: I'm afraid my luggage is missing.
+příklad špatně: I want to send a parcel.
+příklad špatně: My suitcase arrived fine.
+
+
+TAH: T2
+úroveň: B2+
+replika: I'm sorry to hear that; let's see if we can track it down. Can you describe it for me, including any labels?
+překlad: To mě mrzí, zkusíme ho dohledat. Můžete ho popsat, včetně případných visaček?
+témata: GR-B1-RELATIVE-CLAUSES, FN-GIVING-INFO, VOC-AIRPORT-BAGGAGE
+nápověda: Popiš přesně podle karty a připoj vztažnou větu: …, which has my name on a luggage tag.
+
+SPRÁVNĚ: It's {bag}, which has my name on a luggage tag.
+  proč: Přesný popis z karty a vztažná věta which.
+  reakce: Thank you, that helps.
+
+ŠPATNĚ: It's {bag_wrong}, and it's got a few stickers on it.
+  proč: Popis nesouhlasí s kartou.
+  reakce: Are you sure? That doesn't match the tag number.
+
+ŠPATNĚ: It's a normal suitcase, like all the others.
+  proč: Bez popisu se zavazadlo hledá špatně.
+  reakce: Could you be more specific?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Popiš zavazadlo.
+musí obsahovat: {bag_key}
+nesmí obsahovat: {bag_wrong_key} | normal suitcase
+příklad správně: It's {bag}.
+příklad správně: {bag}, with my name on it.
+příklad špatně: It's {bag_wrong}.
+příklad špatně: A normal suitcase.
+
+
+TAH: T9
+úroveň: B1+
+replika: And was this bag checked in, or did you take it into the cabin with you?
+překlad: A tohle zavazadlo jste odbavil/a, nebo jste si ho vzal/a s sebou na palubu?
+témata: GR-A2-PAST-SIMPLE, FN-CLARIFY, VOC-AIRPORT-BAGGAGE
+nápověda: Popiš dokončené odbavení v minulém čase. I checked it in znamená, že šlo do nákladového prostoru.
+
+SPRÁVNĚ: It was checked in. It never came out on the carousel.
+  proč: Jde o odbavené zavazadlo, které nedorazilo k pásu.
+  reakce: Thanks. I'll check the baggage system.
+
+ŠPATNĚ: I took it into the cabin myself and left it in the overhead locker just before getting off the plane.
+  proč: Řešíš zavazadlo, které nedorazilo z přepravy.
+  reakce: In that case we'd be looking at the cabin rather than the baggage system.
+
+ŠPATNĚ: I left it with a friend before the flight, so it probably hasn't been anywhere near the airport today.
+  proč: Karta uvádí ztrátu zavazadla při přepravě.
+  reakce: If you checked it in, it should have a tracking record.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Potvrď, že šlo o odbavené zavazadlo.
+musí obsahovat: checked in | checked it in | checked bag | hold luggage
+nesmí obsahovat: overhead locker | left it with a friend
+příklad správně: I checked it in at the departure airport.
+příklad správně: It was hold luggage. I handed it over when I checked in.
+příklad špatně: I left it in the overhead locker.
+příklad špatně: A friend took it home.
+
+
+TAH: T3
+úroveň: B2+
+replika: Thank you. I've checked the system — it seems your bag was loaded onto a flight to Manchester by mistake.
+překlad: Děkuji. Podíval jsem se do systému — zdá se, že vaše zavazadlo omylem naložili na let do Manchesteru.
+témata: GR-B2-MODALS-DEDUCTION, GR-B2-PASSIVE, VOC-AIRPORT-BAGGAGE
+nápověda: Dedukce + trpný rod: it must have been sent to … (muselo být posláno). Pak se zeptej, kdy dorazí.
+
+SPRÁVNĚ: So it must have been sent to Manchester instead. When will it get here?
+  proč: Dedukce s trpným rodem a praktická otázka na doručení.
+  reakce: Let me check.
+
+ŠPATNĚ: So it can't have left {city} at all, then.
+  proč: Odporuje tomu, co právě řekl.
+  reakce: Actually, it did — it went to Manchester.
+
+ŠPATNĚ: So you lost it on purpose? I'm quite sure somebody here wanted to keep my suitcase.
+  proč: Obviňování bez důvodu.
+  reakce: Certainly not — it was a mistake.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Shrň, co se stalo, a zeptej se, kdy zavazadlo dorazí.
+musí obsahovat: manchester | it
+musí obsahovat: when | how long | arrive | get here | back | deliver
+nesmí obsahovat: purpose
+příklad správně: So it went to Manchester. When will it arrive?
+příklad správně: It must have gone to Manchester. How long will it take?
+příklad špatně: You lost it on purpose.
+příklad špatně: It never left {city}.
+
+
+TAH: T4
+úroveň: B1+
+replika: It should arrive on the first flight tomorrow morning. Would you like us to deliver it to your hotel?
+překlad: Mělo by dorazit prvním letem zítra ráno. Máme vám ho doručit do hotelu?
+témata: FN-GIVING-INFO, GR-A2-PRESENT-CONTINUOUS, VOC-AIRPORT-BAGGAGE, FN-OFFER
+nápověda: Kde bydlíš: I'm staying at … (přítomný průběhový čas pro dočasný pobyt).
+
+SPRÁVNĚ: Yes, please. I'm staying at the Academy Hotel on River Street.
+  proč: Přijmeš doručení a řekneš adresu z karty.
+  reakce: Perfect.
+
+ŠPATNĚ: No, I'll come back to the airport at midnight to collect it myself.
+  proč: Na kartě chceš doručení do hotelu.
+  reakce: Are you sure? Delivery is free.
+
+ŠPATNĚ: Yes, please deliver it to my flat in Prague.
+  proč: Bydlíš v hotelu, ne v Praze.
+  reakce: I'm afraid we can only deliver locally.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Domluv doručení do hotelu.
+musí obsahovat: hotel | academy | river street
+nesmí obsahovat: prague | collect | midnight
+příklad správně: Yes please, to the Academy Hotel on River Street.
+příklad správně: Could you deliver it to my hotel? It's the Academy Hotel.
+příklad špatně: I'll collect it at midnight.
+příklad špatně: Deliver it to Prague.
+
+
+TAH: T10
+úroveň: B2+
+replika: If the hotel couldn't accept bags while you were out, would you prefer the driver to make another attempt later or bring yours back here for collection?
+překlad: Kdyby hotel nemohl převzít zavazadlo, když budete pryč, má řidič zkusit doručit ho později, nebo ho vrátit sem k vyzvednutí?
+témata: GR-B2-SECOND-CONDITIONAL, GR-B2-DIPLOMATIC, FN-POLITE-REQUEST
+nápověda: Upřednostni doručení do hotelu. Pro hypotetickou prosbu použij If reception couldn't… could the driver…?
+
+SPRÁVNĚ: If reception couldn't accept it straight away, could the driver try the hotel again later, please?
+  proč: Dáváš přednost dalšímu pokusu o doručení do hotelu.
+  reakce: I'll add a note to try the hotel again if necessary.
+
+ŠPATNĚ: In that case, please ask the driver to bring it back to the airport. I can collect it myself at the weekend.
+  proč: Karta říká, že ho potřebuješ doručit do hotelu.
+  reakce: We can try the hotel later so you won't need to come back.
+
+ŠPATNĚ: Please ask the driver to leave the bag on the pavement by the hotel entrance if reception is closed for the day.
+  proč: Potřebuješ předání zavazadla v hotelu, kde ho někdo převezme.
+  reakce: We need to hand it over to someone.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Požádej o další pokus o doručení do hotelu.
+musí obsahovat: hotel | reception
+musí obsahovat: later | again | second attempt | another attempt
+nesmí obsahovat: back to the airport | pavement
+příklad správně: Could the driver try reception again later, please?
+příklad správně: I'd prefer another attempt at the hotel if they couldn't take it at first.
+příklad špatně: Bring the bag back to the airport.
+příklad špatně: Leave it on the pavement outside the hotel.
+
+
+TAH: T5
+úroveň: B2+
+replika: Perfect, I've added that to the report. While we're at it, was anything else damaged during the flight?
+překlad: Výborně, doplnil jsem to do hlášení. Když už jsme u toho, poškodilo se během letu ještě něco?
+témata: GR-B2-PASSIVE, GR-B2P-WISH, VOC-AIRPORT-BAGGAGE, FN-COMPLAINT
+nápověda: Trpný rod pro škodu (my other bag was damaged) a lítost: I wish I'd brought … (Kéž bych si byl/a vzal/a…).
+
+SPRÁVNĚ: Actually, yes — my other bag was damaged: {damage}. I wish I'd brought a sturdier one.
+  proč: Trpný rod, přesný popis škody z karty a wish + předminulý čas pro lítost.
+  reakce: I'm sorry.
+
+ŠPATNĚ: Actually, yes. I damaged my other bag myself when I dropped it.
+  proč: Škodu jsi nezpůsobil/a ty.
+  reakce: Then I'm afraid we can't help with that.
+
+ŠPATNĚ: No, everything else is fine, thank you.
+  proč: Na kartě máš poškozené zavazadlo.
+  reakce: Good to hear.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Nahlas poškození druhého zavazadla.
+musí obsahovat: {damage_key}
+musí obsahovat: damaged | broken | torn | missing | ripped
+nesmí obsahovat: myself | everything else is fine
+příklad správně: Yes, my other suitcase is damaged — {damage}.
+příklad správně: My second bag was damaged and {damage}.
+příklad špatně: I damaged it myself.
+příklad špatně: Everything else is fine.
+
+
+TAH: T6
+úroveň: B2+
+replika: I'm sorry. You'll need to fill in this damage report. If the bag had been packed in a protective cover, it might not have happened, I'm afraid.
+překlad: Je mi líto. Budete muset vyplnit tento protokol o škodě. Kdyby bylo zavazadlo zabalené v ochranném obalu, možná by se to nestalo.
+témata: GR-B2P-MIXED-CONDITIONAL, FN-NEGOTIATION, FN-REGISTER
+nápověda: Diplomatický nesouhlas smíšeným kondicionálem: if it had been handled more carefully (minulost), it wouldn't be in this state now (přítomnost).
+cedule: Report opened\nFlight AA {flight}
+
+SPRÁVNĚ: I see your point, but if it had been handled more carefully, it wouldn't be in this state now.
+  proč: Zdvořilý nesouhlas a smíšený kondicionál: minulá příčina, přítomný následek.
+  reakce: That's fair.
+
+ŠPATNĚ: You're right, it's completely my fault — forget about it.
+  proč: Na kartě chceš škodu nahlásit; vzdát se nemusíš.
+  reakce: Are you sure you don't want to report it?
+
+ŠPATNĚ: That's rubbish, you broke it and you know it!
+  proč: Hrubý tón.
+  reakce: Please, let's keep this calm.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zdvořile nesouhlas a řekni, co by pomohlo.
+musí obsahovat: handled | carefully | careful | treated | thrown | staff | airline
+nesmí obsahovat: rubbish | my fault | forget
+příklad správně: With respect, if it had been handled carefully, it wouldn't be broken.
+příklad správně: I understand, but your staff should have been more careful.
+příklad špatně: It's my fault, forget it.
+příklad špatně: That's rubbish!
+
+
+TAH: T7
+úroveň: B2+
+replika: That's fair. Once you've filled in the form, we'll arrange a repair or a refund.
+překlad: To je fér. Jakmile formulář vyplníte, zařídíme opravu nebo náhradu.
+témata: GR-B2-PHRASAL-COLLOCATIONS, VOC-AIRPORT-BAGGAGE
+nápověda: Frázové sloveso fill in (vyplnit): zájmeno jde doprostřed — fill it in.
+
+SPRÁVNĚ: Great. I'll fill it in right now. How long does it usually take to process?
+  proč: Frázové sloveso se zájmenem uprostřed a praktická otázka.
+  reakce: Usually about two weeks.
+
+ŠPATNĚ GRAMATICKY: Great. I'll fill in it right now. How long does it usually take to process it?
+  proč: Gramatická chyba: u frázového slovesa jde zájmeno doprostřed — fill it in.
+  reakce: Thank you — here's a pen.
+
+ŠPATNĚ: I'd rather not fill anything in, to be honest.
+  proč: Bez protokolu náhradu nedostaneš.
+  reakce: Then I'm afraid we can't process a claim.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, že formulář vyplníš, a zeptej se, jak dlouho to trvá.
+musí obsahovat: fill | complete | form | now
+nesmí obsahovat: rather not
+příklad správně: I'll fill in the form now. How long will it take?
+příklad správně: Sure, I'll complete it now.
+příklad špatně: I'd rather not fill anything in.
+příklad špatně: No form, thanks.
+
+
+TAH: T8
+úroveň: B2+
+replika: Usually about two weeks, although it can take longer in busy periods. Here's your reference number. Please keep it safe.
+překlad: Obvykle asi dva týdny, i když v rušných obdobích to může trvat déle. Tady je vaše referenční číslo. Dobře si ho schovejte.
+témata: GR-B2-PHRASAL-COLLOCATIONS, FN-THANKS
+nápověda: Chase up = urgovat, připomenout se. Poděkuj a potvrď, že číslo schováš.
+cedule: Claim reference\nBAG–{flight}
+ukázat předmět: ticket
+
+SPRÁVNĚ: Thank you — I'll keep the reference handy in case I need to chase it up.
+  proč: Poděkování a frázové sloveso chase up.
+  reakce: Good idea.
+
+ŠPATNĚ: Two weeks? That's absurd. I demand all my money back today, in cash, right here!
+  proč: Útočný tón po vyřízené záležitosti.
+  reakce: I'm afraid that's the procedure.
+
+ŠPATNĚ: Thanks. So my suitcase won't arrive for another two weeks, then?
+  proč: Kufr přijde zítra; dva týdny trvá vyřízení škody.
+  reakce: No, the suitcase comes tomorrow — two weeks is for the repair.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Poděkuj a potvrď, že si číslo schováš.
+musí obsahovat: thank | thanks | reference | number | keep
+nesmí obsahovat: absurd | demand | two weeks
+příklad správně: Thanks, I'll keep the reference number safe.
+příklad správně: Thank you, I'll keep it in case I need to follow up.
+příklad špatně: That's absurd, I demand my money!
+příklad špatně: So my suitcase arrives in two weeks?

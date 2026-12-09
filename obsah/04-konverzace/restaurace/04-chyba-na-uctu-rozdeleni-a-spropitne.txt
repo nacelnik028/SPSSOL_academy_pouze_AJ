@@ -1,0 +1,337 @@
+# Rozhovor učebny 04 / Konverzace v angličtině. Jak upravovat: ../JAK-UPRAVOVAT.txt
+# Řádky začínající # hra přeskočí. ID za ROZHOVOR a TAH neměň: drží uložené výsledky a hlas.
+
+ROZHOVOR: CONV-RESTAURANT-B2P-01
+úroveň: B2+
+postava: james
+místo: restaurant_payment | Stůl s účtem a terminálem
+název: Chyba na účtu, rozdělení a spropitné
+zadání: Požádej o účet, diplomaticky upozorni na položku navíc, rozdělte účet, zjisti, jestli je v něm obsluha, přidej spropitné, zaplať kartou a poděkuj.
+karta: Jste {people_cs} a každý platí za sebe. Jídlo bylo výborné. Na účtu je ale láhev vína, kterou jste neobjednali. Tvůj díl po opravě je {share_cs} liber. Chceš zjistit, jestli je v účtu obsluha (service), a přidat deset procent. Platíš kartou.
+
+# Cíle pro Volný rozhovor s AI: ID | povinný/nepovinný | česky pro studenta | anglicky pro AI
+cíl AI: wine | povinný | Požádej o opravu účtu kvůli neobjednanému vínu. | Politely identify and dispute the bottle of wine on the bill.
+cíl AI: split | povinný | Domluv placení zvlášť pro {people_cs}. | Ask for the check to be split among {people}, each paying their own share.
+cíl AI: service | povinný | Zeptej se, zda je v účtu obsluha. | Ask whether service is included.
+cíl AI: tip | povinný | Nabídni 10 % spropitného a platbu kartou. | State a ten per cent tip and ask to pay by card.
+cíl AI: own_share | nepovinný | Ověř svou částku po opravě ({share_cs} £). | Confirm your corrected portion is {share_n} pounds.
+
+# Údaje karty: první varianta je pro Učím se, Zkouška losuje ze všech. V textech jako {klíč}.
+ÚDAJE KARTY: 1
+people = two
+people_cs = dva
+share_n = twenty
+share_cs = 20
+share_wrong = thirty
+
+ÚDAJE KARTY: 2
+people = three
+people_cs = tři
+share_n = sixteen
+share_cs = 16
+share_wrong = sixty
+
+ÚDAJE KARTY: 3
+people = four
+people_cs = čtyři
+share_n = fifteen
+share_cs = 15
+share_wrong = fifty
+
+
+TAH: T1
+úroveň: B2+
+replika: Was everything all right with your meal this evening? I hope the kitchen looked after you well.
+překlad: Bylo dnes večer jídlo v pořádku? Doufám, že se o vás kuchyně dobře postarala.
+témata: GR-A2-PAST-SIMPLE, FN-POLITE-REQUEST, VOC-REST-PAYING
+nápověda: Minulý čas: It was delicious. Zdvořile požádej o účet: Could we have the bill when you have a moment?
+
+SPRÁVNĚ: It was delicious, thank you. Could we have the bill when you have a moment?
+  proč: Minulý čas (was) a zdvořilá prosba o účet (bill = britská angličtina).
+  reakce: Of course.
+
+ŠPATNĚ: Yes, it was delicious. Could we have the menu again? We'd like to order more.
+  proč: Chcete platit, ne objednávat.
+  reakce: The menu? Would you like something else?
+
+ŠPATNĚ: No, it was awful, and the portions were tiny.
+  proč: Na kartě bylo jídlo výborné.
+  reakce: Oh! I'm very sorry. What was wrong?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Pochval jídlo a požádej o účet.
+musí obsahovat: bill | check | pay
+nesmí obsahovat: menu | awful
+příklad správně: It was lovely, thanks. Can we have the bill?
+příklad správně: Everything was great. Could we pay, please?
+příklad špatně: Could we have the menu again?
+příklad špatně: It was awful.
+
+
+TAH: T2
+úroveň: B2+
+replika: Here you are. Take your time, and do let me know if anything looks unclear.
+překlad: Prosím. Nespěchejte, a kdyby vám něco nebylo jasné, dejte mi vědět.
+témata: GR-B2-DIPLOMATIC, FN-COMPLAINT, VOC-REST-PAYING
+nápověda: Diplomatické upozornění: Sorry, I think there might be a mistake — there's … on here that we didn't order (zdá se, že je tu chyba).
+
+SPRÁVNĚ: Thank you. Sorry, I think there might be a mistake — there's a bottle of wine on here that we didn't order.
+  proč: Diplomatické upozornění (there might be a mistake) a fakt z karty.
+  reakce: Oh, let me have a look.
+
+ŠPATNĚ: This bill is a joke — are you trying to cheat us?
+  proč: Obviňování; jde nejspíš o chybu.
+  reakce: Certainly not. Let me have a look.
+
+ŠPATNĚ: Thank you. Everything looks perfect, including the wine.
+  proč: Víno jste neobjednali.
+  reakce: Lovely. How would you like to pay?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Upozorni na položku, kterou jste neobjednali.
+musí obsahovat: wine | bottle | mistake | wrong | order | ordered
+nesmí obsahovat: joke | cheat | perfect | no mistake | not a mistake | is correct | looks right | looks fine
+zápor nevadí: ano
+příklad správně: I think there's a mistake, we didn't order any wine.
+příklad správně: Sorry, the bottle of wine on the bill isn't ours.
+příklad špatně: Are you trying to cheat us?
+příklad špatně: Everything is perfect, including the wine.
+
+
+TAH: T3
+úroveň: B2+
+replika: I do apologise — that belongs to another table. I've taken it off. Would you like to pay together or separately?
+překlad: Moc se omlouvám — patří k jinému stolu. Odebral jsem ji. Chcete platit dohromady, nebo zvlášť?
+témata: GR-B1-POLITE-REQUESTS, VOC-REST-PAYING
+nápověda: Split the bill = rozdělit účet. Would it be possible to …? = Šlo by …?
+cedule: Bill corrected
+
+SPRÁVNĚ: Thank you. Separately, please — would it be possible to split the bill between the {people} of us?
+  proč: Zdvořilá žádost a placení zvlášť podle karty.
+  reakce: No problem at all.
+
+ŠPATNĚ: Together, please. One bill for all of us is easier.
+  proč: Na kartě platí každý za sebe.
+  reakce: All right, one bill.
+
+ŠPATNĚ: Separately, please. My friend will pay for everything, though.
+  proč: Rozpor: zvlášť, ale za všechny platí kamarád.
+  reakce: So… together, then?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, že platíte zvlášť.
+musí obsahovat: separately | split | each | separate
+nesmí obsahovat: together | one bill | pay for everything
+příklad správně: Separately, please. Can you split the bill?
+příklad správně: We'd like to pay separately.
+příklad špatně: Together, one bill.
+příklad špatně: My friend will pay for everything.
+
+
+TAH: T4
+úroveň: B2+
+replika: Of course, that's no trouble at all. Have you decided how you'd like to divide it between you?
+překlad: Samozřejmě, to vůbec nevadí. Už jste se rozhodli, jak si ho chcete rozdělit?
+témata: GR-B1-PRESENT-PERFECT, GR-B1-RELATIVE-CLAUSES, VOC-REST-PAYING
+nápověda: Předpřítomný čas pro dohodu s výsledkem teď (we've agreed) a vztažná věta which komentující celou větu (což…).
+
+SPRÁVNĚ: Yes — we've agreed that each of us will pay for what we had, which seems fairest.
+  proč: Předpřítomný čas (we've agreed), jasné pravidlo rozdělení a vztažná věta which.
+  reakce: That's easy.
+
+ŠPATNĚ: Yes, we've decided to come back and pay tomorrow, if that's all right with you and the manager.
+  proč: Platí se dnes.
+  reakce: I'm afraid we need payment today.
+
+ŠPATNĚ: Yes, my friend has already paid for everyone at the bar.
+  proč: Rozpor s kartou — každý platí za sebe.
+  reakce: Oh? I don't see a payment.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, jak účet rozdělíte.
+musí obsahovat: each | own | ate | had | ordered
+nesmí obsahovat: tomorrow | for everyone
+příklad správně: Everyone pays for what they ordered.
+příklad správně: We've decided to pay for our own meals.
+příklad špatně: We'll pay tomorrow.
+příklad špatně: My friend paid for everyone.
+
+
+TAH: T9
+úroveň: B1+
+replika: I'll get the card machine. Do you want each person to pay at the table or one person to settle it all at the till?
+překlad: Přinesu terminál. Zaplatí každý u stolu, nebo jeden člověk vyrovná celý účet u pokladny?
+témata: GR-A2-QUANTIFIERS, FN-CLARIFY, VOC-REST-PAYING
+nápověda: Each person can pay separately vyjadřuje, že platí každý zvlášť.
+
+SPRÁVNĚ: We'll each pay separately here at the table, please.
+  proč: Potvrdíš samostatnou platbu u stolu.
+  reakce: Certainly. I'll start with your share.
+
+ŠPATNĚ: I'll settle the whole bill at the till for everyone, as long as you can give me just one receipt for the table.
+  proč: Na kartě platí každý za sebe.
+  reakce: I can take separate payments here.
+
+ŠPATNĚ: Please charge the whole amount to the last person who leaves. The rest of us won't need any receipts this evening.
+  proč: Převádíš celý účet na jednoho hosta.
+  reakce: I thought you wanted to pay individually.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Potvrď, že každý zaplatí za sebe.
+musí obsahovat: separately | individually | each will pay | each pay | pay for our own | each of us will pay | everyone pays
+nesmí obsahovat: settle the whole | charge the whole
+příklad správně: Could we pay separately at the table?
+příklad správně: Each of us will pay for our own meal, please.
+příklad špatně: I'll settle the whole bill myself.
+příklad špatně: Please charge it all to my friend.
+
+
+TAH: T5
+úroveň: B2+
+replika: Lovely. Your part comes to {share_n} pounds.
+překlad: Výborně. Váš díl dělá {share_cs} liber.
+témata: GR-B1-INDIRECT-QUESTIONS, VOC-REST-PAYING
+nápověda: Nepřímá otázka: Could you tell me whether service is included? (po whether oznamovací slovosled).
+
+SPRÁVNĚ: Thank you. Could you tell me whether service is included, or whether it's left to the customer?
+  proč: Nepřímé otázky se správným slovosledem; na kartě chceš zjistit obsluhu.
+  reakce: Good question.
+
+ŠPATNĚ: Thank you. Is service already included in the {share_wrong} pounds each?
+  proč: Částka nesouhlasí — tvůj díl je {share_cs} liber.
+  reakce: {share_wrong}? Your part is {share_n} pounds.
+
+ŠPATNĚ: That's too much. I'll pay ten pounds and not a penny more.
+  proč: Smlouvání o účtu je nezdvořilé.
+  reakce: I'm afraid the bill is {share_n} pounds.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zeptej se nepřímo, jestli je v účtu obsluha.
+musí obsahovat: service | tip | tips | gratuity
+musí obsahovat: included | include | add | charge | left
+nesmí obsahovat: {share_wrong} | too much
+příklad správně: Could you tell me if service is included?
+příklad správně: Is the service charge included?
+příklad špatně: That's too much, I'll pay ten.
+příklad špatně: Is service in the {share_wrong} pounds?
+
+
+TAH: T6
+úroveň: B2+
+replika: Service isn't included, I'm afraid, so whether you leave a tip is entirely up to you.
+překlad: Obsluha v ceně bohužel není, takže jestli necháte spropitné, je čistě na vás.
+témata: VOC-REST-PAYING, GR-A2-CAN-COULD, VOC-NUMBERS-TIMES
+nápověda: Spropitné = tip; ten per cent = deset procent. Would that be possible by card? = Šlo by to kartou?
+cedule: Your share · £{share_cs}
+
+SPRÁVNĚ: In that case, I'd like to add ten per cent — would that be possible by card?
+  proč: Spropitné a placení kartou podle karty, zdvořile formulované.
+  reakce: Yes, of course.
+
+ŠPATNĚ: OK. Then I won't leave anything, because the food was cold.
+  proč: Jídlo bylo výborné.
+  reakce: I'm sorry you feel that way.
+
+ŠPATNĚ: OK. Can I pay in euros, in cash, at a good exchange rate?
+  proč: Platíš kartou.
+  reakce: I'm afraid we only take pounds.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zeptej se, jestli můžeš přidat spropitné na kartu.
+musí obsahovat: card
+musí obsahovat: tip | add | ten | 10 | percent | cent | service
+nesmí obsahovat: cash | euros | cold
+příklad správně: Can I add a ten per cent tip on the card?
+příklad správně: I'd like to add 10% when I pay by card.
+příklad špatně: I won't tip, the food was cold.
+příklad špatně: Can I pay in euros?
+
+
+TAH: T10
+úroveň: B2+
+replika: If you prefer, I can type the tip in myself before you pay. Would you like me to enter a fixed amount or would you rather check the percentage on the machine?
+překlad: Pokud chcete, mohu spropitné zadat před placením. Mám zadat pevnou částku, nebo si raději vyberete procento na terminálu?
+témata: GR-B2-DIPLOMATIC, GR-B1-FIRST-CONDITIONAL, VOC-REST-PAYING
+nápověda: Zdvořile požádej o možnost zadat deset procent na terminálu. Můžeš použít I'd prefer to… if that's possible.
+
+SPRÁVNĚ: I'd prefer to select ten per cent myself on the machine, if that's possible, so I can check the total before I tap.
+  proč: Potvrdíš spropitné 10 % a chceš vidět výsledek před platbou.
+  reakce: Certainly. You'll see the amount before you tap.
+
+ŠPATNĚ: Please add twenty per cent to the payment now and skip the tip screen so we can finish the transaction more quickly.
+  proč: Plánuješ přidat deset procent.
+  reakce: We can leave the choice up to you.
+
+ŠPATNĚ: Please charge me the meal only and remove the option to tip. I'll ask the others to leave something later if they feel like it.
+  proč: Podle karty chceš přidat spropitné kartou.
+  reakce: The machine will let you add a tip yourself.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, že na terminálu chceš sám/sama zvolit desetiprocentní spropitné.
+musí obsahovat: ten | 10
+musí obsahovat: per cent | percent | percentage | 10 pct
+musí obsahovat: machine | terminal | screen | myself
+nesmí obsahovat: twenty | meal only | remove the option
+příklad správně: Could I add ten per cent on the card machine myself?
+příklad správně: I'll select 10 percent on the screen, thanks. That way I can check the total.
+příklad špatně: Please add twenty per cent for me.
+příklad špatně: Please remove the tip screen.
+
+
+TAH: T7
+úroveň: B1+
+replika: Yes, the card machine will ask you. Here you are — please insert or tap your card.
+překlad: Ano, terminál se vás zeptá. Prosím — vložte nebo přiložte kartu.
+témata: GR-B1-MODALS, VOC-REST-PAYING
+nápověda: Need to = muset: Do I need to enter my PIN? Contactless = bezkontaktně.
+
+SPRÁVNĚ: Thanks. Do I need to enter my PIN, or can I pay contactless?
+  proč: Modální need to a praktická otázka k platbě kartou.
+  reakce: Contactless is fine.
+
+ŠPATNĚ: Thanks. I'll just tell you my PIN out loud, shall I?
+  proč: PIN nikdy neříkej nahlas.
+  reakce: Please don't — just enter it yourself.
+
+ŠPATNĚ: Thanks. Can I just write my card number and PIN on a napkin for you?
+  proč: Nesmyslné a nebezpečné.
+  reakce: There's no need for that!
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zeptej se, jak zaplatíš kartou.
+musí obsahovat: pin | contactless | tap | code
+nesmí obsahovat: out loud | napkin
+příklad správně: Do I need my PIN or can I just tap?
+příklad správně: Can I pay contactless?
+příklad špatně: I'll say my PIN out loud.
+příklad špatně: I'll write my card number on a napkin.
+
+
+TAH: T8
+úroveň: B2+
+replika: Contactless is fine. … Thank you, the payment has gone through.
+překlad: Bezkontaktně je v pořádku. … Děkuji, platba prošla.
+témata: GR-B1-WILL-GOING-TO, FN-THANKS, GR-B2-PHRASAL-COLLOCATIONS
+nápověda: Will pro slib (We'll definitely be back), sort out = vyřešit.
+cedule: Payment accepted
+
+SPRÁVNĚ: Wonderful. Thank you for a lovely evening — and for sorting out the bill so quickly. We'll definitely be back.
+  proč: Poděkování s frázovým slovesem sort out a slib s will.
+  reakce: We'd love to see you again.
+
+ŠPATNĚ: Great. Shall we pay again, just to be on the safe side?
+  proč: Platba prošla, podruhé se neplatí.
+  reakce: No need — it's all paid.
+
+ŠPATNĚ: Great. Now we're going to complain to the manager about the wine.
+  proč: Chyba byla hned opravená, není důvod si stěžovat.
+  reakce: Oh? I thought we'd sorted that out.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Poděkuj a rozluč se.
+musí obsahovat: thank | thanks | lovely | great | wonderful | come back | be back
+nesmí obsahovat: pay again | complain
+příklad správně: Thanks, it was a great evening.
+příklad správně: Thank you, we'll come back soon.
+příklad špatně: Shall we pay again?
+příklad špatně: We're going to complain.

@@ -1,0 +1,330 @@
+# Rozhovor učebny 04 / Konverzace v angličtině. Jak upravovat: ../JAK-UPRAVOVAT.txt
+# Řádky začínající # hra přeskočí. ID za ROZHOVOR a TAH neměň: drží uložené výsledky a hlas.
+
+ROZHOVOR: CONV-RESTAURANT-B1P-03
+úroveň: B1+
+postava: james
+místo: restaurant_allergy | Stůl s ověřením složení
+název: Objednávka s alergií a úprava jídla
+zadání: Nahlas alergii, ověř složení, požádej o úpravu jídla, zeptej se na riziko z kuchyně a objednej salát pro dva.
+karta: Máš alergii na {allergen_cs}. Chceš {dish_cs}, ale bez toho, co alergii vyvolá. Jsi tu s kamarádem/kamarádkou a chceš velký salát na rozdělenou.
+
+# Cíle pro Volný rozhovor s AI: ID | povinný/nepovinný | česky pro studenta | anglicky pro AI
+cíl AI: allergy | povinný | Upozorni na alergii ({allergen_cs}). | Say explicitly that you have an allergy to {allergen_key}.
+cíl AI: dish | povinný | Objednej jídlo z karty a zeptej se na alergen. | Ask for the dish matching {dish_key} and ask whether it contains {allergen_key}.
+cíl AI: adjust | povinný | Požádej o přípravu bez alergenu. | Ask for the food to be made without {allergen_item_key}.
+cíl AI: traces | nepovinný | Zeptej se na riziko stop alergenu ze společné kuchyně. | Ask whether traces could transfer during preparation in the same kitchen.
+cíl AI: salad | povinný | Objednej velký salát na rozdělení. | Ask for a large salad to share or explicitly accept a large salad to share.
+
+# Údaje karty: první varianta je pro Učím se, Zkouška losuje ze všech. V textech jako {klíč}.
+ÚDAJE KARTY: 1
+allergen = nuts
+allergen_key = nuts|nut
+allergen_cs = ořechy
+allergen_wrong = fish
+dish = the chicken salad
+dish_cs = kuřecí salát
+dish_key = chicken
+allergen_item = walnuts on top
+allergen_item_short = the walnuts
+allergen_item_cs = vlašské ořechy
+allergen_with_cs = s vlašskými ořechy
+allergen_item_key = walnut|walnuts|nuts
+
+ÚDAJE KARTY: 2
+allergen = dairy products
+allergen_key = dairy|milk|cheese
+allergen_cs = mléčné výrobky
+allergen_wrong = eggs
+dish = the mushroom risotto
+dish_cs = houbové rizoto
+dish_key = risotto
+allergen_item = a creamy cheese sauce
+allergen_item_short = the cheese sauce
+allergen_item_cs = sýrovou omáčku
+allergen_with_cs = se sýrovou omáčkou
+allergen_item_key = cheese|cream|dairy|sauce
+
+ÚDAJE KARTY: 3
+allergen = gluten
+allergen_key = gluten|wheat|flour
+allergen_cs = lepek
+allergen_wrong = nuts
+dish = the grilled fish
+dish_cs = grilovanou rybu
+dish_key = fish
+allergen_item = breadcrumbs
+allergen_item_short = the breadcrumbs
+allergen_item_cs = strouhanku
+allergen_with_cs = se strouhankou
+allergen_item_key = breadcrumbs|bread|crumbs|gluten
+
+
+TAH: T1
+úroveň: B1+
+replika: Good evening. Are you ready to order, or do you need a few more minutes?
+překlad: Dobrý večer. Můžete si objednat, nebo potřebujete ještě pár minut?
+témata: GR-B1-MODALS, VOC-REST-DIET, FN-GIVING-INFO
+nápověda: Should = měl/a bych: First I should mention that I'm allergic to … (alergie na…).
+
+SPRÁVNĚ: I'm ready, but first I should mention that I'm allergic to {allergen}.
+  proč: Modální sloveso should a alergie z karty — důležitá informace hned na začátku.
+  reakce: Thank you for telling me.
+
+ŠPATNĚ: I'm ready. And don't worry — I can eat absolutely everything.
+  proč: Na kartě máš alergii.
+  reakce: Wonderful, that makes it easy.
+
+ŠPATNĚ: I'm ready, but first I should mention that I'm allergic to {allergen_wrong}.
+  proč: Alergen nesouhlasí s kartou.
+  reakce: Thank you. Is that your only allergy?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, na co máš alergii.
+musí obsahovat: allergic | allergy | intolerant | eat
+musí obsahovat: {allergen_key}
+nesmí obsahovat: {allergen_wrong} | everything | not allergic
+zápor nevadí: ano
+příklad správně: Before I order, I'm allergic to {allergen}.
+příklad správně: I have an allergy to {allergen}, I can't eat it.
+příklad špatně: I'm allergic to {allergen_wrong}.
+příklad špatně: I can eat everything.
+
+
+TAH: T2
+úroveň: B1+
+replika: Thank you for telling me. Which dish were you thinking of?
+překlad: Děkuji, že jste mi to řekl/a. Na jaké jídlo jste myslel/a?
+témata: GR-A2-QUESTIONS, GR-A2-SOME-ANY, VOC-REST-DIET
+nápověda: Otázka s does: Does it contain any …? (Obsahuje to nějaké …?) — po does je základní tvar slovesa.
+
+SPRÁVNĚ: I'd like {dish}. Does it contain any {allergen}?
+  proč: Jídlo z karty a správně tvořená otázka na složení.
+  reakce: I'm afraid it does.
+
+ŠPATNĚ GRAMATICKY: I'd like {dish}. Does it contains any {allergen}?
+  proč: Gramatická chyba: po does je základní tvar — does it contain, ne contains.
+  reakce: Let me check… yes, I'm afraid it does.
+
+ŠPATNĚ: I'd like {dish}. Does it contain any salt, by any chance?
+  proč: Sůl s alergií nesouvisí.
+  reakce: A little. Anything else you'd like to know?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, co chceš, a zeptej se na alergen.
+musí obsahovat: {dish_key}
+musí obsahovat: contain | contains | ingredients | in it | {allergen_key}
+nesmí obsahovat: salt
+příklad správně: Does {dish} have any {allergen} in it?
+příklad správně: I'd like {dish}, is there any {allergen} in it?
+příklad špatně: Does it contain salt?
+příklad špatně: I'd like {dish}, no questions.
+
+
+TAH: T3
+úroveň: B1+
+replika: I'm afraid it does — it comes with {allergen_item}.
+překlad: Bohužel ano — podává se {allergen_with_cs}.
+témata: GR-B1-POLITE-REQUESTS, VOC-REST-DIET
+nápověda: Would you mind + -ing? = Vadilo by vám …? (Would you mind making it without …?)
+
+SPRÁVNĚ: In that case, would you mind making it without {allergen_item_short}?
+  proč: Zdvořilá žádost would you mind + -ing a úprava jídla podle karty.
+  reakce: Of course not.
+
+ŠPATNĚ: In that case, I'll just eat it as it is and hope for the best, I suppose.
+  proč: Při alergii nebezpečné.
+  reakce: Please don't — let me ask the chef.
+
+ŠPATNĚ: In that case, could you add some extra {allergen_item_short}?
+  proč: Přesný opak toho, co potřebuješ.
+  reakce: Extra? But you're allergic!
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zdvořile požádej o jídlo bez alergenu.
+musí obsahovat: without | leave out | leaving out | leave it out | no | remove | take off
+musí obsahovat: {allergen_item_key}
+nesmí obsahovat: extra | add | hope for the best
+zdvořile: ano
+zápor nevadí: ano
+příklad správně: Could you make it without {allergen_item_short}, please?
+příklad správně: Would you mind leaving out {allergen_item_short}?
+příklad špatně: Add some extra {allergen_item_short}.
+příklad špatně: I'll just eat it.
+
+
+TAH: T9
+úroveň: B2+
+replika: I can also check the garnish. If we couldn't verify what went into it, what would you like us to do with it?
+překlad: Mohu prověřit i oblohu. Co s ní máme udělat, kdybychom nemohli ověřit její složení?
+témata: GR-B2-SECOND-CONDITIONAL, FN-CLARIFY, VOC-REST-DIET
+nápověda: Bez jistoty oblohu vynech. Pro podmínku použij If you couldn't check… I'd prefer…
+cedule: Kitchen check\n{allergen_item}
+
+SPRÁVNĚ: If you couldn't check the ingredients, I'd rather have the dish without the garnish, please.
+  proč: Hypotetická podmínka vede k jasnému požadavku na vynechání oblohy.
+  reakce: I'll check with the chef before we serve anything.
+
+ŠPATNĚ: Please add plenty of the garnish anyway. I can always pick out anything I recognise once the plate arrives at the table.
+  proč: Podle karty nesmí jídlo obsahovat problematickou složku.
+  reakce: Please let the kitchen check before you try any of it.
+
+ŠPATNĚ: The garnish can stay on the plate as long as you also bring me some water and leave off the extra salt.
+  proč: Voda ani množství soli neřeší neověřené složení oblohy.
+  reakce: I'll ask the chef about the ingredients.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Požádej, aby při nejasném složení oblohu vynechali.
+musí obsahovat: without the garnish | without garnish | without any garnish | leave out the garnish | leave the garnish out | omit the garnish | skip the garnish
+nesmí obsahovat: garnish can stay | add plenty
+příklad správně: Could you leave out the garnish if you can't check it?
+příklad správně: Please serve it without the garnish if you're unsure what's in it.
+příklad špatně: Add more of the garnish, please.
+příklad špatně: Please bring me some water.
+
+
+TAH: T4
+úroveň: B2+
+replika: Of course. If the chef leaves out {allergen_item_short}, it'll be completely safe for you.
+překlad: Samozřejmě. Když kuchař {allergen_item_cs} vynechá, bude to pro vás úplně bezpečné.
+témata: GR-B1-FIRST-CONDITIONAL, VOC-REST-DIET
+nápověda: První kondicionál: If it's prepared in the same kitchen, will there be any risk? (po if přítomný čas).
+
+SPRÁVNĚ: Great. And if it's prepared in the same kitchen, will there be any risk of traces getting in?
+  proč: První kondicionál a rozumná kontrolní otázka na stopy alergenu z kuchyně.
+  reakce: Good question.
+
+ŠPATNĚ: Great. If it's safe, I'll have three desserts as well.
+  proč: Nesouvisí s alergií.
+  reakce: Er… one thing at a time!
+
+ŠPATNĚ: Great. Then could you serve {allergen_item_short} on the side?
+  proč: Alergen nechceš ani na talíři.
+  reakce: On the side? But you're allergic to it!
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zeptej se na riziko z kuchyně.
+musí obsahovat: same kitchen | risk | traces | contamination | safe | careful | equipment
+nesmí obsahovat: desserts | on the side
+příklad správně: Is there any risk if it's cooked in the same kitchen?
+příklad správně: Will it be safe if the kitchen uses {allergen} too?
+příklad špatně: I'll have three desserts.
+příklad špatně: Serve it on the side.
+
+
+TAH: T5
+úroveň: B1+
+replika: Good question. The chef uses separate equipment, so there shouldn't be any problem. Would you like anything else?
+překlad: Dobrá otázka. Kuchař používá oddělené náčiní, takže by neměl být problém. Dáte si ještě něco?
+témata: GR-A2-WOULD-LIKE, GR-B1-POLITE-REQUESTS, VOC-REST-ORDERING
+nápověda: Zdvořile: I'd also like …, if that's possible.
+
+SPRÁVNĚ: Yes, I'd also like a large side salad, if that's possible.
+  proč: Zdvořilá objednávka salátu podle karty.
+  reakce: Of course.
+
+ŠPATNĚ: Yes, I'd like a side of {allergen_item_short}, please.
+  proč: Alergen si objednávat nebudeš.
+  reakce: I'm sure you don't mean that!
+
+ŠPATNĚ: No, thanks, that's enough food for a whole week, to be honest.
+  proč: Na kartě chceš ještě salát.
+  reakce: Ha ha. All right.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Objednej salát.
+musí obsahovat: salad
+nesmí obsahovat: {allergen_item_key} | for a week
+příklad správně: I'd like a big salad too, please.
+příklad správně: Could I also have a large side salad?
+příklad špatně: A side of {allergen_item_short}.
+příklad špatně: That's enough for a week.
+
+
+TAH: T8
+úroveň: B1+
+replika: Shall I bring a second plate so you can share the salad?
+překlad: Mám přinést druhý talíř, abyste se mohli o salát podělit?
+témata: GR-A2-COUNTABLE, FN-OFFER, VOC-REST-ORDERING
+nápověda: Potvrď druhý talíř nebo řekni two plates. Vysvětli, že si salát rozdělíte.
+cedule: Allergy noted\n{allergen_cs}
+
+SPRÁVNĚ: Yes, two plates, please. We're sharing the salad.
+  proč: Druhý talíř se hodí, protože se dělíte o jeden salát.
+  reakce: Of course, I'll bring them with it.
+
+ŠPATNĚ: Please bring a salad for each of us instead. We won't need any extra plates once you've done that.
+  proč: Na kartě chcete jeden společný salát.
+  reakce: The big salad is meant for sharing.
+
+ŠPATNĚ: One plate is enough because I'm going to eat the whole salad myself. My friend has already eaten anyway.
+  proč: Podle karty se chceš podělit.
+  reakce: I can bring an extra plate if you change your mind.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Potvrď druhý talíř k salátu, o který se dělíte.
+musí obsahovat: two | 2 | second | extra | another
+musí obsahovat: plate | plates
+nesmí obsahovat: one plate is enough | salad for each
+příklad správně: Yes, a second plate would be great, thank you.
+příklad správně: Could we have two plates for sharing the salad?
+příklad špatně: No extra plate, thanks.
+příklad špatně: A salad for each of us, please.
+
+
+TAH: T6
+úroveň: B1+
+replika: Certainly. The large salad is big enough for two people, though. Is that OK?
+překlad: Jistě. Velký salát je ale dost velký pro dva lidi. Je to v pořádku?
+témata: GR-B1-TOO-ENOUGH, FN-AGREE-DECLINE
+nápověda: Big enough for two = dost velký pro dva. Na kartě se o salát dělíš.
+
+SPRÁVNĚ: That's fine — my friend can share it with me.
+  proč: Souhlasíš a zdůvodníš; na kartě salát sdílíte.
+  reakce: Perfect.
+
+ŠPATNĚ: Then it's too small for me, I'm afraid.
+  proč: Je dost velký pro dva, ne malý.
+  reakce: Too small? It's quite big!
+
+ŠPATNĚ: Then I'd like two large salads, please, one for each of us.
+  proč: Zbytečné; o salát se dělíš.
+  reakce: Are you sure? That's a lot of salad.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Souhlas s velkým salátem a řekni proč.
+musí obsahovat: share | friend | both | fine | ok | okay | good
+nesmí obsahovat: too small | two large
+příklad správně: That's OK, we'll share it.
+příklad správně: Great, it's for both of us.
+příklad špatně: It's too small.
+příklad špatně: Two large salads, please.
+
+
+TAH: T7
+úroveň: B1+
+replika: Perfect. I'll make sure the kitchen knows about your allergy.
+překlad: Výborně. Postarám se, aby kuchyně o vaší alergii věděla.
+témata: FN-THANKS, GR-B1-WILL-GOING-TO
+nápověda: Poděkuj: Thank you, I really appreciate you taking it so seriously (vážím si, že to berete tak vážně).
+
+SPRÁVNĚ: Thank you, I really appreciate you taking it so seriously.
+  proč: Zdvořilé poděkování, které ocení přístup obsluhy.
+  reakce: You're welcome.
+
+ŠPATNĚ: Don't bother, I'll just check the food very carefully myself when it comes.
+  proč: Upozornit kuchyni je při alergii důležité.
+  reakce: I'd rather tell them anyway.
+
+ŠPATNĚ: Thanks. And please bring {allergen_item_short} separately.
+  proč: Alergen nechceš vůbec.
+  reakce: I don't think that's a good idea!
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Poděkuj.
+musí obsahovat: thank | thanks | appreciate | grateful
+nesmí obsahovat: bother | separately
+příklad správně: Thanks, that's very kind.
+příklad správně: Thank you, I appreciate that.
+příklad špatně: Don't bother.
+příklad špatně: Bring {allergen_item_short} separately.

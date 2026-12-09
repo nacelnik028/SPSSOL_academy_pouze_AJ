@@ -1,0 +1,293 @@
+# Rozhovor učebny 04 / Konverzace v angličtině. Jak upravovat: ../JAK-UPRAVOVAT.txt
+# Řádky začínající # hra přeskočí. ID za ROZHOVOR a TAH neměň: drží uložené výsledky a hlas.
+
+ROZHOVOR: CONV-RESTAURANT-B1P-04
+úroveň: B1+
+postava: james
+místo: restaurant_takeaway | Pult pro jídlo s sebou
+název: Objednávka a vyzvednutí jídla s sebou
+zadání: Domluv vyzvednutí, upřesni úpravu jídla a ověř předání objednávky.
+karta: Chceš si odnést {dish_cs}, ale bez {omit_cs}. Vyzvedneš si to v {time}. Přílohu chceš zabalit zvlášť. Při výdeji ověř číslo objednávky a komu je balíček určený.
+
+# Cíle pro Volný rozhovor s AI: ID | povinný/nepovinný | česky pro studenta | anglicky pro AI
+cíl AI: order | povinný | Objednej jídlo z karty s sebou. | Order the {dish} for takeaway.
+cíl AI: omit | povinný | Požádej o verzi bez přísady z karty. | Ask for the order without {omit}.
+cíl AI: time | povinný | Domluv vyzvednutí v {time}. | Agree to collect the order at {time}.
+cíl AI: handover | nepovinný | Ověř číslo objednávky oznámené obsluhou. | Read back or confirm the order number {ref} given by the waiter.
+
+# Údaje karty: první varianta je pro Učím se, Zkouška losuje ze všech. V textech jako {klíč}.
+ÚDAJE KARTY: 1
+dish = chicken wrap
+dish_cs = kuřecí wrap
+omit = onions
+omit_cs = cibule
+time = 12:45
+ref = TK24
+
+ÚDAJE KARTY: 2
+dish = veggie burger
+dish_cs = zeleninový burger
+omit = mayonnaise
+omit_cs = majonézy
+time = 13:30
+ref = TK31
+
+ÚDAJE KARTY: 3
+dish = mushroom sandwich
+dish_cs = houbový sendvič
+omit = mustard
+omit_cs = hořčice
+time = 18:15
+ref = TK56
+
+
+TAH: T1
+úroveň: B1+
+replika: Welcome to the takeaway counter. Have you ordered already, or would you like us to prepare something for you?
+překlad: Vítejte u výdejního pultu. Už máte objednáno, nebo byste chtěl/a něco připravit?
+témata: GR-A2-WOULD-LIKE, VOC-REST-ORDERING
+nápověda: Objednej přesně jídlo z karty a řekni, že je s sebou.
+
+SPRÁVNĚ: I'd like a {dish} to take away.
+  proč: Jídlo i způsob podání sedí.
+  reakce: Certainly, I'll start an order.
+
+ŠPATNĚ: I'd like a table for four and soup for everyone to eat in the restaurant.
+  proč: Chceš výdej u pultu, nesedáš ke stolu.
+  reakce: My colleague can help with a table.
+
+ŠPATNĚ: I ordered three desserts last night and I'd like to collect them this morning.
+  proč: Karta nepopisuje starší objednávku ani dezert.
+  reakce: Do you have an order number?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: order
+musí obsahovat: {dish}
+musí obsahovat: takeaway | take away | to go
+příklad správně: I'd like a {dish} to take away.
+příklad správně: A {dish} for takeaway, please.
+příklad špatně: I'd like a bowl of soup to eat here.
+
+
+TAH: T2
+úroveň: B1+
+replika: Our kitchen can change the usual ingredients while the order is being made. Is there anything you'd like us to leave out?
+překlad: Kuchyně může při přípravě upravit běžné přísady. Chcete, abychom nějakou vynechali?
+témata: GR-B1-POLITE-REQUESTS, VOC-REST-DIET
+nápověda: Použij without nebo leave out a přísadu z karty.
+
+SPRÁVNĚ: Could you make it without {omit}?
+  proč: Jasně říkáš, kterou přísadu vynechat.
+  reakce: I'll write that on the kitchen ticket.
+
+ŠPATNĚ: I'd like extra {omit} in the filling, as well as another generous helping on the side.
+  proč: Tuto přísadu má kuchyně vynechat.
+  reakce: That will add more to the order.
+
+ŠPATNĚ: Could you swap the entire order for a dessert and add some sauce to the box?
+  proč: Měníš jídlo a neřešíš přísadu.
+  reakce: Which dessert would you like instead?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: adjust
+musí obsahovat: without | leave out | no
+musí obsahovat: {omit}
+zápor nevadí: ano
+příklad správně: Could you make it without {omit}?
+příklad správně: Please leave out the {omit}.
+příklad špatně: Could you add extra {omit}?
+
+
+TAH: T3
+úroveň: B1+
+replika: The cook can pack the side separately if you are taking the meal away. Would that be helpful?
+překlad: Kuchař může přílohu zabalit samostatně, když si jídlo odnášíte. Hodilo by se vám to?
+témata: FN-OFFER, GR-A2-CAN-COULD
+nápověda: Požádej o zvláštní obal na přílohu.
+
+SPRÁVNĚ: Could you pack the side separately?
+  proč: Příloha zůstane v samostatném obalu.
+  reakce: Yes, we'll use a second container.
+
+ŠPATNĚ: Please pack the side and main together in one box and close it as tightly as possible.
+  proč: Karta žádá balit přílohu zvlášť.
+  reakce: Then they'll go in together.
+
+ŠPATNĚ: I would rather cancel the side and ask for two extra portions of the main course.
+  proč: Přílohu máš dostat samostatně, nemusíš ji rušit.
+  reakce: I can change the order if you want.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: separate
+musí obsahovat: side
+musí obsahovat: separately | separate | own box
+příklad správně: Could you pack the side separately?
+příklad správně: I'd like the side in its own box.
+příklad špatně: Please put the side and the main in the same box.
+
+
+TAH: T4
+úroveň: B1+
+replika: We can make it now, or have it ready so it won't be sitting on the counter. What time works for collection?
+překlad: Můžeme to připravit teď, nebo na určitý čas, aby jídlo nečekalo na pultu. V kolik si ho můžete vyzvednout?
+témata: GR-A2-PREPOSITIONS, VOC-NUMBERS-TIMES
+nápověda: Uveď čas vyzvednutí z karty.
+
+SPRÁVNĚ: I'll collect it at {time}.
+  proč: Čas odpovídá kartě cestovatele.
+  reakce: I'll put that time on the order.
+
+ŠPATNĚ: Please cook it straight away and keep it on this counter until tomorrow morning.
+  proč: Má být připravené v jiném čase ještě dnes.
+  reakce: We can't hold a hot order overnight.
+
+ŠPATNĚ: Keep the food ready for me at midnight, when I get back from the airport.
+  proč: Tento čas v kartě není.
+  reakce: We're closed by then.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: time
+musí obsahovat: {time}
+příklad správně: I'd like to pick it up at {time}.
+příklad správně: Could you have it ready at {time}?
+příklad špatně: I'll come back tomorrow morning.
+
+
+TAH: T5
+úroveň: B2+
+replika: I've put that down. If the kitchen were running late, would you prefer to wait here or have us tell you when the order is ready?
+překlad: Zapsal jsem to. Kdyby měla kuchyně zpoždění, raději počkáte zde, nebo chcete, abychom vám dali vědět, až bude jídlo připravené?
+témata: GR-B2-SECOND-CONDITIONAL, GR-A2-WOULD-LIKE
+nápověda: Potvrď, že při krátkém zpoždění počkáš u pultu.
+
+SPRÁVNĚ: I'd rather wait here at the counter.
+  proč: Obsluha ví, kde tě při výdeji najde.
+  reakce: That's fine, there are seats just there.
+
+ŠPATNĚ: In that case, cancel it and send me the full table menu by post tomorrow.
+  proč: Zadání počítá s dokončením objednávky.
+  reakce: Shall I take the order off the list?
+
+ŠPATNĚ: I'd leave immediately and ask a friend to pick up a completely different meal.
+  proč: Zatím měníš objednávku bez důvodu.
+  reakce: We'd need to confirm the changes first.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: wait
+musí obsahovat: wait
+musí obsahovat: here | counter
+příklad správně: I'd rather wait here at the counter.
+příklad správně: I'd wait by the counter for a few minutes.
+příklad špatně: I'd cancel if it wasn't ready.
+
+
+TAH: T6
+úroveň: B1+
+replika: The ticket says {ref}. When you return, could you give us that number so we hand over the right bag?
+překlad: Na lístku je {ref}. Až se vrátíte, můžete nám to číslo říct, abychom vám vydali správný balíček?
+témata: FN-CLARIFY, VOC-NUMBERS-TIMES
+nápověda: Zopakuj číslo objednávky z repliky.
+
+SPRÁVNĚ: Yes, my order number is {ref}.
+  proč: Potvrzuješ správný lístek.
+  reakce: I'll keep the ticket with the bag.
+
+ŠPATNĚ: I'll just ask for whichever bag comes out of the kitchen first.
+  proč: Obsluha potřebuje rozlišit více objednávek.
+  reakce: We'll check the ticket before handing it over.
+
+ŠPATNĚ: Please look up my table number from dinner last week instead of using the order number.
+  proč: Stůl s touto objednávkou nesouvisí.
+  reakce: Use the number I just gave you.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: ref
+musí obsahovat: {ref}
+příklad správně: Yes, my order is {ref}.
+příklad správně: I'll give you order number {ref}.
+příklad špatně: My order number is AB17.
+
+
+TAH: T7
+úroveň: B2+
+replika: We've nearly finished your order. Before I put the label on the box, could you repeat what you wanted us to leave out?
+překlad: Objednávka je skoro hotová. Než nalepím štítek na krabičku, můžete zopakovat, co jsme měli vynechat?
+témata: GR-B1-INDIRECT-QUESTIONS, FN-CLARIFY
+nápověda: Znovu zmiň vynechanou přísadu, aby ji obsluha ověřila.
+
+SPRÁVNĚ: It should be without {omit}.
+  proč: Obsluha může porovnat úpravu se štítkem.
+  reakce: That's what the kitchen ticket says.
+
+ŠPATNĚ: Please add a portion of {omit} to both boxes in case we want more later.
+  proč: V kartě máš opačnou úpravu.
+  reakce: Shall I change the kitchen ticket?
+
+ŠPATNĚ: I'd like to replace both boxes with a meal for a different customer.
+  proč: Ověřuješ svou úpravu jídla.
+  reakce: Let's check the order first.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: confirm_adjust
+musí obsahovat: {omit}
+musí obsahovat: without | no | leave out
+zápor nevadí: ano
+příklad správně: It should be without {omit}.
+příklad správně: Please make sure there's no {omit}.
+příklad špatně: Yes, add {omit} to the box.
+
+
+TAH: T8
+úroveň: B1+
+replika: This bag is yours, and the side is in the smaller box. Would you like a receipt to go with it?
+překlad: Tato taška je vaše. Příloha je v menší krabičce. Chcete k tomu účtenku?
+témata: FN-OFFER, VOC-REST-PAYING
+nápověda: Přijmi účtenku k převzaté objednávce.
+cedule: Order {ref} ready\nCollection
+
+SPRÁVNĚ: Yes, a receipt would be helpful.
+  proč: Přijímáš nabídku účtenky.
+  reakce: Here you are.
+
+ŠPATNĚ: No, but would you print another menu for the people who are coming to dinner tomorrow?
+  proč: Zrovna přebíráš objednávku s sebou.
+  reakce: The menus are next to the entrance.
+
+ŠPATNĚ: I'd like to hand the food back and start a new order for a much later collection.
+  proč: Výdej už byl ověřený.
+  reakce: Is anything wrong with this order?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: receipt
+musí obsahovat: receipt
+musí obsahovat: yes | please | could | like
+příklad správně: Yes, I'd like a receipt.
+příklad správně: Could I have the receipt, please?
+příklad špatně: No receipt, thanks.
+
+
+TAH: T9
+úroveň: B1+
+replika: There you go. Everything is packed and the smaller box is labelled. Do you need anything else before you go?
+překlad: Prosím. Všechno je zabalené a menší krabička je označená. Potřebujete ještě něco?
+témata: FN-THANKS, FN-GREETING
+nápověda: Poděkuj a uzavři převzetí objednávky.
+
+SPRÁVNĚ: Thanks, that's everything I needed.
+  proč: Uzavíráš předání a můžeš odejít.
+  reakce: Enjoy your meal.
+
+ŠPATNĚ: Could you cancel this pickup and keep the bag here until somebody else claims it?
+  proč: Máš převzít svou hotovou objednávku.
+  reakce: Do you want me to hold it?
+
+ŠPATNĚ: Could you set this out at a table so we can eat in the restaurant now?
+  proč: Jídlo je objednané s sebou.
+  reakce: Please ask the host if you need a table.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: exit
+musí obsahovat: thank you | thanks
+příklad správně: Thanks, that's everything I needed.
+příklad správně: Thank you for checking the order.
+příklad špatně: I need you to cancel the pickup.

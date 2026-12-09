@@ -1,0 +1,146 @@
+# ŠABLONA NOVÉHO ROZHOVORU učebny 04. Jak upravovat: JAK-UPRAVOVAT.txt
+#
+# 1. Zkopíruj tento soubor do složky prostředí (hotel, letiste nebo restaurace) a přejmenuj ho bez
+#    podtržítka na začátku, například hotel/08-zapomenuta-nabijecka.txt. Soubory začínající _ hra přeskočí.
+# 2. V _mista-a-postavy.txt najdi volné ID pro nový rozhovor, místa a postavy prostředí.
+#    ID musí odpovídat složce: v letiste/ CONV-AIRPORT-…, v restaurace/ CONV-RESTAURANT-….
+# 3. Přepiš texty. Ukázka níže funguje v hotelu tak, jak je, takže ji jde hned vyzkoušet ve hře.
+# 4. Tah přidáš zkopírováním celého bloku od „TAH:“ po další „TAH:“ s dalším volným číslem.
+#    Obvykle má rozhovor B1+ aspoň 9 tahů a B2+ aspoň 10; s méně tahy hra jen upozorní.
+
+ROZHOVOR: CONV-HOTEL-B1P-05
+úroveň: B1+
+postava: emma
+místo: hotel_reception | Recepce večer
+název: Zapomenutá nabíječka
+zadání: Požádej na recepci o půjčení nabíječky, řekni, jaký kabel telefon potřebuje, a domluv její vrácení.
+karta: Jsi {name}, bydlíš v pokoji {room}. Doma jsi zapomněl/a nabíječku k telefonu (kabel {cable}).
+
+# Cíle pro Volný rozhovor s AI (nepovinné). Bez nich je rozhovor jen ve scénářových režimech.
+# Když je doplníš, napiš 3–5 cílů a aspoň dva povinné:
+# cíl AI: room | povinný | Řekni číslo pokoje {room}. | State the room number {room}.
+
+# Údaje karty: první varianta je pro Učím se, Zkouška losuje ze všech. V textech jako {klíč}.
+ÚDAJE KARTY: 1
+name = Petr Novák
+room = 214
+cable = USB-C
+
+ÚDAJE KARTY: 2
+name = Jana Dvořáková
+room = 305
+cable = Lightning
+
+
+TAH: T1
+úroveň: B1+
+replika: Good evening. How can I help you?
+překlad: Dobrý večer. Jak vám mohu pomoci?
+témata: FN-GREETING, FN-POLITE-REQUEST, GR-B1-PRESENT-PERFECT
+nápověda: Řekni číslo pokoje a co se stalo: I've forgotten… (předpřítomný čas). Zdvořile: Could you…?
+
+SPRÁVNĚ: Good evening. I'm in room {room} and I've forgotten my phone charger. Could you help me?
+  proč: Představíš se číslem pokoje, předpřítomným časem řekneš, co se stalo, a zdvořile požádáš o pomoc.
+  reakce: Of course. Let me see what we have.
+
+ŠPATNĚ: Good evening. I'd like to check out of room {room}, please.
+  proč: Neodjíždíš, potřebuješ nabíječku.
+  reakce: Checking out already? I thought you were staying a few more nights.
+
+ŠPATNĚ GRAMATICKY: Good evening. I am forget my charger in home, you help me?
+  proč: Gramatika: hotový děj vyjádří předpřítomný čas I've forgotten (ne I am forget), správně at home a otázka potřebuje Could you…?
+  reakce: Sorry, you've forgotten your charger? Let me see what we have.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni číslo pokoje a že jsi zapomněl/a nabíječku.
+musí obsahovat: charger | charging cable | cable
+musí obsahovat: {room}
+nesmí obsahovat: check out
+zdvořile: ano
+příklad správně: Hi, I'm in room {room} and I've forgotten my charger. Could you lend me one?
+příklad správně: Good evening, I left my phone charger at home. I'm in room {room}.
+příklad špatně: I want to check out of room {room}.
+
+
+TAH: T2
+úroveň: B1+
+replika: We have a few chargers that guests can borrow. Which cable does your phone need?
+překlad: Máme pár nabíječek, které si hosté mohou půjčit. Jaký kabel váš telefon potřebuje?
+témata: FN-GIVING-INFO, GR-A2-PRESENT-SIMPLE
+nápověda: Odpověz typem kabelu z karty: It needs a … cable.
+
+SPRÁVNĚ: It needs a {cable} cable, please.
+  proč: Odpovídáš přesně na otázku typem kabelu z karty.
+  reakce: Here you are — a {cable} charger.
+
+ŠPATNĚ: It needs a new screen, please.
+  proč: Ptá se na kabel, ne na opravu telefonu.
+  reakce: I'm afraid we can't repair phones here. Which cable do you need?
+
+ŠPATNĚ: I don't have a phone, thank you.
+  proč: Nabíječku potřebuješ právě k telefonu.
+  reakce: Oh, I thought you needed a charger for your phone?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, jaký kabel telefon potřebuje.
+musí obsahovat: {cable}
+příklad správně: My phone needs a {cable} cable.
+příklad správně: A {cable} charger, please.
+příklad špatně: I need a new towel, please.
+
+
+TAH: T3
+úroveň: B2+
+replika: Here you are. We'd appreciate it if you could bring it back by tomorrow morning, as we only have a few.
+překlad: Tady máte. Ocenili bychom, kdybyste ji vrátil/a do zítřejšího rána, máme jich jen pár.
+témata: FN-AGREE-DECLINE, GR-B1-WILL-GOING-TO
+nápověda: Slib vrácení: I'll bring it back… (will pro okamžité rozhodnutí).
+
+SPRÁVNĚ: Of course. I'll leave it at the desk before I go to breakfast, if that's all right.
+  proč: Slíbíš vrácení pomocí will a zdvořile se ujistíš: if that's all right.
+  reakce: That's perfect, thank you.
+
+ŠPATNĚ: Could I keep it until the end of my stay next week?
+  proč: Recepce chce nabíječku zpět ráno, mají jich jen pár.
+  reakce: I'm afraid we only have a few, so tomorrow morning would be best.
+
+ŠPATNĚ: Do I have to pay for breakfast tomorrow?
+  proč: Neodpovídáš na prosbu o vrácení nabíječky.
+  reakce: Breakfast is included. And the charger — tomorrow morning?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Slib, že nabíječku ráno vrátíš.
+musí obsahovat: bring | return | give | leave
+musí obsahovat: morning | tomorrow | breakfast
+nesmí obsahovat: next week | keep it
+příklad správně: Sure, I'll bring it back tomorrow morning.
+příklad správně: No problem, I'll return it before breakfast.
+příklad špatně: Can I keep it until next week?
+
+
+TAH: T4
+úroveň: B2+
+replika: Is there anything else I can do for you this evening?
+překlad: Mohu pro vás dnes večer udělat ještě něco?
+témata: FN-THANKS, FN-REGISTER
+nápověda: Zdvořile poděkuj a rozluč se; samotné No. Goodbye. je příliš strohé.
+
+SPRÁVNĚ: No, that's everything, thank you. You've been really helpful.
+  proč: Zdvořilé ukončení s poděkováním a ocenitelnou pomocí.
+  reakce: You're welcome. Have a good night.
+
+ŠPATNĚ: Yes, could you give me a charger, please?
+  proč: Nabíječku už máš v ruce.
+  reakce: You've already got one!
+
+ŠPATNĚ: No. Goodbye.
+  proč: Je to příliš strohé, chybí poděkování.
+  reakce: Oh… goodnight, then.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Poděkuj a rozluč se.
+musí obsahovat: thank | thanks | grateful | appreciate
+zdvořile: ano
+příklad správně: No, that's all. Thank you so much for your help.
+příklad správně: That's everything, thanks a lot. Good night.
+příklad špatně: Yes, I need another charger.

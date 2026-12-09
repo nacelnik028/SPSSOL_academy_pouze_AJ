@@ -1,0 +1,315 @@
+# Rozhovor učebny 04 / Konverzace v angličtině. Jak upravovat: ../JAK-UPRAVOVAT.txt
+# Řádky začínající # hra přeskočí. ID za ROZHOVOR a TAH neměň: drží uložené výsledky a hlas.
+
+ROZHOVOR: CONV-RESTAURANT-B1P-01
+úroveň: B1+
+postava: james
+místo: restaurant_host | Uvítací pult a čekací zóna
+název: Stůl bez rezervace a dnešní nabídka
+zadání: Bez rezervace domluv stůl a krátké čekání, vyber klidné místo, objednej pití podle svého přání a vodu na stůl a zeptej se na speciality dne.
+karta: Jste {people_cs} a nemáte rezervaci. Klidně počkáte, pokud to bude do čtvrt hodiny. Chcete stůl v klidném rohu, ne u dveří. K pití chceš {drink_cs} bez ledu a pro stůl vodu z kohoutku. Zajímají tě dnešní speciality.
+
+# Cíle pro Volný rozhovor s AI: ID | povinný/nepovinný | česky pro studenta | anglicky pro AI
+cíl AI: table | povinný | Požádej o stůl pro {people_cs} bez rezervace. | Ask for a walk-in table for {people} people and say that you can wait briefly.
+cíl AI: corner | povinný | Požádej o klidný stůl v rohu. | Ask for or choose a quiet table in the corner, away from the door.
+cíl AI: drink | povinný | Objednej pití z karty ({drink_cs}) bez ledu. | Order {drink_key} as specified in the card and say you want it without ice.
+cíl AI: water | povinný | Požádej o vodu z kohoutku pro stůl. | Ask for tap water for the table.
+cíl AI: specials | nepovinný | Zeptej se na dnešní speciality. | Ask about today's specials.
+
+# Údaje karty: první varianta je pro Učím se, Zkouška losuje ze všech. V textech jako {klíč}.
+ÚDAJE KARTY: 1
+people = two
+people_cs = dva
+people_wrong = ten
+drink = a glass of orange juice
+drink_key = juice|orange
+drink_wrong = a glass of red wine
+drink_wrong_key = wine
+drink_cs = sklenici pomerančového džusu
+
+ÚDAJE KARTY: 2
+people = three
+people_cs = tři
+people_wrong = eight
+drink = a bottle of sparkling water
+drink_key = sparkling
+drink_wrong = a bottle of still water
+drink_wrong_key = still
+drink_cs = láhev perlivé vody
+
+ÚDAJE KARTY: 3
+people = four
+people_cs = čtyři
+people_wrong = twelve
+drink = a glass of homemade lemonade
+drink_key = lemonade
+drink_wrong = a glass of cola
+drink_wrong_key = cola
+drink_cs = sklenici domácí limonády
+
+
+TAH: T1
+úroveň: B2+
+replika: Good evening! Welcome to the Academy Kitchen. I'm afraid we're rather busy tonight — have you got a reservation?
+překlad: Dobrý večer! Vítejte v Academy Kitchen. Dnes večer máme bohužel dost plno — máte rezervaci?
+témata: VOC-REST-ORDERING, FN-GIVING-INFO, VOC-NUMBERS-TIMES
+nápověda: Krátká odpověď (I'm afraid we haven't) a nabídka, že počkáte: we'd be happy to wait if a table becomes free (rádi počkáme, jestli se uvolní stůl).
+
+SPRÁVNĚ: Good evening. I'm afraid we haven't, but we'd be happy to wait if a table for {people} becomes free soon.
+  proč: Krátká odpověď a ochota počkat; počet lidí odpovídá kartě.
+  reakce: That's kind of you. Let me check.
+
+ŠPATNĚ: Good evening. Yes, we booked a table for {people_wrong} under the name Smith last week.
+  proč: Rezervaci nemáte a počet lidí nesouhlasí.
+  reakce: Hmm, I can't find a booking for {people_wrong} under Smith.
+
+ŠPATNĚ: Good evening. No, but we'd like you to order a taxi to the station for us first.
+  proč: Taxi neobjednáváte, chcete stůl.
+  reakce: Er… would you like a table, or a taxi?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, že nemáte rezervaci, a že na stůl počkáte.
+musí obsahovat: table | wait | seat
+musí obsahovat: {people}
+nesmí obsahovat: taxi | smith | {people_wrong}
+příklad správně: We haven't booked, but could we wait for a table for {people}?
+příklad správně: No reservation, sorry. A table for {people}, please, we don't mind waiting.
+příklad špatně: We booked a table for {people_wrong}.
+příklad špatně: We'd like a taxi.
+
+
+TAH: T2
+úroveň: B1+
+replika: A table should be free in about ten minutes. Would you like to wait at the bar, or would you rather come back later?
+překlad: Stůl by měl být volný asi za deset minut. Chcete počkat u baru, nebo byste radši přišli později?
+témata: GR-B1-WILL-GOING-TO, FN-AGREE-DECLINE, VOC-NUMBERS-TIMES
+nápověda: Rozhodnutí v okamžiku mluvení: We'll wait at the bar (počkáme u baru). Na kartě čtvrt hodiny nevadí.
+
+SPRÁVNĚ: We'll wait at the bar, thanks — ten minutes is no problem at all.
+  proč: Rozhodnutí s will a souhlas; čekání odpovídá kartě.
+  reakce: Lovely. I'll come and get you.
+
+ŠPATNĚ: We'll come back tomorrow evening instead, if that's all right.
+  proč: Na kartě klidně počkáte čtvrt hodiny.
+  reakce: Of course. Would you like to book for tomorrow?
+
+ŠPATNĚ: Ten minutes? That's far too long — can't you ask someone to leave?
+  proč: Nezdvořilé a nepřiměřené; deset minut je podle karty v pořádku.
+  reakce: I'm afraid I can't do that.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, že počkáte u baru.
+musí obsahovat: bar | wait | fine | problem | ok | okay
+nesmí obsahovat: tomorrow | leave | too long
+příklad správně: We'll wait at the bar, that's fine.
+příklad správně: Ten minutes is fine, we'll wait.
+příklad špatně: We'll come back tomorrow.
+příklad špatně: Ask someone to leave.
+
+
+TAH: T8
+úroveň: B1+
+replika: I'll tell the bar staff you're waiting for a table. How many people shall I put on the list?
+překlad: Řeknu obsluze u baru, že čekáte na stůl. Kolik lidí mám zapsat na seznam?
+témata: GR-A2-QUANTIFIERS, FN-CLARIFY, VOC-NUMBERS-TIMES
+nápověda: Potvrď počet hostů podle karty. There are … of us znamená „je nás …“.
+
+SPRÁVNĚ: There are {people} of us. We'll wait by the bar.
+  proč: Počet odpovídá kartě a potvrzuješ místo čekání.
+  reakce: Lovely, I've got you on the list.
+
+ŠPATNĚ: Please put us down for {people_wrong}. They should all arrive in the next few minutes, if the traffic's clear.
+  proč: Uvádíš jiný počet hostů, než máš na kartě.
+  reakce: How many places do you actually need tonight?
+
+ŠPATNĚ: We're just here for a drink and won't need a table at all unless someone else turns up.
+  proč: Chcete počkat na stůl k jídlu.
+  reakce: I can keep you on the waiting list if you're eating.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Potvrď počet hostů z karty.
+musí obsahovat: {people}
+musí obsahovat: us | people | table | guests
+nesmí obsahovat: {people_wrong} | won't need
+příklad správně: A table for {people}, please. We can wait.
+příklad správně: We're {people} people altogether.
+příklad špatně: Put us down for {people_wrong}.
+příklad špatně: We won't need a table.
+
+
+TAH: T3
+úroveň: B1+
+replika: Your table's ready now. Would you like the one by the door, or the one in the corner?
+překlad: Váš stůl je připravený. Chcete ten u dveří, nebo ten v rohu?
+témata: GR-A2-COMPARATIVES, GR-A2-PREPOSITIONS, VOC-REST-ORDERING
+nápověda: Stupňování: quiet → quieter, far → further (further už je 2. stupeň). Předložky: by the door, in the corner.
+
+SPRÁVNĚ: The one in the corner, please — it looks quieter, and it's further from the door.
+  proč: Volba podle karty a správné stupňování quieter / further.
+  reakce: Of course. Follow me.
+
+ŠPATNĚ GRAMATICKY: The one in the corner, please — it looks quieter, and it's more further from the door.
+  proč: Gramatická chyba: further už je 2. stupeň, more further je dvojí stupňování.
+  reakce: Further from the door, yes. Follow me.
+
+ŠPATNĚ: The one by the door, please — we like watching people come and go.
+  proč: Na kartě chcete klidný roh, ne u dveří.
+  reakce: Of course, this way.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Vyber stůl v rohu a řekni proč.
+musí obsahovat: corner | quiet | quieter
+nesmí obsahovat: by the door | near the door | next to the door
+příklad správně: The corner table, please, it's quieter.
+příklad správně: We'd prefer the one in the corner.
+příklad špatně: The one by the door.
+příklad špatně: We like sitting by the door.
+
+
+TAH: T4
+úroveň: B1+
+replika: Here you are. Can I get you anything to drink while you look at the menu?
+překlad: Prosím. Mohu vám přinést něco k pití, zatímco se podíváte do lístku?
+témata: GR-A2-WOULD-LIKE, GR-A2-COUNTABLE, VOC-REST-ORDERING
+nápověda: Objednávka: I'd like … (chtěl/a bych). Nepočitatelné nápoje počítáme: a glass of, a bottle of. Bez ledu = without ice.
+přejít na místo: restaurant_corner
+
+SPRÁVNĚ: Yes, I'd like {drink}, please, but without ice, if that's possible.
+  proč: Objednávka s I'd like a nápoj podle karty (a glass / bottle of …) s přáním bez ledu.
+  reakce: Certainly.
+
+ŠPATNĚ: Yes, I'd like {drink_wrong}, please, with plenty of ice.
+  proč: Nápoj nesouhlasí s kartou a led nechceš.
+  reakce: {drink_wrong}? Are you sure?
+
+ŠPATNĚ: Yes, could you bring us the bill straight away, please?
+  proč: Účet na začátku nedává smysl.
+  reakce: The bill? But you haven't ordered yet!
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Objednej si pití podle karty.
+musí obsahovat: {drink_key}
+nesmí obsahovat: {drink_wrong_key} | bill
+příklad správně: I'd like {drink}, no ice, please.
+příklad správně: Could I have {drink} without ice?
+příklad špatně: I'd like {drink_wrong}.
+příklad špatně: Bring the bill now.
+
+
+TAH: T9
+úroveň: B2+
+replika: I can serve your drink chilled without ice or bring some ice in a separate glass. Which would suit you better?
+překlad: Nápoj mohu podat vychlazený bez ledu nebo přinést led zvlášť ve sklenici. Která možnost vám vyhovuje víc?
+témata: GR-B2P-CLEFT, FN-REGISTER, VOC-REST-ORDERING
+nápověda: Přání zdůrazni pomocí What I'd prefer is… Podle karty stačí vychlazený nápoj bez ledu.
+
+SPRÁVNĚ: What I'd prefer is the drink chilled, with no ice at all, please.
+  proč: Vytýkací věta zdůrazní zdvořilé přání a odpovídá kartě.
+  reakce: Certainly. I'll bring it chilled on its own.
+
+ŠPATNĚ: I'd like several ice cubes in the drink and another glass of ice for the table, if that's not too much trouble.
+  proč: Karta říká, že má být bez ledu.
+  reakce: You asked for no ice a moment ago.
+
+ŠPATNĚ: I'd prefer it hot, if you can warm it up. Please bring a full glass of ice for the drink as well.
+  proč: Chladný nápoj bez ledu je dohodnutá kombinace.
+  reakce: I can serve it chilled without adding anything.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Potvrď, že chceš nápoj vychlazený bez ledu.
+musí obsahovat: chilled | cold | cool
+musí obsahovat: no ice | without ice | hold the ice
+nesmí obsahovat: extra ice | several ice cubes | prefer it hot
+zápor nevadí: ano
+příklad správně: Could I have it cold without ice, please?
+příklad správně: Chilled is fine. No ice at all, thank you.
+příklad špatně: Could I have extra ice, please?
+příklad špatně: I would like it hot.
+
+
+TAH: T5
+úroveň: B1+
+replika: Certainly. And would you like some water for the table as well?
+překlad: Jistě. A chcete i vodu na stůl?
+témata: GR-A2-SOME-ANY, GR-A2-QUANTIFIERS, VOC-REST-ORDERING
+nápověda: V prosbě se používá some: Could we have some tap water? A few extra glasses = pár skleniček navíc.
+
+SPRÁVNĚ: Yes, please — could we have some tap water, and a few extra glasses?
+  proč: Some v prosbě, a few s počitatelným glasses a voda z kohoutku podle karty.
+  reakce: Of course.
+
+ŠPATNĚ: No, thank you. We never drink water with our meals.
+  proč: Na kartě vodu na stůl chcete.
+  reakce: As you like.
+
+ŠPATNĚ: Yes, please. And a bottle of your best champagne for everyone at the table, on the house.
+  proč: Šampaňské na kartě nemáte a zdarma ho nedostanete.
+  reakce: On the house? I'm afraid not!
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Požádej o vodu z kohoutku.
+musí obsahovat: water | tap
+nesmí obsahovat: champagne | never
+příklad správně: Yes please, some tap water for the table.
+příklad správně: Could we get a jug of tap water?
+příklad špatně: We never drink water.
+příklad špatně: Champagne on the house.
+
+
+TAH: T6
+úroveň: B1+
+replika: Here's the menu. Tonight we also have a couple of specials that aren't on it.
+překlad: Tady je jídelní lístek. Dnes večer máme také pár specialit, které v něm nejsou.
+témata: GR-B1-INDIRECT-QUESTIONS, GR-B1-RELATIVE-CLAUSES, VOC-REST-ORDERING
+nápověda: Nepřímá otázka: Could you tell us what the specials are? — slovosled oznamovací věty (what the specials are).
+
+SPRÁVNĚ: Lovely. Could you tell us what the specials are tonight?
+  proč: Nepřímá otázka se správným slovosledem; speciality tě podle karty zajímají.
+  reakce: Of course.
+
+ŠPATNĚ: Lovely. Could you tell us where the nearest supermarket is?
+  proč: Supermarket na kartě nemáš; zajímají tě speciality.
+  reakce: There's one round the corner. But what about the specials?
+
+ŠPATNĚ: We don't need the specials — just bring us whatever is cheapest.
+  proč: Na kartě tě speciality zajímají.
+  reakce: Er… all right, let me know when you're ready.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zeptej se na dnešní speciality.
+musí obsahovat: special | specials | today | tonight
+nesmí obsahovat: supermarket | cheapest
+příklad správně: What are tonight's specials?
+příklad správně: Could you tell us about the specials?
+příklad špatně: Where is the supermarket?
+příklad špatně: Bring us the cheapest thing.
+
+
+TAH: T7
+úroveň: B1+
+replika: Tonight it's roast lamb with rosemary, or a vegetarian mushroom pie. I'll give you a few minutes.
+překlad: Dnes je pečené jehněčí s rozmarýnem, nebo vegetariánský houbový koláč. Nechám vám pár minut.
+témata: GR-A2-QUANTIFIERS, GR-B1-PRESENT-PERFECT, FN-THANKS
+nápověda: A few more minutes = ještě pár minut. We haven't quite decided yet = ještě jsme se úplně nerozhodli.
+cedule: Today's specials
+
+SPRÁVNĚ: That sounds delicious. Yes, a few more minutes would be great — we haven't quite decided yet.
+  proč: Poděkuješ, požádáš o chvilku (a few more minutes) a předpřítomný čas pro to, že ještě nejste rozhodnutí.
+  reakce: No problem, take your time.
+
+ŠPATNĚ: Mushroom pie? Then I'd like the bill now, please. We're leaving.
+  proč: Účet hned na začátku nedává smysl.
+  reakce: The bill? But you haven't eaten yet!
+
+ŠPATNĚ: Thanks, but we decided everything yesterday, on your website.
+  proč: Nesmysl: speciality jsou dnešní, právě jste je slyšeli.
+  reakce: Oh! Then what would you like?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Poděkuj a řekni, že potřebujete chvilku.
+musí obsahovat: minute | minutes | time | moment | decide | decided | later
+nesmí obsahovat: bill | yesterday
+příklad správně: Thanks, we need a few more minutes.
+příklad správně: Great, can we have a moment to decide? We haven't decided yet.
+příklad špatně: I'd like the bill.
+příklad špatně: We decided yesterday.

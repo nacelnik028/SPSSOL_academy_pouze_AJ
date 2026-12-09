@@ -1,0 +1,300 @@
+# Rozhovor učebny 04 / Konverzace v angličtině. Jak upravovat: ../JAK-UPRAVOVAT.txt
+# Řádky začínající # hra přeskočí. ID za ROZHOVOR a TAH neměň: drží uložené výsledky a hlas.
+
+ROZHOVOR: CONV-AIRPORT-B1P-04
+úroveň: B1+
+postava: sophie
+místo: airport_gate | Čekací zóna u odletové brány
+název: Nástup u odletové brány
+zadání: Ověř pokyny k nástupu a domluv postup s označeným příručním zavazadlem.
+karta: Letíš do {city_cs}, na kartě máš bránu {gate} a skupinu {group}. Pro nástup si ověř čas i správnou řadu. Příruční zavazadlo dostalo visačku u přepážky. V oddělené tašce chceš mít {carry_cs}.
+
+# Cíle pro Volný rozhovor s AI: ID | povinný/nepovinný | česky pro studenta | anglicky pro AI
+cíl AI: gate | povinný | Ověř bránu a uveď cíl letu. | Ask whether this is gate {gate} for the flight to {city}.
+cíl AI: group | povinný | Ověř, kdy nastupuje tvoje skupina {group}. | Ask or confirm when boarding starts for group {group}.
+cíl AI: bag | povinný | Zeptej se na předání příručního zavazadla s visačkou. | Ask where to hand over a tagged cabin bag at the gate.
+cíl AI: carry | nepovinný | Ověř, že si můžeš vzít do kabiny {carry_cs}. | Ask to keep the {carry} with you in the cabin.
+
+# Údaje karty: první varianta je pro Učím se, Zkouška losuje ze všech. V textech jako {klíč}.
+ÚDAJE KARTY: 1
+city = Dublin
+city_cs = Dublinu
+gate = C4
+group = 2
+time = 09:40
+carry = tablet
+carry_cs = tablet
+
+ÚDAJE KARTY: 2
+city = Oslo
+city_cs = Osla
+gate = A6
+group = 3
+time = 13:15
+carry = book
+carry_cs = knihu
+
+ÚDAJE KARTY: 3
+city = Lisbon
+city_cs = Lisabonu
+gate = B8
+group = 4
+time = 17:25
+carry = headphones
+carry_cs = sluchátka
+
+
+TAH: T1
+úroveň: B1+
+replika: Hello there. Are you here to board a flight, or are you looking for a different part of the terminal?
+překlad: Dobrý den. Chcete nastoupit do letadla, nebo hledáte jinou část terminálu?
+témata: GR-A2-QUESTIONS, VOC-AIRPORT-ORIENTATION
+nápověda: Ověř bránu i město uvedené na kartě.
+
+SPRÁVNĚ: Is this gate {gate} for the flight to {city}?
+  proč: Ověřuješ obě informace z karty.
+  reakce: Yes, you're at the right gate.
+
+ŠPATNĚ: Could you tell me which train runs from the terminal to the city centre today?
+  proč: Hledáš odletovou bránu pro svůj let.
+  reakce: Airport trains are downstairs.
+
+ŠPATNĚ: Is this the counter for collecting a suitcase I left on yesterday's flight?
+  proč: U brány potřebuješ ověřit nástup.
+  reakce: You need baggage services for that.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: gate
+musí obsahovat: {gate}
+musí obsahovat: {city}
+příklad správně: Is this gate {gate} for the {city} flight?
+příklad správně: Could you confirm that my flight to {city} boards at {gate}?
+příklad špatně: Where is the train to the city centre?
+
+
+TAH: T2
+úroveň: B1+
+replika: You're at the right gate. Boarding begins at {time}, but groups are called in order. Which group is printed on your pass?
+překlad: Jste u správné brány. Nástup začíná v {time}, ale skupiny voláme postupně. Kterou skupinu máte uvedenou na kartě?
+témata: VOC-NUMBERS-TIMES, FN-GIVING-INFO
+nápověda: Uveď číslo své skupiny a zeptej se, kdy přijde na řadu.
+
+SPRÁVNĚ: When does group {group} board?
+  proč: Zjišťuješ pokyn pro svou skupinu.
+  reakce: Wait until that group is called.
+
+ŠPATNĚ: I don't know my group, but I'll just queue with the priority passengers anyway.
+  proč: Skupinu máš na kartě, přednostní nástup uvedený není.
+  reakce: Please check the number on your pass.
+
+ŠPATNĚ: I am in group nine and would like to board with the very first passengers.
+  proč: Číslo skupiny neodpovídá kartě.
+  reakce: Can I see your boarding pass?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: group
+musí obsahovat: group
+musí obsahovat: {group}
+příklad správně: I'm in group {group}. When do we board?
+příklad správně: When does group {group} board?
+příklad špatně: I'm in group nine and I'll go first.
+
+
+TAH: T3
+úroveň: B1+
+replika: When the screen shows your group, go to the reader beside this desk. What time did I say we'd start boarding?
+překlad: Až se na obrazovce objeví vaše skupina, jděte ke čtečce vedle pultu. V kolik jsem říkala, že se začne nastupovat?
+témata: FN-CLARIFY, VOC-NUMBERS-TIMES
+nápověda: Zopakuj oznámený čas začátku nástupu.
+cedule: Boarding · {time}\nGroup {group}
+
+SPRÁVNĚ: You said boarding begins at {time}.
+  proč: Potvrzuješ oznámený čas.
+  reakce: That's right.
+
+ŠPATNĚ: We should all go to the reader now and wait there for as long as it takes.
+  proč: Máš počkat v čekací zóně na vyvolání skupiny.
+  reakce: The reader isn't open yet.
+
+ŠPATNĚ: I think boarding starts at midnight, so I'll come back after dinner.
+  proč: Čas se liší od oznámení.
+  reakce: Please listen for updates here.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: time
+musí obsahovat: {time}
+příklad správně: Boarding starts at {time}.
+příklad správně: The first group boards at {time}, right?
+příklad špatně: Boarding starts at midnight.
+
+
+TAH: T4
+úroveň: B2+
+replika: I see there's a tag on your cabin bag. If it was put on at check-in, could you ask where the ground staff need you to leave the bag?
+překlad: Vidím visačku na vašem příručním zavazadle. Pokud jste ji dostal/a při odbavení, zeptáte se, kde ho máte předat pozemnímu personálu?
+témata: GR-B1-INDIRECT-QUESTIONS, VOC-AIRPORT-CHECKIN
+nápověda: Nepřímou otázkou požádej o pokyn k označené tašce.
+
+SPRÁVNĚ: Could you tell me where to leave the tagged bag?
+  proč: Ověřuješ místo předání.
+  reakce: Keep it with you until you reach the aircraft door.
+
+ŠPATNĚ: I'd rather take the tag off and put the bag on the floor beside this chair.
+  proč: Bez pokynu tašku nenechávej bez dozoru.
+  reakce: Please keep the bag with you.
+
+ŠPATNĚ: I'll send my passport down to the hold along with the tagged baggage just in case.
+  proč: Pas si ponech u sebe.
+  reakce: Please keep your travel documents handy.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: drop
+musí obsahovat: bag
+musí obsahovat: where | which
+příklad správně: Could you tell me where to leave the tagged bag?
+příklad správně: Where do I hand over my cabin bag?
+příklad špatně: Can I remove the tag and leave my bag here?
+
+
+TAH: T5
+úroveň: B1+
+replika: Give the bag to our colleague at the aircraft door. Do you have anything inside that you'll need during the flight?
+překlad: Tašku předejte kolegovi u dveří letadla. Máte v ní něco, co budete potřebovat za letu?
+témata: GR-A2-SOME-ANY, FN-CLARIFY
+nápověda: Zeptej se, zda věc z karty smíš mít u sebe.
+
+SPRÁVNĚ: Can I keep my {carry} with me?
+  proč: Upřesňuješ, co chceš mít v kabině.
+  reakce: Yes, keep it in your small personal bag.
+
+ŠPATNĚ: No, the things I need during the flight can all stay in the labelled bag in the hold.
+  proč: Věc uvedenou na kartě chceš mít u sebe.
+  reakce: You won't be able to reach that bag on board.
+
+ŠPATNĚ: I need you to find me a spare suitcase at the last moment so I can check in two more bags.
+  proč: Potřebuješ jen oddělit jednu věc.
+  reakce: That would have to go through check-in.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: carry
+musí obsahovat: {carry}
+musí obsahovat: keep | take | cabin | with me
+příklad správně: Could I keep my {carry} with me?
+příklad správně: Can I take my {carry} into the cabin?
+příklad špatně: I'll leave every item in the tagged bag.
+
+
+TAH: T6
+úroveň: B2+
+replika: The scanner can read the pass on your phone. If the battery were to run out before you reached the reader, what would you do?
+překlad: Čtečka přečte kartu z telefonu. Kdyby se vám telefon vybil dřív, než k ní dojdete, co byste udělal/a?
+témata: GR-B2-SECOND-CONDITIONAL, GR-B2-DIPLOMATIC
+nápověda: Požádej personál o pomoc s vytištěním karty.
+
+SPRÁVNĚ: I'd ask for a printed boarding pass.
+  proč: Navrhuješ platný náhradní postup.
+  reakce: We can print one here.
+
+ŠPATNĚ: I'd try going through the reader behind the next passenger without showing a boarding pass.
+  proč: Každý ukazuje vlastní palubní kartu.
+  reakce: You'd need a valid pass first.
+
+ŠPATNĚ: I'd leave the terminal and come back tomorrow if the phone had charged by then.
+  proč: Personál může řešit výpadek telefonu přímo u brány.
+  reakce: Ask us before leaving the gate.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: fallback
+musí obsahovat: print | printed | paper
+musí obsahovat: pass | boarding
+příklad správně: I'd ask you to print a boarding pass.
+příklad správně: I'd ask for a paper pass at the gate.
+příklad špatně: I'd board without showing a pass.
+
+
+TAH: T7
+úroveň: B1+
+replika: The first group is lining up now. The screen will show yours next. Where should you wait until that happens?
+překlad: První skupina se právě řadí. Pak se na obrazovce objeví ta vaše. Kde do té doby počkáte?
+témata: GR-B1-WILL-GOING-TO, FN-CLARIFY
+nápověda: Zůstaň v čekací zóně a sleduj tabuli.
+
+SPRÁVNĚ: I'll wait in the seating area.
+  proč: Uvidíš tabuli a uslyšíš vyvolání.
+  reakce: Keep the pass handy.
+
+ŠPATNĚ: I'll wait outside the terminal by the taxi rank until my group number appears.
+  proč: Odtamtud na tabuli neuvidíš.
+  reakce: Please stay near the gate.
+
+ŠPATNĚ: I'll queue in front of the reader with the first group, then step out later if needed.
+  proč: U čtečky nech prostor vyvolané skupině.
+  reakce: Come back when we call yours.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: wait
+musí obsahovat: wait | stay
+musí obsahovat: seats | seating | waiting area | gate
+příklad správně: I'll wait in the seating area by the gate.
+příklad správně: I'll stay in these seats until they call my group.
+příklad špatně: I'll wait outside the terminal.
+
+
+TAH: T8
+úroveň: B1+
+replika: That's your group on the screen now. What will you show at the reader?
+překlad: Na tabuli je teď vaše skupina. Co ukážete u čtečky?
+témata: VOC-AIRPORT-CHECKIN, FN-GIVING-INFO
+nápověda: U čtečky budeš potřebovat palubní kartu.
+cedule: Boarding pass checked\nGate {gate}
+
+SPRÁVNĚ: I'll show my boarding pass.
+  proč: Karta patří ke čtečce.
+  reakce: Right, you can board now.
+
+ŠPATNĚ: I'll scan the baggage tag and leave my boarding pass in my pocket.
+  proč: Visačka ke čtečce palubních karet nepatří.
+  reakce: Have your boarding pass ready.
+
+ŠPATNĚ: I'll scan my hotel key and give the boarding pass to another passenger in my group.
+  proč: Čtečka ověřuje tvoji vlastní palubní kartu.
+  reakce: Please show the pass with your name.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: pass
+musí obsahovat: boarding pass | pass on my phone
+nesmí obsahovat: baggage tag
+nesmí obsahovat: luggage tag
+nesmí obsahovat: hotel key
+nesmí obsahovat: leave my boarding pass
+nesmí obsahovat: give the boarding pass
+příklad správně: I'll show my boarding pass.
+příklad správně: I have the pass on my phone.
+příklad špatně: I'll scan the luggage tag instead.
+
+
+TAH: T9
+úroveň: B1+
+replika: That scan went through. Keep your tagged bag until the aircraft door, and enjoy your flight.
+překlad: Čtečka kartu přijala. Označenou tašku si nechte až ke dveřím letadla. Příjemný let.
+témata: FN-THANKS, FN-GREETING
+nápověda: Poděkuj a pokračuj k letadlu s taškou.
+
+SPRÁVNĚ: Thanks for your help.
+  proč: Zdvořile ukončuješ rozhovor u brány.
+  reakce: Have a good flight.
+
+ŠPATNĚ: I'll leave the tagged bag beside the reader on my way out of the boarding area.
+  proč: Tašku předáš až u dveří letadla.
+  reakce: Take it with you, please.
+
+ŠPATNĚ: I'll go all the way back to check-in and try to get a boarding pass for another flight.
+  proč: Nástup byl ověřen pro tvůj let.
+  reakce: This is the right flight.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: thanks
+musí obsahovat: thank you | thanks
+příklad správně: Thanks for your help.
+příklad správně: Thank you, have a good day.
+příklad špatně: I'm going back to the check-in desk now.

@@ -1,0 +1,51 @@
+# Stav projektu SPŠSOL Academy – Angličtina
+
+## Aktuální stav (9. 12. 2026)
+
+- **Verze 1.0.0.** Samostatná hra jen s učebnou 04 / Konverzace v angličtině, vytvořená z plné SPŠSOL Academy
+  2.4.10 (commit `49f8331` repozitáře `nacelnik028/IT_support`). Nový repozitář
+  `nacelnik028/SPSSOL_academy_pouze_AJ` s jedním výchozím commitem.
+- Edice: běžná (`cz.academy.anglictina`, `SPSSOL-Academy-Anglictina.exe`, bez sítě) a AI
+  (`cz.academy.anglictina.ai`, `SPSSOL-Academy-Anglictina-AI.exe` + 5 DLL, školní AI server). Obě mají vlastní
+  uložení `SPSSOL Academy Anglictina` a nepřepíšou plnou hru.
+- Výsledky sestavení, testů a vydání jsou v [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md).
+
+## Otevřené body
+
+- **Projít samostatnou hru v brýlích PICO 4 Ultra:** hlavní menu ve VR, Ovládání, Studijní materiály, uzavřená
+  učebna (teleport, chůze ke stěnám), rozhovor se třemi možnostmi i hlasem. Instalace jen `adb install -r`;
+  hra má nové ID, takže se nainstaluje vedle plné hry a postup plné hry nepřevezme.
+- **Skutečný školní AI server** (Wi‑Fi, certifikát na PICO, mikrofon, první placený tah) zůstává neověřený
+  stejně jako v plné hře.
+- Ruční zkouška webového editoru obsahu v Edge (výběr složky a zápis z `file://`).
+
+## Vznik verze 1.0.0 (8.–9. 12. 2026)
+
+Zadání uživatele: EXE a APK jen s učebnou angličtiny, funkční editor obsahu a volný rozhovor s AI, blbuvzdorné
+(žádný teleport ani cesta do jiné místnosti), velké hlavní menu hned po spuštění (i ve VR) jen s angličtinou,
+tlačítko Ovládání, v pauze bez „Kam jít“, bez praktického úvodu, Studijní materiály jen z Notionu Angličtina,
+podpis „Vytvořil Vít Kellner“. Rozhodnutí: ostatní učebny úplně odstranit z kódu i balíčků (data, modely,
+přepečené světlo), nová historie Gitu s jedním commitem, název „SPŠSOL Academy – Angličtina“, verze 1.0.0.
+
+- **Odstraněno:** učebny 01/02 (serverovna, IT trénink), 03 (programování), 05 (počítačové sítě), chodba,
+  rozcestník, mise, dílna, praktický úvod, Londýn, Moje znalosti a profil dovedností, jejich testy, data,
+  modely, textury, zvuky a nástroje. `GameManager` drží jen větev `conversation` (save
+  `{"edition":"anglictina",…}`, schéma 2), `GameModeManager` jen `MAIN` a `ENGLISH`.
+- **Učebna uzavřená:** plné stěny místo průchodů (z = 7 a 19, x = −1 a 21), teleport a chůze jen uvnitř,
+  start ve vstupu předsíně. `ExportSmoke` hlásí `sealed=true`; nový `tests/room_surfaces_04.gd`
+  (otisk kolizí `b34bb4ee…`).
+- **Menu:** hlavní menu hned po startu i ve VR, jen angličtina (Vstoupit do učebny / Pokračovat v rozhovoru,
+  Vybrat prostředí, Tvoje výsledky, Spustit ve VR, Studijní materiály, Ovládání, Nastavení, Ukončit hru,
+  Vytvořil Vít Kellner). Nová stránka **Ovládání** (`ControlsPresentation.gd`: klávesnice a myš, PICO, rozhovor).
+  Pauza bez „Kam jít“; `save_and_menu()` vrací výsledek uložení.
+- **Oprava VR:** rozbalovací seznamy (`OptionButton`) v nastavení, materiálech a VR nastavení mají
+  `ACTION_MODE_BUTTON_RELEASE`, tažení paprskem po panelu tak posouvá stránku a neotevře nabídku.
+- **Světlo** přepečené jen pro učebnu (`tools/bake_lightmaps.ps1`, 131 kontrol `baked_lighting`). Zvuky
+  zredukované na 15 klipů. Exportní předvolby s novými ID, verze 1.0.0, versionCode 1.
+- **Nástroje:** názvy balíčků `SPSSOL-Academy-Anglictina-*`, `tools/make_release.py` skládá osm příloh
+  GitHub Release, `docs/NAVOD-SKOLNI-AI-SERVER.md` je šablona návodu k serveru.
+- **Testy:** Test-All má 33 sad (konverzace, AI klient a synchronizace obsahu, řeč, XR, VR, uložení, povrchy,
+  světlo, textury). Upravené pro jedinou učebnu: `xr_modes`, `vr_keyboard`, `vr_menu_overlay`, `vr_teleport`,
+  `vr_scroll`, `vr_comfort`, `pico_controllers`, `save_safety`, `save_background`, `display_settings`,
+  `atmosphere`, `service_audio`, `feedback_audio`, `package_content`, `render_quality`, `baked_lighting`,
+  `pico_vr`, `room_polish`. Školní server `tools/test_school_ai.py` (falešný poskytovatel).

@@ -1,0 +1,299 @@
+# Rozhovor učebny 04 / Konverzace v angličtině. Jak upravovat: ../JAK-UPRAVOVAT.txt
+# Řádky začínající # hra přeskočí. ID za ROZHOVOR a TAH neměň: drží uložené výsledky a hlas.
+
+ROZHOVOR: CONV-AIRPORT-B1P-02
+úroveň: B1+
+postava: grace
+místo: airport_information | Informace a mapa terminálů
+název: Orientace v terminálu: brána, lékárna a toalety
+zadání: Zeptej se na cestu k bráně v jiném terminálu, ověř si spojení, najdi lékárnu po cestě, vyber tu výhodnější a ujisti se, kde jsou toalety.
+karta: Tvůj let odlétá z brány {gate} za padesát minut. Trochu ses ztratil/a. Od rána tě bolí hlava, takže potřebuješ lékárnu, a pak chceš co nejrychleji k bráně.
+
+# Cíle pro Volný rozhovor s AI: ID | povinný/nepovinný | česky pro studenta | anglicky pro AI
+cíl AI: gate | povinný | Zeptej se na cestu k bráně {gate}. | Ask directions to gate {gate}.
+cíl AI: pharmacy | povinný | Zeptej se na nejbližší lékárnu kvůli bolesti hlavy. | Ask for a pharmacy and mention the headache.
+cíl AI: plan | povinný | Řekni, že půjdeš nejdřív do lékárny, pak rovnou k bráně. | State the plan to visit the pharmacy first and go straight to the gate afterwards.
+cíl AI: toilets | nepovinný | Zeptej se, kde jsou toalety. | Ask or check where the toilets are.
+
+# Údaje karty: první varianta je pro Učím se, Zkouška losuje ze všech. V textech jako {klíč}.
+ÚDAJE KARTY: 1
+gate = B12
+gate_wrong = B21
+
+ÚDAJE KARTY: 2
+gate = A4
+gate_wrong = A14
+
+ÚDAJE KARTY: 3
+gate = C7
+gate_wrong = C17
+
+
+TAH: T1
+úroveň: B1+
+replika: Hello! You look a bit lost — can I help you find something?
+překlad: Dobrý den! Vypadáte trochu ztraceně — můžu vám pomoci něco najít?
+témata: GR-B1-INDIRECT-QUESTIONS, GR-B1-PRESENT-PERFECT, VOC-AIRPORT-ORIENTATION
+nápověda: Nepřímá otázka na cestu: Could you tell me how I get to …? (slovosled oznamovací věty). I've got lost = ztratil/a jsem se.
+
+SPRÁVNĚ: Yes, please. Could you tell me how I get to gate {gate}? I'm afraid I've got a bit lost.
+  proč: Nepřímá otázka na cestu, předpřítomný čas (I've got lost) a brána podle karty.
+  reakce: Of course, let me show you.
+
+ŠPATNĚ: Yes, please. Could you tell me how I get to the train to the city centre from this terminal?
+  proč: Do města nejedeš; hledáš bránu.
+  reakce: The trains are downstairs. But aren't you flying today?
+
+ŠPATNĚ: Yes, please. I'm looking for gate {gate_wrong}, and I'm running a bit late.
+  proč: Brána nesouhlasí s kartou.
+  reakce: {gate_wrong}? Let me check… are you sure?
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zeptej se, jak se dostaneš ke své bráně.
+musí obsahovat: gate
+musí obsahovat: {gate}
+nesmí obsahovat: {gate_wrong} | train
+příklad správně: Could you tell me how to get to gate {gate}?
+příklad správně: I'm lost, where is gate {gate}?
+příklad špatně: Where is gate {gate_wrong}?
+příklad špatně: How do I get to the train?
+
+
+TAH: T2
+úroveň: B1+
+replika: Gate {gate} is in the other terminal. The quickest way is the shuttle train — it leaves every five minutes from the end of this corridor.
+překlad: Brána {gate} je v druhém terminálu. Nejrychlejší cesta je kyvadlový vlak — jezdí každých pět minut z konce této chodby.
+témata: FN-CLARIFY, GR-A2-QUESTIONS, GR-A2-PRESENT-SIMPLE, VOC-AIRPORT-ORIENTATION
+nápověda: Zopakuj, co jsi pochopil/a, a zeptej se v přítomném čase prostém: How long does the journey take?
+
+SPRÁVNĚ: So I take the shuttle train from the end of this corridor. How long does the journey take?
+  proč: Zopakuješ cestu a zeptáš se v přítomném čase prostém (does … take).
+  reakce: Only about three minutes.
+
+ŠPATNĚ: So I walk through the car park to the other terminal?
+  proč: Grace řekla kyvadlový vlak, ne pěšky přes parkoviště.
+  reakce: No — take the shuttle train, it's much quicker.
+
+ŠPATNĚ: So the shuttle train leaves once an hour from downstairs?
+  proč: Jezdí každých pět minut z konce chodby.
+  reakce: Every five minutes, from the end of this corridor.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zopakuj, jak se k bráně dostaneš.
+musí obsahovat: shuttle | train
+nesmí obsahovat: car park | once an hour
+příklad správně: So I take the shuttle train at the end of the corridor?
+příklad správně: The shuttle train, every five minutes, got it.
+příklad špatně: I walk through the car park.
+příklad špatně: It leaves once an hour.
+
+
+TAH: T8
+úroveň: B1+
+replika: While we're looking at the route, how much time do you have before departure?
+překlad: Když už řešíme cestu, kolik času vám zbývá do odletu?
+témata: GR-A2-QUANTIFIERS, FN-CLARIFY, VOC-NUMBERS-TIMES
+nápověda: Uveď čas zbývající do odletu, tedy fifty minutes podle karty. Cesta vlakem trvá jinak dlouho.
+cedule: Shuttle → {gate}\nEvery 5 minutes
+
+SPRÁVNĚ: I've got fifty minutes before my flight leaves.
+  proč: Uvádíš čas do odletu, který máš na kartě.
+  reakce: In that case you have time for the shuttle.
+
+ŠPATNĚ: I should have at least five hours, so I'm in no hurry to get to the other terminal today.
+  proč: Do odletu zbývá padesát minut.
+  reakce: Do check the time on your boarding pass.
+
+ŠPATNĚ: It leaves in three minutes, so I'm afraid it's already too late to take the shuttle there.
+  proč: Tři minuty trvá jízda vlakem. Do odletu zbývá padesát minut.
+  reakce: Three minutes is the journey time, not your time until departure.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, že ti do odletu zbývá padesát minut.
+musí obsahovat: fifty | 50
+musí obsahovat: minutes | minute
+nesmí obsahovat: five hours | three minutes
+příklad správně: My flight leaves in fifty minutes.
+příklad správně: I've got about 50 minutes before take-off.
+příklad špatně: It leaves in three minutes.
+příklad špatně: I have five hours before boarding.
+
+
+TAH: T3
+úroveň: B1+
+replika: Only about three minutes, and then the gates are straight ahead. Is there anything else you need?
+překlad: Jen asi tři minuty a pak jsou brány rovně před vámi. Potřebujete ještě něco?
+témata: GR-B1-PRESENT-PERFECT, GR-A2-SOME-ANY, VOC-AIRPORT-ORIENTATION
+nápověda: Předpřítomný čas se since: I've had a headache since I woke up (bolí mě hlava od té doby, co jsem se probudil/a). Anywhere = někde.
+
+SPRÁVNĚ: Actually, yes — is there a pharmacy anywhere on the way? I've had a headache since I woke up.
+  proč: Otázka na lékárnu a předpřítomný čas se since pro potíž, která trvá.
+  reakce: Yes, there are two.
+
+ŠPATNĚ: Actually, yes — is there a cinema anywhere in the terminal? I'd like to watch a whole film before my flight.
+  proč: Kino na kartě nemáš; potřebuješ lékárnu.
+  reakce: I'm afraid not.
+
+ŠPATNĚ: Actually, yes — are there any cheap hotels in the city centre?
+  proč: Do města nejedeš a hotel nepotřebuješ.
+  reakce: Probably, but that's a long way from here.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Zeptej se na lékárnu a řekni proč.
+musí obsahovat: pharmacy | chemist | medicine | painkiller | painkillers | tablets | headache
+nesmí obsahovat: cinema | hotel
+příklad správně: Is there a pharmacy on the way? I've got a headache.
+příklad správně: Where can I buy something for a headache?
+příklad špatně: Is there a cinema?
+příklad špatně: Are there cheap hotels in town?
+
+
+TAH: T4
+úroveň: B2+
+replika: There are two. One is right here, next to the information desk, and the other is in the other terminal, near your gate. The one here is bigger, but the one near the gate is more convenient.
+překlad: Jsou dvě. Jedna je přímo tady u informací, druhá v druhém terminálu u vaší brány. Ta tady je větší, ale ta u brány je výhodnější.
+témata: GR-A2-COMPARATIVES, VOC-AIRPORT-ORIENTATION
+nápověda: Dlouhá přídavná jména se stupňují s more: more convenient (výhodnější). Na kartě chceš rychle k bráně.
+
+SPRÁVNĚ: I'll go to the one near the gate, then — it's more convenient, and I'd rather not waste any time.
+  proč: Stupňování (more convenient) a volba podle karty.
+  reakce: Good idea.
+
+ŠPATNĚ GRAMATICKY: I'll go to the one near the gate, then — it's more convenienter, and I'd rather not waste any time.
+  proč: Gramatická chyba: dlouhé přídavné jméno se stupňuje jen s more — more convenient, ne more convenienter.
+  reakce: More convenient, yes. Good idea.
+
+ŠPATNĚ: The bigger one here, please — I don't mind if I miss my flight.
+  proč: Na kartě chceš co nejrychleji k bráně; let zmeškat nechceš.
+  reakce: Are you sure? Your flight leaves quite soon.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Vyber lékárnu a řekni proč.
+musí obsahovat: gate | near | convenient | closer | nearer | other terminal
+nesmí obsahovat: miss my flight | bigger
+příklad správně: The one near my gate, because it's more convenient.
+příklad správně: I'll use the pharmacy by the gate.
+příklad špatně: The big one here.
+příklad špatně: I don't mind missing my flight.
+
+
+TAH: T9
+úroveň: B2+
+replika: The main escalator is out of service, but the lifts by the shuttle are still working. If you wanted to avoid going back on yourself, what would you do?
+překlad: Hlavní eskalátor je mimo provoz, ale výtahy u kyvadlového vlaku fungují. Co uděláte, pokud se nechcete vracet stejnou cestou?
+témata: GR-B2-SECOND-CONDITIONAL, FN-CLARIFY, GR-B2-PHRASAL-COLLOCATIONS
+nápověda: Druhý kondicionál If I wanted to… I'd… umožní vysvětlit, proč zvolíš výtah a lékárnu u brány.
+cedule: Pharmacy · here or at {gate}
+
+SPRÁVNĚ: I'd take the lift to the shuttle and use the pharmacy near my gate. That way, I wouldn't have to double back.
+  proč: Výtah a lékárna u brány ušetří vracení přes terminál.
+  reakce: That's the most direct route with the escalator closed.
+
+ŠPATNĚ: I'd try the closed escalator anyway, since I've already walked this far and the stairs always seem to be quicker.
+  proč: Eskalátor je mimo provoz. Funkční je výtah.
+  reakce: The escalator is cordoned off. Please use the lift.
+
+ŠPATNĚ: I'd take the shuttle to check where the gate is, then come back here for the pharmacy beside this desk.
+  proč: Vracel/a by ses, ačkoliv je lékárna i u cílové brány.
+  reakce: There is a pharmacy near the gate, so you can avoid the return trip.
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Popiš, jak použiješ výtah a půjdeš do lékárny u brány.
+musí obsahovat: lift | elevator
+musí obsahovat: pharmacy
+musí obsahovat: near | by
+musí obsahovat: gate
+nesmí obsahovat: closed escalator | come back here | return here
+příklad správně: I'll use the lift, then stop at the pharmacy by the gate.
+příklad správně: I'd take the elevator to reach the shuttle and visit the pharmacy near my gate.
+příklad špatně: I'll use the closed escalator.
+příklad špatně: I'll come back here for the pharmacy later.
+
+
+TAH: T5
+úroveň: B1+
+replika: Good idea. You've got about fifty minutes, so there's still plenty of time.
+překlad: Dobrý nápad. Máte asi padesát minut, takže času je pořád dost.
+témata: GR-A2-GOING-TO, GR-B2-PHRASAL-COLLOCATIONS, VOC-AIRPORT-ORIENTATION
+nápověda: Plán: I'm going to … (chystám se…); head straight to = zamířit rovnou k…
+
+SPRÁVNĚ: Great. In that case, I'm going to buy some painkillers first and then head straight to the gate.
+  proč: Plán s going to a frázové spojení head straight to; postup podle karty.
+  reakce: Sensible.
+
+ŠPATNĚ: Great. Then I'm going to visit the city centre first and come back later.
+  proč: Na výlet do města padesát minut nestačí.
+  reakce: Hmm, I'm afraid that's not enough time for that.
+
+ŠPATNĚ: Great. I'm going to have a nap on one of these benches first.
+  proč: Na kartě chceš rychle k bráně, ne spát.
+  reakce: Hmm, I'm not sure that's a good idea!
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Řekni, co teď uděláš.
+musí obsahovat: painkiller | painkillers | pharmacy | medicine | tablets | gate
+nesmí obsahovat: city centre | nap | sleep
+příklad správně: I'm going to get some painkillers and then go to the gate.
+příklad správně: First the pharmacy, then straight to my gate.
+příklad špatně: I'm going to visit the city centre.
+příklad špatně: I'll sleep on a bench.
+
+
+TAH: T6
+úroveň: B1+
+replika: Sensible. And if you need the toilets, they're just behind you, opposite the lifts.
+překlad: Rozumné. A kdybyste potřeboval/a toalety, jsou hned za vámi, naproti výtahům.
+témata: FN-CLARIFY, GR-A2-PREPOSITIONS
+nápověda: Opposite = naproti, behind = za. Ověř: So they're opposite the lifts, just behind me?
+
+SPRÁVNĚ: Thanks, that's good to know — so they're opposite the lifts, just behind me?
+  proč: Ověříš místo předložkami opposite a behind.
+  reakce: Exactly.
+
+ŠPATNĚ: Thanks. So they're behind the lifts, right in front of me?
+  proč: Grace řekla za tebou, naproti výtahům.
+  reakce: No — behind you, opposite the lifts.
+
+ŠPATNĚ: Thanks. So I need to ask at the information desk for a key?
+  proč: O klíči nic neříkala.
+  reakce: No key needed!
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Ověř, kde jsou toalety.
+musí obsahovat: opposite
+musí obsahovat: lift | lifts | elevator | elevators
+nesmí obsahovat: front | key
+příklad správně: Opposite the lifts, right behind me?
+příklad správně: So the toilets are opposite the lifts.
+příklad špatně: Behind the lifts, in front of me.
+příklad špatně: Do I need a key?
+
+
+TAH: T7
+úroveň: B1+
+replika: Exactly. Have a good flight, and I hope your headache gets better soon!
+překlad: Přesně tak. Šťastný let a ať vás hlava brzy přestane bolet!
+témata: FN-THANKS, FN-GREETING
+nápověda: Poděkuj a ocen pomoc: You've been really helpful.
+cedule: Toilets opposite the lifts
+
+SPRÁVNĚ: Thank you so much — you've been really helpful. Bye!
+  proč: Poděkuješ a oceníš pomoc.
+  reakce: Bye!
+
+ŠPATNĚ: Thanks, enjoy your flight too — I hope it isn't delayed!
+  proč: Grace neletí.
+  reakce: Ha ha, thank you, but I'm working here all day!
+
+ŠPATNĚ: Thanks. Do you happen to have any painkillers on you, by the way?
+  proč: Lékárnu jsi právě našel/našla; žádat léky na informacích se nehodí.
+  reakce: I'm afraid not — but the pharmacy will!
+
+# Vlastní odpověď studenta (kontrola bez internetu)
+co sdělit: Poděkuj a rozluč se.
+musí obsahovat: thank | thanks | helpful | bye
+nesmí obsahovat: flight too | painkillers on you
+příklad správně: Thanks a lot, you've been very helpful.
+příklad správně: Thank you so much for your help, bye!
+příklad špatně: Enjoy your flight too!
+příklad špatně: Have you got any painkillers?
