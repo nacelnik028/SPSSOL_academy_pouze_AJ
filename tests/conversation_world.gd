@@ -49,6 +49,12 @@ func check(ok: bool, caption: String):
 
 func frames(count: int = 6):
 	for i in count: await process_frame
+	# Headless runs change scenes instantly; a graphical run (the packaged Windows
+	# check) has the real 0.35 s fade, so wait until it ends like headless would.
+	var waited := 0
+	while is_instance_valid(room) and room.transition_active and waited < 600:
+		await process_frame
+		waited += 1
 
 func key(code: int):
 	for down in [true,false]:

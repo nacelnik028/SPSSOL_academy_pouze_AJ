@@ -24,6 +24,13 @@ func check(ok: bool, caption: String):
 
 func frames():
 	for i in 8: await process_frame
+	# A graphical run (the packaged Windows check) has the real 0.35 s fade of the
+	# conversation room; wait until it ends, as a headless run changes scenes at once.
+	var waited := 0
+	while is_instance_valid(shell) and is_instance_valid(shell.world) and is_instance_valid(shell.world.conversation_room) \
+			and shell.world.conversation_room.transition_active and waited < 600:
+		await process_frame
+		waited += 1
 
 func physics():
 	for i in 4: await physics_frame

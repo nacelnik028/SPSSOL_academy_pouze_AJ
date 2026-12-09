@@ -7,9 +7,9 @@ $projectRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $logs = Join-Path $projectRoot $LogDirectory
 New-Item -ItemType Directory -Force -Path $logs | Out-Null
 # SPŠSOL Academy – Angličtina: jen učebna 04 / Konverzace v angličtině, menu, pauza, VR a ukládání.
-$allTests = @('parse_all','package_content','atmosphere','service_audio','feedback_audio','footsteps','pause_repair','room_surfaces_04','conversation_content','conversation_model','conversation_open','conversation_world','conversation_source','conversation_runtime_voice','ai_conversation_client','ai_content_sync','ai_conversation_save','ai_speech','xr_modes','pico_vr','vr_keyboard','vr_menu_overlay','vr_teleport','vr_scroll','vr_comfort','pico_controllers','save_safety','save_background','display_settings','character_models')
+$allTests = @('parse_all','atmosphere','service_audio','feedback_audio','footsteps','pause_repair','room_surfaces_04','conversation_content','conversation_model','conversation_open','conversation_world','conversation_source','conversation_runtime_voice','ai_conversation_client','ai_content_sync','ai_conversation_save','ai_speech','xr_modes','pico_vr','vr_keyboard','vr_menu_overlay','vr_teleport','vr_scroll','vr_comfort','pico_controllers','save_safety','save_background','display_settings','character_models')
 # Rychlé sady (každá do ~35 s).
-$quickTests = @('parse_all','package_content','service_audio','pause_repair','conversation_content','conversation_model','conversation_open','conversation_world','conversation_source','ai_conversation_client','ai_content_sync','ai_conversation_save','xr_modes','pico_vr','vr_teleport','save_safety')
+$quickTests = @('parse_all','service_audio','pause_repair','conversation_content','conversation_model','conversation_open','conversation_world','conversation_source','ai_conversation_client','ai_content_sync','ai_conversation_save','xr_modes','pico_vr','vr_teleport','save_safety')
 # Textury povrchů a předmětů (CC0, tools/build_pbr_textures.py): soubory, švy, materiály PC/PICO, export.
 $allTests += @('pbr_textures')
 $quickTests += @('pbr_textures')

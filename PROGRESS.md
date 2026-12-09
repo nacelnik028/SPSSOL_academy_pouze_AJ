@@ -44,8 +44,14 @@ přepečené světlo), nová historie Gitu s jedním commitem, název „SPŠSOL
   zredukované na 15 klipů. Exportní předvolby s novými ID, verze 1.0.0, versionCode 1.
 - **Nástroje:** názvy balíčků `SPSSOL-Academy-Anglictina-*`, `tools/make_release.py` skládá osm příloh
   GitHub Release, `docs/NAVOD-SKOLNI-AI-SERVER.md` je šablona návodu k serveru.
-- **Testy:** Test-All má 33 sad (konverzace, AI klient a synchronizace obsahu, řeč, XR, VR, uložení, povrchy,
+- **Testy:** Test-All má 32 sad (konverzace, AI klient a synchronizace obsahu, řeč, XR, VR, uložení, povrchy,
   světlo, textury). Upravené pro jedinou učebnu: `xr_modes`, `vr_keyboard`, `vr_menu_overlay`, `vr_teleport`,
   `vr_scroll`, `vr_comfort`, `pico_controllers`, `save_safety`, `save_background`, `display_settings`,
   `atmosphere`, `service_audio`, `feedback_audio`, `package_content`, `render_quality`, `baked_lighting`,
   `pico_vr`, `room_polish`. Školní server `tools/test_school_ai.py` (falešný poskytovatel).
+- **Ověření vydání (9. 12.):** výsledky v [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md#vydání-100). Opravy testů
+  během ověření: `package_content` běží jen nad hotovými balíčky (`test_pico.py`, `test_windows.py`), ne v Test-All;
+  `ai_performance` bez korpusu `test-output/speech-eval` skončí chybou místo zamrznutí; `conversation_world`
+  a `xr_modes` čekají na konec skutečného zatmění (0,35 s), když běží s oknem; `test_windows.py` pouští
+  `conversation_world` bez okna jako `test_pico.py`. Druhý commit nese jen tyto opravy, dokumentaci a manifesty
+  sestavení; balíčky jsou z commitu `ed45b79` a `make_release.py` hlídá, že se v nich nic nezměnilo.

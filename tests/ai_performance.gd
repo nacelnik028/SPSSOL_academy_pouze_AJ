@@ -81,6 +81,11 @@ func run():
 	for i in 6: await process_frame
 	var warm := await measure_until(func(): return input.warm_flags>=0,10000)
 	if input.warm_flags!=3: quit(2); return
+	# The corpus comes from tools/build_speech_eval.py (Piper and ffmpeg) and is not in Git.
+	if not FileAccess.file_exists("res://test-output/speech-eval/manifest.json"):
+		printerr("AI performance needs test-output/speech-eval (python tools/build_speech_eval.py)")
+		quit(5)
+		return
 	var corpus = JSON.parse_string(FileAccess.get_file_as_string("res://test-output/speech-eval/manifest.json"))
 	var item: Dictionary = corpus.items.filter(func(row): return row.seconds>=3.5 and row.seconds<7.5)[0]
 	var wave := AudioStreamWAV.load_from_file(ProjectSettings.globalize_path("res://test-output/speech-eval/"+item.file))

@@ -77,11 +77,15 @@ def main():
             script=isolated/f'{name}.gd'
             text=isolate_test((ROOT/f'tests/{name}.gd').read_text(encoding='utf-8'), 'windows')
             script.write_text(text.replace('res://test-output',screenshots.as_posix()).replace('res://docs/ui-review/anglictina-menu/',(screenshots/'menu').as_posix()+'/'),encoding='utf-8')
+            # conversation_world drives turns and station moves synchronously and relies on the
+            # instant scene changes of a headless run (test_pico.py runs it the same way); the real
+            # 0.35 s fade is covered by the graphical tests/conversation_captures.gd.
+            headless=args.headless or name=='conversation_world'
             command=[engine,'--audio-driver','Dummy','--main-pack',main_pack,'--script',script]
-            if not args.headless: command+=['--rendering-method','gl_compatibility','--disable-vsync']
-            if args.headless: command+=['--headless']
+            if not headless: command+=['--rendering-method','gl_compatibility','--disable-vsync']
+            if headless: command+=['--headless']
             command+=['--']
-            if not args.headless: command+=['--screenshots']
+            if not headless: command+=['--screenshots']
             if name=='conversation_world':
                 command += ['--verify-packaged']
             if name in ['package_content', 'conversation_content']:

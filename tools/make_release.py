@@ -39,6 +39,9 @@ REPOSITORY = "nacelnik028/SPSSOL_academy_pouze_AJ"
 AI_PACKAGE = "cz.academy.anglictina.ai"
 CODE = ["project.godot", "export_presets.cfg", "scripts", "scenes", "assets", "data", "addons", "native",
         "server", "tools", "tests", "obsah", "ai_runtime"]
+# What the packages and the server ZIP are made of: these must match the commit the builds name.
+EXPORTED = ["project.godot", "export_presets.cfg", "scripts", "scenes", "assets", "data", "addons", "native",
+            "server", "obsah", "ai_runtime", "tools/conversation_source.py"]
 DLLS = ["libgodotopenxrvendors.dll", "academy_speech.dll", "onnxruntime.dll", "onnxruntime_providers_shared.dll",
         "sherpa-onnx-c-api.dll"]
 LICENCES = {
@@ -211,6 +214,12 @@ def main():
     for name, log in (("Windows AI", "windows-smoke.log"),):
         assert f"EXPORT_SMOKE game_version={version}" in (ai_dir / log).read_text(encoding="utf-8"), name
     assert win_build["game_version"] == version, win_build["game_version"]
+    # The packages were exported at build_commit; later commits (tests, documentation, build
+    # manifests) must not touch anything that goes into them.
+    build_commit = win_build["source_commit"]
+    assert pico_build["source_commit"] == build_commit, "Windows a PICO jsou z různých commitů"
+    if not args.allow_dirty:
+        subprocess.run(["git", "diff", "--exit-code", build_commit, "HEAD", "--", *EXPORTED], cwd=ROOT, check=True)
 
     release = ROOT / "releases" / version
     regular = release / "bezna-edice"
@@ -285,7 +294,8 @@ def main():
     local_apk = regular / f"{NAME}-{version}-PICO4.apk"
     shutil.copy2(standard_apk, local_apk)
     standard_exe = ROOT / "build" / f"{NAME}.exe"
-    vendor = ROOT / "build/libgodotopenxrvendors.dll"
+    # The regular EXE is exported without addons; like the full game, its ZIP carries the same vendor DLL as the AI edition.
+    vendor = windows / "libgodotopenxrvendors.dll"
     assert digest(standard_exe) == win_build["sha256"]
     sums = "".join(f"{entry['sha256']}  {entry['file']}\n" for entry in (record(standard_exe), record(vendor)))
     regular_members = {standard_exe.name: standard_exe, vendor.name: vendor} | {
@@ -301,7 +311,7 @@ def main():
     # Manifest and sums of the eight GitHub assets.
     manifest = {
         "title": TITLE, "game_version": version, "version_code": code, "content_version": content_version,
-        "content_sha256": content_sha, "source_commit": source, "repository": REPOSITORY,
+        "content_sha256": content_sha, "source_commit": source, "build_commit": build_commit, "repository": REPOSITORY,
         "engine": win_build.get("engine", ""), "verified_on": datetime.date.today().isoformat(),
         "test_all": {"suites": int(passed.group(1)), "log": args.test_all_log.name},
         "artifacts": artifacts, "local_offline": local,

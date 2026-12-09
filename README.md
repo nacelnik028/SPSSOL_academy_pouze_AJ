@@ -60,9 +60,9 @@ Godot 4.7.2 je v `C:\Users\vit\Documents\škola\2026-2027\WVA\Godot_v4.7.2-stabl
 ```powershell
 $godot = 'C:\Users\vit\Documents\škola\2026-2027\WVA\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe'
 .\tools\Test-All.ps1 -GodotPath $godot -Quick          # rychlé sady
-.\tools\Invoke-HiddenDesktop.ps1 -Command "& .\tools\Test-All.ps1 -GodotPath '$godot'"   # všech 33 sad
+.\tools\Invoke-HiddenDesktop.ps1 -Command "& .\tools\Test-All.ps1 -GodotPath '$godot'"   # všech 32 sad
 python -X utf8 tools/build_conversations.py --check    # obsah učebny
-python tools/test_school_ai.py                          # školní server s falešným poskytovatelem
+python tools/test_school_ai.py --godot $godot --openssl <openssl.exe z Gitu>   # školní server s hrou a falešným poskytovatelem
 ```
 
 Obsah rozhovorů se upravuje jen ve složce `obsah/04-konverzace/` (návod `JAK-UPRAVOVAT.txt`) a generuje

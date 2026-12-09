@@ -25,7 +25,7 @@ chodbě, rozcestníku a misích pro tento projekt neplatí.
 ## Testy
 
 - Rychle: `tools/Test-All.ps1 -GodotPath <console exe> -Quick` nebo `-Only a,b`. Před vydáním celý Test-All
-  (33 sad) v jednom čerstvém běhu, nejlépe přes `tools/Invoke-HiddenDesktop.ps1 -Command "& tools/Test-All.ps1 ..."`
+  (32 sad) v jednom čerstvém běhu, nejlépe přes `tools/Invoke-HiddenDesktop.ps1 -Command "& tools/Test-All.ps1 ..."`
   (skrytá plocha, nekrade fokus). Test-All selže na každém řádku `SCRIPT ERROR:`, `ERROR:` nebo `WARNING:`.
 - Testy s oknem (`tests/*_captures.gd`, `render_quality`, `ai_performance`) spouštěj přes Invoke-HiddenDesktop.
   Přímé volání Godotu s oknem dostane `--audio-driver Dummy`.

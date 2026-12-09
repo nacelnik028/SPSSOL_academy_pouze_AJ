@@ -1,0 +1,43 @@
+{
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "pico4": {
+    "signature": "PASS",
+    "certificate_sha256": "3449ce02012b69d3d0b9d19eea1706521e290fac48ab7ff1d5d20bea8c003997",
+    "zip_crc": "PASS",
+    "arm64_and_openxr_manifest": "PASS",
+    "version_code": 1,
+    "version_name": "1.0.0",
+    "device": "NOT RUN: verification was off-device",
+    "desktop_resource_tests": {
+      "apk_sha256": "2cf03c0938f3a86a6ea7937e163aa319dd6c9203304c53dd026397d956f65998",
+      "runtime": "Windows Godot with actual APK resources",
+      "android_native_runtime": "NOT RUN: requires an authorized PICO headset",
+      "results": {
+        "current_source_snapshot": true,
+        "packaged_catalogs_match": true,
+        "desktop_resources_headless": true,
+        "desktop_resources_graphical": true,
+        "package_content": true,
+        "conversation_model": true,
+        "conversation_content": true,
+        "conversation_world": true,
+        "pause_repair": true,
+        "xr_modes": true,
+        "pico_vr": true,
+        "vr_keyboard": true,
+        "vr_menu_overlay": true,
+        "vr_teleport": true,
+        "vr_scroll": true,
+        "vr_comfort": true,
+        "save_background": true
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "file": "build/pico4/SPSSOL-Academy-Anglictina-PICO4.apk",
+      "bytes": 120092055,
+      "sha256": "2cf03c0938f3a86a6ea7937e163aa319dd6c9203304c53dd026397d956f65998"
+    }
+  ]
+}
