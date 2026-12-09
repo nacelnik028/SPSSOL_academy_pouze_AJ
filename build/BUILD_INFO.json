@@ -2,8 +2,8 @@
   "engine": "4.7.2.stable.official.ed1daf0bf",
   "game_version": "1.0.0",
   "export": "Windows x86_64 Debug",
-  "bytes": 263984520,
-  "sha256": "56caed5dd60ce9c49ceec1d5f0dd876aa4368366445be5be1a894648a42756f8",
+  "bytes": 263870480,
+  "sha256": "9ace5241affca73acee124eac94e5b761695b7da2ffc98fb121d38cd109aa727",
   "embedded_pck": true,
   "verification": "Native Windows headless EXE-only smoke",
   "native_windows_graphical_verified": false,
@@ -12,19 +12,28 @@
     "ProductName": "SP\u0160SOL Academy \u2013 Angli\u010dtina",
     "FileDescription": "SP\u0160SOL Academy \u2013 Angli\u010dtina",
     "FileVersion": "1.0.0",
-    "ProductVersion": "1.0.0"
+    "ProductVersion": "1.0.0",
+    "icon_sizes": [
+      16,
+      24,
+      32,
+      48,
+      64,
+      128,
+      256
+    ]
   },
-  "source_commit": "ed45b79139eb5121945ac65a2b0470d00de8869f",
+  "source_commit": "fa726df9f98e1ee6f18badb33c08906e7e5df0ad",
   "source_worktree_dirty": false,
   "source_note": "Committed source at source_commit; file hashes identify the exact exported state.",
   "sources": [
     {
       "file": "project.godot",
-      "sha256": "9ca48bd113afa596ad84d6d2ade83ffaa02c23030a749b1820b09af974b9e07c"
+      "sha256": "c3c5c0c3403bcf8003df5f8f8a73ee369e419cae018f7c3852299e6668425e0e"
     },
     {
       "file": "export_presets.cfg",
-      "sha256": "6f8bf578cec4fa1634e56cd6d6a01fab6694a64731ed31e9975ee64bee56fe8d"
+      "sha256": "b425ba611b7f1b0aef9674cd7933adcf1153a9ef00d5dcd8f49a1beff2283be7"
     },
     {
       "file": "assets/audio/ambient/menu_ambience.wav",
@@ -6587,12 +6596,48 @@
       "sha256": "db7581f6110f090730016daf207b1e385de9487e5ace220c98f176eb981fe024"
     },
     {
-      "file": "assets/icons/academy.svg",
-      "sha256": "915fee10324373aba7733a26749c6274db3cb7447d94686d8eeba95ea8c05622"
+      "file": "assets/icons/anglictina.svg",
+      "sha256": "a4d76def410e48ba5892a94c7ec14d684b3c7972adca1a39f106cd3610399bcc"
     },
     {
-      "file": "assets/icons/academy.svg.import",
-      "sha256": "d5988cc5e27e656d1bb26842a3d4750c30b1b9f40b1b4482142f357064442b41"
+      "file": "assets/icons/anglictina.svg.import",
+      "sha256": "3bd48ba09d302bb6e2da3207f71a93211d97cb1741e04a99033d54df5436bc67"
+    },
+    {
+      "file": "assets/icons/launcher/anglictina.ico",
+      "sha256": "94c24cc1fd0327f1a10be33e066c9ed92c96aed8afd7b704d4f5dd60a392fe18"
+    },
+    {
+      "file": "assets/icons/launcher/background_432.png",
+      "sha256": "7f752617d38ba7ebd33f76c6812fecfb0839b57f9b6edd5fc40ff969d7c69800"
+    },
+    {
+      "file": "assets/icons/launcher/background_432.png.import",
+      "sha256": "a2c2983ed14c26105bae1f04959915eacde08279dc390e8ddc58b28b0ef2f979"
+    },
+    {
+      "file": "assets/icons/launcher/foreground_432.png",
+      "sha256": "dc7d8e36d54baf3dcc7b7fe8e6fe58d1b2b69a69ad6241abfbe2dfb47983c901"
+    },
+    {
+      "file": "assets/icons/launcher/foreground_432.png.import",
+      "sha256": "124da3ec744b3ccc9e9a4cba92afdb5efcae60b9b6cff77a61c4823d6137542f"
+    },
+    {
+      "file": "assets/icons/launcher/icon_192.png",
+      "sha256": "575d34a34f1e5a6da729013b8e20baa46ef5951d1d26ab89b8f27a8e076e7552"
+    },
+    {
+      "file": "assets/icons/launcher/icon_192.png.import",
+      "sha256": "715f4fb16086c0e4f464428d586c60112adce89630c694984188c814de46c810"
+    },
+    {
+      "file": "assets/icons/launcher/monochrome_432.png",
+      "sha256": "0a73e20189536eddad320899090ddc0d3d54afac89f954517733e2931e4b94f2"
+    },
+    {
+      "file": "assets/icons/launcher/monochrome_432.png.import",
+      "sha256": "cf088647fc72cf8264ccd14d1a802cfb5c7f9d938e5300b58910301e7c385148"
     },
     {
       "file": "assets/lightmaps/airport_mobile.exr",
@@ -9463,5 +9508,5 @@
       "sha256": "1e1890058e72a79fb8081643cdc0d479c99f7d75d44481720b24eeb16563fd1c"
     }
   ],
-  "source_manifest_sha256": "4c503800f80949e200891dcdf1164e25a99f174ce031a421c0f9b6ff0349ad3d"
+  "source_manifest_sha256": "99ddad093402fe42ad493aef9e772e237cc2b66952073273f45e59c3d3cce155"
 }

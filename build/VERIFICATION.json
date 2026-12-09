@@ -9,7 +9,7 @@
     "version_name": "1.0.0",
     "device": "NOT RUN: verification was off-device",
     "desktop_resource_tests": {
-      "apk_sha256": "2cf03c0938f3a86a6ea7937e163aa319dd6c9203304c53dd026397d956f65998",
+      "apk_sha256": "7c0df196947d119418e9c457e3b62da3f6360b7705c448dc26ef3df8a85ddaaa",
       "runtime": "Windows Godot with actual APK resources",
       "android_native_runtime": "NOT RUN: requires an authorized PICO headset",
       "results": {
@@ -36,8 +36,8 @@
   "artifacts": [
     {
       "file": "build/pico4/SPSSOL-Academy-Anglictina-PICO4.apk",
-      "bytes": 120092055,
-      "sha256": "2cf03c0938f3a86a6ea7937e163aa319dd6c9203304c53dd026397d956f65998"
+      "bytes": 120087796,
+      "sha256": "7c0df196947d119418e9c457e3b62da3f6360b7705c448dc26ef3df8a85ddaaa"
     }
   ]
 }
