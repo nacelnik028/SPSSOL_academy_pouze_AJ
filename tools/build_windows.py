@@ -289,6 +289,8 @@ def main():
             identity = windows_identity.read(result)
             assert identity['ProductName'] == identity['FileDescription'] == windows_identity.PRODUCT
             assert identity['FileVersion'] == identity['ProductVersion'] == game_version
+            identity['icon_sizes'] = windows_identity.icon_sizes(result)
+            assert identity['icon_sizes'] == [16, 24, 32, 48, 64, 128, 256], identity['icon_sizes']
         isolated=temporary/'EXE only with spaces'
         isolated.mkdir()
         renamed=isolated/'Datacenter Academy.exe'

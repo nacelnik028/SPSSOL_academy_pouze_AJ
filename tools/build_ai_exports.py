@@ -64,6 +64,10 @@ def main():
         directory.mkdir(exist_ok=True)
         binary = directory/"SPSSOL-Academy-Anglictina-AI.exe"
         export(engine,WIN_PRESET,binary,OUT/"windows-export.log")
+        # Godot's own resource editing (modify_resources in the preset) puts the game icon into the EXE.
+        import windows_identity
+        icon_sizes = windows_identity.icon_sizes(binary)
+        assert icon_sizes == [16, 24, 32, 48, 64, 128, 256], icon_sizes
         signature = sign_publisher(binary, OUT, publisher) if publisher else None
         log = OUT/"windows-smoke.log"
         with log.open("w",encoding="utf-8") as output:
@@ -75,6 +79,7 @@ def main():
         for flag in smoke_flags(game_version(), ai=True):
             check_log(log.name,flag)
         report["windows"] = measure(binary)
+        report["windows"]["icon_sizes"] = icon_sizes
         if signature:
             report["windows"]["code_signing"] = signature
         report["windows"]["sidecar_bytes"] = sum(p.stat().st_size for p in directory.glob("*.dll"))
