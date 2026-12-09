@@ -64,10 +64,11 @@ def main():
         directory.mkdir(exist_ok=True)
         binary = directory/"SPSSOL-Academy-Anglictina-AI.exe"
         export(engine,WIN_PRESET,binary,OUT/"windows-export.log")
-        # Godot's own resource editing (modify_resources in the preset) puts the game icon into the EXE.
+        # Godot's own resource editing (modify_resources in the preset) puts the game icon into the EXE,
+        # scaled to its fixed sizes (the regular EXE keeps all sizes of the ICO, 24 px included).
         import windows_identity
         icon_sizes = windows_identity.icon_sizes(binary)
-        assert icon_sizes == [16, 24, 32, 48, 64, 128, 256], icon_sizes
+        assert icon_sizes == [16, 32, 48, 64, 128, 256], icon_sizes
         signature = sign_publisher(binary, OUT, publisher) if publisher else None
         log = OUT/"windows-smoke.log"
         with log.open("w",encoding="utf-8") as output:
